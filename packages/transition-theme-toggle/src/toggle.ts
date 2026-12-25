@@ -3,6 +3,7 @@ import {
   loadAnimation,
   type AnimationInput,
 } from './animations/registry.ts'
+import type { TransitionAnimation } from './animations/types.ts'
 import { toggleTheme } from './theme.ts'
 
 /**
@@ -15,10 +16,17 @@ export async function toggleThemeAt(
   clientY: number,
   animation?: AnimationInput | null,
 ): Promise<void> {
-  const run =
-    typeof animation === 'function'
-      ? animation
-      : await loadAnimation(animation ?? DEFAULT_ANIMATION)
+  let run: TransitionAnimation
+  if (typeof animation === 'function') {
+    run = animation
+  } else {
+    try {
+      run = await loadAnimation(animation ?? DEFAULT_ANIMATION)
+    } catch {
+      toggleTheme()
+      return
+    }
+  }
   await run({ update: toggleTheme, clientX, clientY })
 }
 
@@ -31,8 +39,8 @@ export function handleToggleClick(
   event: {
     clientX: number
     clientY: number
-    detail: number
-    currentTarget: EventTarget | null
+    detail?: number
+    currentTarget?: EventTarget | null
   },
   animation?: AnimationInput | null,
 ): void {
