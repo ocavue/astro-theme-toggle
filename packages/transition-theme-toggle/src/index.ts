@@ -1,9 +1,13 @@
 export {
   preloadAnimation,
+  type AnimationConfig,
   type AnimationInput,
   type AnimationName,
 } from './animations/registry.ts'
 export type {
+  AnimationTimingOptions,
+  RevealAnimationOptions,
+  SparkleAnimationOptions,
   TransitionAnimation,
   TransitionAnimationOptions,
 } from './animations/types.ts'

@@ -17,7 +17,8 @@ import { handleToggleClick } from '../toggle.ts'
 
 export interface ThemeToggleProps extends ComponentPropsWithoutRef<'button'> {
   /**
-   * The name of a built-in animation, or your own animation function.
+   * The name of a built-in animation, a built-in animation with its options,
+   * or your own animation function.
    *
    * @default "ripple"
    */

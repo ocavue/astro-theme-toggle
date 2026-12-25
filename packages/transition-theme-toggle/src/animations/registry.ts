@@ -1,26 +1,71 @@
-import type { TransitionAnimation } from './types.ts'
+import type {
+  AnimationTimingOptions,
+  RevealAnimationOptions,
+  SparkleAnimationOptions,
+  TransitionAnimation,
+  TransitionAnimationOptions,
+} from './types.ts'
+
+interface AnimationOptionsMap {
+  ripple: RevealAnimationOptions
+  sparkle: SparkleAnimationOptions
+  mosaic: RevealAnimationOptions
+  heart: RevealAnimationOptions
+  clock: RevealAnimationOptions
+  scanline: RevealAnimationOptions
+  sweep: RevealAnimationOptions
+  circle: RevealAnimationOptions
+  diamond: RevealAnimationOptions
+  hexagon: RevealAnimationOptions
+  square: RevealAnimationOptions
+  diagonal: RevealAnimationOptions
+  wipe: RevealAnimationOptions
+  split: RevealAnimationOptions
+  blur: AnimationTimingOptions
+  zoom: AnimationTimingOptions
+  fade: object
+  none: object
+}
 
 /**
  * The name of a built-in animation.
  */
-export type AnimationName =
-  | 'ripple'
-  | 'circle'
-  | 'diamond'
-  | 'diagonal'
-  | 'wipe'
-  | 'split'
-  | 'blur'
-  | 'zoom'
-  | 'fade'
-  | 'none'
+export type AnimationName = keyof AnimationOptionsMap
 
-const loaders = {
+/**
+ * A built-in animation with its options.
+ */
+export type AnimationConfig = {
+  [Name in AnimationName]: { name: Name } & AnimationOptionsMap[Name]
+}[AnimationName]
+
+type PresetAnimation<Name extends AnimationName> = (
+  options: TransitionAnimationOptions,
+  config?: AnimationOptionsMap[Name],
+) => void | Promise<void>
+
+const loaders: {
+  [Name in AnimationName]: () => Promise<PresetAnimation<Name>>
+} = {
   ripple: () => import('../presets/ripple.ts').then((module) => module.ripple),
+  sparkle: () => {
+    return import('../presets/sparkle.ts').then((module) => module.sparkle)
+  },
+  mosaic: () => import('../presets/mosaic.ts').then((module) => module.mosaic),
+  heart: () => import('../presets/heart.ts').then((module) => module.heart),
+  clock: () => import('../presets/clock.ts').then((module) => module.clock),
+  scanline: () => {
+    return import('../presets/scanline.ts').then((module) => module.scanline)
+  },
+  sweep: () => import('../presets/sweep.ts').then((module) => module.sweep),
   circle: () => import('../presets/circle.ts').then((module) => module.circle),
   diamond: () => {
     return import('../presets/diamond.ts').then((module) => module.diamond)
   },
+  hexagon: () => {
+    return import('../presets/hexagon.ts').then((module) => module.hexagon)
+  },
+  square: () => import('../presets/square.ts').then((module) => module.square),
   diagonal: () => {
     return import('../presets/diagonal.ts').then((module) => module.diagonal)
   },
@@ -30,12 +75,14 @@ const loaders = {
   zoom: () => import('../presets/zoom.ts').then((module) => module.zoom),
   fade: () => import('../presets/fade.ts').then((module) => module.fade),
   none: () => import('../presets/none.ts').then((module) => module.none),
-} satisfies Record<AnimationName, () => Promise<TransitionAnimation>>
+}
 
 /**
- * A built-in animation name, or your own animation function.
+ * A built-in animation name, a built-in animation with its options, or your
+ * own animation function.
  */
-export type AnimationInput = AnimationName | TransitionAnimation
+export type AnimationInput =
+  AnimationName | AnimationConfig | TransitionAnimation
 
 /**
  * @internal
@@ -50,19 +97,55 @@ export function isAnimationName(name: unknown): name is AnimationName {
 }
 
 /**
+ * Reads the value of an animation attribute: the name of a built-in
+ * animation, or a built-in animation with its options as JSON.
+ *
+ * @internal
+ */
+export function parseAnimation(
+  value: string | null,
+): AnimationName | AnimationConfig | undefined {
+  if (isAnimationName(value)) return value
+  if (!value?.startsWith('{')) return
+  try {
+    const config = JSON.parse(value) as { name?: unknown }
+    return isAnimationName(config.name)
+      ? (config as AnimationConfig)
+      : undefined
+  } catch {
+    return
+  }
+}
+
+/**
+ * Writes a built-in animation as the value of an animation attribute.
+ *
+ * @internal
+ */
+export function stringifyAnimation(
+  animation: AnimationName | AnimationConfig,
+): string {
+  return typeof animation === 'string' ? animation : JSON.stringify(animation)
+}
+
+/**
  * Loads the code of a built-in animation.
  *
  * @internal
  */
-export function loadAnimation(
-  name: AnimationName,
+export async function loadAnimation(
+  animation: AnimationName | AnimationConfig,
 ): Promise<TransitionAnimation> {
-  if (isAnimationName(name)) {
-    return loaders[name]()
-  } else {
-    console.warn(`[transition-theme-toggle] Unknown animation name "${name}".`)
-    return loaders[DEFAULT_ANIMATION]()
+  const config = typeof animation === 'string' ? { name: animation } : animation
+  let { name } = config
+  if (!isAnimationName(name)) {
+    console.warn(
+      `[transition-theme-toggle] Unknown animation name "${String(name)}".`,
+    )
+    name = DEFAULT_ANIMATION
   }
+  const preset = (await loaders[name]()) as PresetAnimation<AnimationName>
+  return (options) => preset(options, config)
 }
 
 /**
@@ -74,9 +157,9 @@ export function loadAnimation(
 export function getAnimationName(
   animation: AnimationInput | null | undefined,
 ): AnimationName | undefined {
-  return typeof animation === 'function'
-    ? undefined
-    : (animation ?? DEFAULT_ANIMATION)
+  if (typeof animation === 'function') return
+  if (typeof animation === 'object' && animation) return animation.name
+  return animation ?? DEFAULT_ANIMATION
 }
 
 /**

@@ -1,20 +1,23 @@
 import {
   getAnimationName,
-  isAnimationName,
+  parseAnimation,
   preloadAnimation,
+  type AnimationConfig,
   type AnimationName,
 } from '../animations/registry.ts'
 import { applyTheme, watchTheme } from '../theme.ts'
 import { handleToggleClick } from '../toggle.ts'
 
+export { stringifyAnimation } from '../animations/registry.ts'
 export { themeIconAttributes, themeIconHtml } from '../icon.ts'
 
 const ATTRIBUTE = 'data-transition-theme-toggle'
 const SELECTOR = '[data-transition-theme-toggle]'
 
-function getToggleAnimation(toggle: Element): AnimationName | undefined {
-  const name = toggle.getAttribute(ATTRIBUTE)
-  return isAnimationName(name) ? name : undefined
+function getToggleAnimation(
+  toggle: Element,
+): AnimationName | AnimationConfig | undefined {
+  return parseAnimation(toggle.getAttribute(ATTRIBUTE))
 }
 
 /**
