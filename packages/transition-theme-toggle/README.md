@@ -54,7 +54,24 @@ import {
 
 ## Animations
 
-The `animation` prop takes `"ripple"` (default), `"circle"`, `"diamond"`, `"diagonal"`, `"wipe"`, `"split"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`, or your own function. A built-in animation loads on demand.
+The `animation` prop takes `"ripple"` (default), `"circle"`, `"mosaic"`, `"sweep"`, `"wipe"`, `"diagonal"`, `"blur"`, `"zoom"`, `"fade"`, `"diamond"`, `"hexagon"`, `"square"`, `"split"`, `"scanline"`, `"sparkle"`, `"heart"`, `"clock"`, `"none"`, or your own function. A built-in animation loads on demand.
+
+To change how a built-in animation plays, pass an object with its `name` and options:
+
+```tsx
+<ThemeToggle animation={{ name: 'circle', reverse: true, duration: 800 }} />
+```
+
+| Option     | Animations                                    | Description                                                                                   |
+| ---------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `duration` | All except `fade` and `none`                  | The duration in milliseconds.                                                                 |
+| `easing`   | All except `fade` and `none`                  | The CSS easing function.                                                                      |
+| `reverse`  | All except `blur`, `zoom`, `fade`, and `none` | Plays the animation backward: the shape closes over the old theme.                            |
+| `origin`   | `sparkle`                                     | `"center"` (default) starts at the center of the page. `"pointer"` starts at the click point. |
+
+On the web component, the `animation` attribute also takes the object as JSON: `animation='{"name":"circle","reverse":true}'`.
+
+For your own animation, write a function:
 
 ```ts
 import type { TransitionAnimation } from 'transition-theme-toggle'
@@ -66,7 +83,7 @@ const instant: TransitionAnimation = ({ update }) => {
 
 On the web component, set your function as the `animation` property.
 
-An Astro component takes only an animation name. For your own function, call `handleToggleClick` in a `click` listener:
+An Astro component takes an animation name or an object. For your own function, call `handleToggleClick` in a `click` listener:
 
 ```astro
 <button type="button" id="theme-toggle">Toggle</button>

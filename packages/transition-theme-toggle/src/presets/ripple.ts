@@ -1,11 +1,14 @@
-import type { TransitionAnimationOptions } from '../animations/types.ts'
+import { animateReveal } from '../animations/reveal.ts'
+import type {
+  RevealAnimationOptions,
+  TransitionAnimationOptions,
+} from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function ripple({
-  update,
-  clientX: x,
-  clientY: y,
-}: TransitionAnimationOptions): Promise<void> {
+export default async function ripple(
+  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+  config?: RevealAnimationOptions,
+): Promise<void> {
   if (!(await startPlainViewTransition(update))) return
 
   const gradientOffset = 0.7
@@ -19,17 +22,15 @@ export async function ripple({
     Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) / gradientOffset,
   )
 
-  document.documentElement.animate(
+  animateReveal(
     {
       maskImage: [`url('${maskUrl}')`, `url('${maskUrl}')`],
       maskRepeat: ['no-repeat', 'no-repeat'],
       maskPosition: [`${x}px ${y}px`, `${x - maxRadius}px ${y - maxRadius}px`],
       maskSize: ['0', `${2 * maxRadius}px`],
     },
-    {
-      duration: 500,
-      easing: 'ease-in',
-      pseudoElement: '::view-transition-new(root)',
-    },
+    config?.duration ?? 500,
+    config?.easing ?? 'ease-in',
+    config?.reverse ?? false,
   )
 }

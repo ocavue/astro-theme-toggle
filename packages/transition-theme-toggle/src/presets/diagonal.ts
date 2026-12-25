@@ -1,11 +1,14 @@
-import type { TransitionAnimationOptions } from '../animations/types.ts'
+import { animateReveal } from '../animations/reveal.ts'
+import type {
+  RevealAnimationOptions,
+  TransitionAnimationOptions,
+} from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function diagonal({
-  update,
-  clientX: x,
-  clientY: y,
-}: TransitionAnimationOptions): Promise<void> {
+export default async function diagonal(
+  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+  config?: RevealAnimationOptions,
+): Promise<void> {
   if (!(await startPlainViewTransition(update))) return
 
   const w = window.innerWidth
@@ -17,17 +20,15 @@ export async function diagonal({
   const farX = left ? reach : w - reach
   const farY = top ? reach : h - reach
 
-  document.documentElement.animate(
+  animateReveal(
     {
       clipPath: [
         `polygon(${corner}, ${corner}, ${corner})`,
         `polygon(${corner}, ${farX}px ${top ? 0 : h}px, ${left ? 0 : w}px ${farY}px)`,
       ],
     },
-    {
-      duration: 500,
-      easing: 'ease-in',
-      pseudoElement: '::view-transition-new(root)',
-    },
+    config?.duration ?? 500,
+    config?.easing ?? 'ease-in',
+    config?.reverse ?? false,
   )
 }

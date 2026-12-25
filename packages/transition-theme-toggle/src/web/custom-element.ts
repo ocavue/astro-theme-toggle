@@ -1,7 +1,8 @@
 import {
   getAnimationName,
-  isAnimationName,
+  parseAnimation,
   preloadAnimation,
+  stringifyAnimation,
   type AnimationInput,
 } from '../animations/registry.ts'
 import type { TransitionAnimation } from '../animations/types.ts'
@@ -15,8 +16,9 @@ export const TAG_NAME = 'transition-theme-toggle'
  */
 export interface ThemeToggleElement extends HTMLElement {
   /**
-   * The name of a built-in animation, or your own animation function. A name
-   * is also the value of the `animation` attribute.
+   * The name of a built-in animation, a built-in animation with its options,
+   * or your own animation function. The `animation` attribute holds a name,
+   * or the options as JSON.
    */
   animation: AnimationInput | null
 }
@@ -39,8 +41,7 @@ function defineElement(): CustomElementConstructor {
       if (this.#animationFunction) {
         return this.#animationFunction
       }
-      const name = this.getAttribute('animation')
-      return isAnimationName(name) ? name : null
+      return parseAnimation(this.getAttribute('animation')) ?? null
     }
 
     set animation(value: AnimationInput | null | undefined) {
@@ -52,7 +53,7 @@ function defineElement(): CustomElementConstructor {
       if (value == null) {
         this.removeAttribute('animation')
       } else {
-        this.setAttribute('animation', value)
+        this.setAttribute('animation', stringifyAnimation(value))
       }
     }
 

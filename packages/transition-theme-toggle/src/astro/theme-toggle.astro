@@ -1,4 +1,5 @@
 ---
+import { stringifyAnimation } from 'transition-theme-toggle/astro/internal/client'
 import type { ThemeToggleProps } from 'transition-theme-toggle/astro/internal/props'
 
 export type Props = ThemeToggleProps
@@ -6,7 +7,7 @@ export type Props = ThemeToggleProps
 const { animation, ...props }: Props = Astro.props
 ---
 
-<button type="button" data-transition-theme-toggle={animation ?? ''} {...props}>
+<button type="button" data-transition-theme-toggle={animation ? stringifyAnimation(animation) : ''} {...props}>
   <slot />
 </button>
 

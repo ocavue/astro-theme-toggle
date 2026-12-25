@@ -1,9 +1,13 @@
 export {
   preloadAnimation,
+  type AnimationConfig,
   type AnimationInput,
   type AnimationName,
 } from './animations/registry.ts'
 export type {
+  AnimationTimingOptions,
+  RevealAnimationOptions,
+  SparkleAnimationOptions,
   TransitionAnimation,
   TransitionAnimationOptions,
 } from './animations/types.ts'
@@ -18,4 +22,4 @@ export {
   type Theme,
 } from './theme.ts'
 export { themeScript, themeScriptHash } from './inline-script.gen.ts'
-export { handleToggleClick, toggleThemeAt } from './toggle.ts'
+export { handleToggleClick, setThemeAt, toggleThemeAt } from './toggle.ts'

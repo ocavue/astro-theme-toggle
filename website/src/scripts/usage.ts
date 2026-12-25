@@ -42,8 +42,11 @@ for (const toggle of document.querySelectorAll<HTMLButtonElement>(
   })
 }
 
-subscribeSelection(() => {
+function showSelection(): void {
   const selected = getSelectedAnimation()
   showSelectedCode(selected)
   updateLiveToggles(selected)
-})
+}
+
+subscribeSelection(showSelection)
+showSelection()

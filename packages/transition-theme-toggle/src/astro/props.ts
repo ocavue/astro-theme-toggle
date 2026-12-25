@@ -1,14 +1,15 @@
 import type { HTMLAttributes } from 'astro/types'
 
-import type { AnimationName } from '../animations/registry.ts'
+import type { AnimationConfig, AnimationName } from '../animations/registry.ts'
 
 export type ThemeToggleProps = HTMLAttributes<'button'> & {
   /**
-   * The name of a built-in animation.
+   * The name of a built-in animation, or a built-in animation with its
+   * options.
    *
    * @default "ripple"
    */
-  animation?: AnimationName
+  animation?: AnimationName | AnimationConfig
 }
 
 export type ThemeIconProps = HTMLAttributes<'svg'>

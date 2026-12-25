@@ -15,12 +15,13 @@ export const ThemeToggle = /* @__PURE__ */ defineComponent({
   inheritAttrs: false,
   props: {
     /**
-     * The name of a built-in animation, or your own animation function.
+     * The name of a built-in animation, a built-in animation with its
+     * options, or your own animation function.
      *
      * @default "ripple"
      */
     animation: {
-      type: [String, Function] as PropType<AnimationInput>,
+      type: [String, Object, Function] as PropType<AnimationInput>,
       default: undefined,
     },
   },

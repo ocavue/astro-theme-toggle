@@ -12,17 +12,25 @@ export const DEFAULT_ANIMATION = 'ripple'
 const PRESET_NAMES: AnimationName[] = [
   'ripple',
   'circle',
-  'diamond',
-  'diagonal',
+  'mosaic',
+  'sweep',
   'wipe',
-  'split',
+  'diagonal',
   'blur',
   'zoom',
   'fade',
+  'diamond',
+  'hexagon',
+  'square',
+  'split',
+  'scanline',
+  'sparkle',
+  'heart',
+  'clock',
   'none',
 ]
 
-const CUSTOM_NAMES = ['scanline', 'sparkle', 'clock', 'blinds', 'glitch']
+const CUSTOM_NAMES = ['glitch']
 
 export const CUSTOM_ANIMATIONS: AnimationInfo[] = CUSTOM_NAMES.map((name) => ({
   name,
