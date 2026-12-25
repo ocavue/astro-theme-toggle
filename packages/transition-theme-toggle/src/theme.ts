@@ -1,6 +1,8 @@
 const STORAGE_KEY = 'theme-toggle'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 
+const CHANGE_EVENT = 'transition-theme-toggle:change'
+
 const LIGHT = 'light'
 const DARK = 'dark'
 const SYSTEM = 'system'
@@ -58,22 +60,21 @@ export function applyTheme(): void {
  *
  * @internal
  */
-export function watchTheme(callback: () => void): void {
-  window.matchMedia(DARK_QUERY).addEventListener('change', callback)
-  window.addEventListener('storage', (event) => {
-    if (event.key === STORAGE_KEY || event.key === null) {
-      callback()
-    }
-  })
+export function watchTheme(callback: () => void, signal?: AbortSignal): void {
+  window.matchMedia(DARK_QUERY).addEventListener('change', callback, { signal })
+  window.addEventListener(
+    'storage',
+    (event) => {
+      if (event.key === STORAGE_KEY || event.key === null) {
+        callback()
+      }
+    },
+    { signal },
+  )
 }
 
-const subscribers = new Set<() => void>()
-let watching = false
-
 function notify(): void {
-  for (const subscriber of subscribers) {
-    subscriber()
-  }
+  document.dispatchEvent(new Event(CHANGE_EVENT))
 }
 
 /**
@@ -81,16 +82,16 @@ function notify(): void {
  * function that removes the subscription.
  */
 export function subscribeThemeChange(callback: () => void): () => void {
-  if (isBrowser && !watching) {
-    watching = true
-    watchTheme(() => {
-      applyTheme()
-      notify()
-    })
-  }
-  subscribers.add(callback)
+  if (!isBrowser) return () => {}
+  const controller = new AbortController()
+  const { signal } = controller
+  document.addEventListener(CHANGE_EVENT, callback, { signal })
+  watchTheme(() => {
+    applyTheme()
+    callback()
+  }, signal)
   return () => {
-    subscribers.delete(callback)
+    controller.abort()
   }
 }
 
