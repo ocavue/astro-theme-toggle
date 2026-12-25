@@ -4,7 +4,7 @@
 
 Add transition animations and a system theme preference.
 
-- `Toggle` has an `animation` prop: `"ripple"`, `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"sparkle"`, `"heart"`, `"iris"`, `"clock"`, `"sunburst"`, `"diagonal"`, `"wipe"`, `"sweep"`, `"split"`, `"scanline"`, `"blinds"`, `"mosaic"`, `"blur"`, `"zoom"`, `"fade"`, or `"none"`.
+- `Toggle` has an `animation` prop: `"ripple"`, `"sparkle"`, `"sunburst"`, `"mosaic"`, `"iris"`, `"heart"`, `"clock"`, `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"diagonal"`, `"wipe"`, `"sweep"`, `"split"`, `"scanline"`, `"blinds"`, `"blur"`, `"zoom"`, `"fade"`, or `"none"`.
 - The theme follows the system theme until the user picks one, and stays in sync across tabs.
 
 Breaking changes:

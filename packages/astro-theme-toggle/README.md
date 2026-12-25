@@ -29,7 +29,7 @@ import { ThemeScript, Toggle } from 'astro-theme-toggle'
 </html>
 ```
 
-The `animation` prop takes `"ripple"` (default), `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"sparkle"`, `"heart"`, `"iris"`, `"clock"`, `"sunburst"`, `"diagonal"`, `"wipe"`, `"sweep"`, `"split"`, `"scanline"`, `"blinds"`, `"mosaic"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`.
+The `animation` prop takes `"ripple"` (default), `"sparkle"`, `"sunburst"`, `"mosaic"`, `"iris"`, `"heart"`, `"clock"`, `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"diagonal"`, `"wipe"`, `"sweep"`, `"split"`, `"scanline"`, `"blinds"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`.
 
 ## License
 

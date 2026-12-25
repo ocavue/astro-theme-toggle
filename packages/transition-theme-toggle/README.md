@@ -46,7 +46,7 @@ import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
 
 ## Animations
 
-The `animation` prop takes `"ripple"` (default), `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"sparkle"`, `"heart"`, `"iris"`, `"clock"`, `"sunburst"`, `"diagonal"`, `"wipe"`, `"sweep"`, `"split"`, `"scanline"`, `"blinds"`, `"mosaic"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`, or your own function. A built-in animation loads on demand.
+The `animation` prop takes `"ripple"` (default), `"sparkle"`, `"sunburst"`, `"mosaic"`, `"iris"`, `"heart"`, `"clock"`, `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"diagonal"`, `"wipe"`, `"sweep"`, `"split"`, `"scanline"`, `"blinds"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`, or your own function. A built-in animation loads on demand.
 
 ```ts
 import type { TransitionAnimation } from 'transition-theme-toggle'
