@@ -1,0 +1,57 @@
+<span class="pair" aria-hidden="true">
+  <svg class="glyph copy" viewBox="0 0 24 24">
+    <rect width="13" height="13" x="8" y="8" rx="2"></rect>
+    <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"></path>
+  </svg>
+  <svg class="glyph check" viewBox="0 0 24 24">
+    <path d="M4.5 12.5 9.5 17.5 19.5 6.5" pathLength="1"></path>
+  </svg>
+</span>
+
+<style>
+  .pair {
+    display: grid;
+    place-items: center;
+  }
+
+  .glyph {
+    grid-area: 1 / 1;
+    width: var(--size-icon);
+    height: var(--size-icon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .copy {
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .check {
+    color: var(--color-accent);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      stroke-dashoffset 0s var(--duration-fast);
+  }
+
+  :global([data-copied]) .copy {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  :global([data-copied]) .check {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      opacity var(--duration-instant) var(--ease-out),
+      stroke-dashoffset var(--duration-slow) var(--ease-out);
+  }
+</style>

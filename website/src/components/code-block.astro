@@ -1,0 +1,57 @@
+---
+import { Code } from 'astro:components'
+import type { ComponentProps } from 'astro/types'
+
+import CopyButton from './copy-button.astro'
+
+interface Props {
+  code: string
+  lang: ComponentProps<typeof Code>['lang']
+}
+
+const { code, lang } = Astro.props
+---
+
+<div class="code">
+  <Code code={code} lang={lang} theme="css-variables" />
+  <div class="copy"><CopyButton text={code} /></div>
+</div>
+
+<style>
+  .code {
+    position: relative;
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-code);
+  }
+
+  .code :global(pre) {
+    padding: var(--space-5) var(--space-gutter) var(--space-5) var(--space-4);
+    overflow-x: auto;
+    counter-reset: line;
+    tab-size: 2;
+  }
+
+  .code :global(pre:focus-visible) {
+    outline-offset: calc(var(--border-focus) * -1);
+  }
+
+  .code :global(.line)::before {
+    content: counter(line);
+    display: inline-block;
+    width: 2ch;
+    margin-right: var(--space-5);
+    color: var(--color-line-strong);
+    text-align: right;
+    counter-increment: line;
+    user-select: none;
+  }
+
+  .copy {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 var(--space-2) var(--color-surface);
+  }
+</style>
