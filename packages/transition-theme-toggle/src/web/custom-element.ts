@@ -23,8 +23,25 @@ export interface ThemeToggleElement extends HTMLElement {
 
 function defineElement(): CustomElementConstructor {
   return class extends HTMLElement implements ThemeToggleElement {
-    declare customAnimation?: TransitionAnimation | null
+    #customAnimation: TransitionAnimation | null = null
     private controller: AbortController | undefined
+
+    constructor() {
+      super()
+      if (Object.hasOwn(this, 'customAnimation')) {
+        const { customAnimation } = this
+        delete (this as ThemeToggleElement).customAnimation
+        this.customAnimation = customAnimation
+      }
+    }
+
+    get customAnimation(): TransitionAnimation | null {
+      return this.#customAnimation
+    }
+
+    set customAnimation(value: TransitionAnimation | null | undefined) {
+      this.#customAnimation = value ?? null
+    }
 
     connectedCallback() {
       if (!this.hasAttribute('tabindex')) {
