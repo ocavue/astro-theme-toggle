@@ -175,17 +175,6 @@ const { name } = Astro.props
   }
 
   [data-preview='mosaic'] > .next {
-    mask-image:
-      repeating-linear-gradient(
-        to right,
-        black 0 var(--reveal),
-        transparent var(--reveal) 12.5%
-      ),
-      repeating-linear-gradient(
-        black 0 calc(var(--reveal) * 1.6),
-        transparent calc(var(--reveal) * 1.6) 20%
-      );
-    mask-composite: intersect;
     --preview: preview-mosaic;
   }
 
@@ -199,8 +188,7 @@ const { name } = Astro.props
       [data-preview='split'],
       [data-preview='blur'],
       [data-preview='zoom'],
-      [data-preview='sweep'],
-      [data-preview='mosaic']
+      [data-preview='sweep']
     )
     > .next {
     animation-timing-function: var(--ease-in-out);
@@ -208,6 +196,11 @@ const { name } = Astro.props
 
   :global(:is(:hover, :focus-visible)) > [data-preview='fade'] > .next {
     animation-duration: var(--duration-slow);
+    animation-timing-function: linear;
+  }
+
+  :global(:is(:hover, :focus-visible)) > [data-preview='mosaic'] > .next {
+    animation-duration: var(--duration-preview-long);
     animation-timing-function: linear;
   }
 
@@ -237,12 +230,6 @@ const { name } = Astro.props
   @keyframes preview-angle {
     to {
       --angle: 360deg;
-    }
-  }
-
-  @keyframes preview-mosaic {
-    to {
-      --reveal: 12.5%;
     }
   }
 
