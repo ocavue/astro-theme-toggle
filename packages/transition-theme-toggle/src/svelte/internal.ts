@@ -5,7 +5,12 @@ import {
 } from '../animations/registry.ts'
 import { themeScript } from '../inline-script.gen.ts'
 
-export type { ThemeScriptProps, ThemeToggleProps } from './props.ts'
+export { themeIconAttributes, themeIconHtml } from '../icon.ts'
+export type {
+  ThemeIconProps,
+  ThemeScriptProps,
+  ThemeToggleProps,
+} from './props.ts'
 
 /**
  * @internal

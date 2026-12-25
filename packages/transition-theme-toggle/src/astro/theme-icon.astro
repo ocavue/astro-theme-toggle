@@ -1,0 +1,13 @@
+---
+import {
+  themeIconAttributes,
+  themeIconHtml,
+} from 'transition-theme-toggle/astro/internal/client'
+import type { ThemeIconProps } from 'transition-theme-toggle/astro/internal/props'
+
+export type Props = ThemeIconProps
+
+const props: Props = Astro.props
+---
+
+<svg {...themeIconAttributes} {...props} set:html={themeIconHtml} />
