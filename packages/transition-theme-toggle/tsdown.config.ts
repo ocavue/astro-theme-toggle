@@ -5,6 +5,7 @@ export default defineConfig({
     index: './src/index.ts',
     web: './src/web/index.ts',
     react: './src/react/index.ts',
+    preact: './src/preact/index.ts',
     vue: './src/vue/index.ts',
     solid: './src/solid/index.ts',
     'astro/index': './src/astro/index.ts',

@@ -17,6 +17,7 @@
     "astro",
     "withastro",
     "astro-component",
+    "preact",
     "react",
     "vue",
     "solid",
@@ -29,6 +30,7 @@
     ".": "./src/index.ts",
     "./astro": "./src/astro/index.ts",
     "./astro/internal/props": "./src/astro/props.ts",
+    "./preact": "./src/preact/index.ts",
     "./presets/*": "./src/presets/*.ts",
     "./react": "./src/react/index.ts",
     "./solid": "./src/solid/index.ts",
@@ -45,6 +47,7 @@
   "peerDependencies": {
     "@solidjs/web": "^2.0.0",
     "astro": ">=4.0.0",
+    "preact": ">=10.0.0",
     "react": ">=18.0.0",
     "solid-js": "^2.0.0",
     "vue": ">=3.5.0"
@@ -54,6 +57,9 @@
       "optional": true
     },
     "astro": {
+      "optional": true
+    },
+    "preact": {
       "optional": true
     },
     "react": {
@@ -71,6 +77,8 @@
     "@solidjs/web": "^2.0.6",
     "@types/react": "^19.2.18",
     "astro": "^7.2.2",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
     "react": "^19.2.8",
     "solid-js": "^2.0.6",
     "tsdown": "^0.23.0",
@@ -81,6 +89,7 @@
       ".": "./dist/index.js",
       "./astro": "./dist/astro/index.js",
       "./astro/internal/props": "./dist/astro/props.js",
+      "./preact": "./dist/preact.js",
       "./presets/*": "./dist/presets/*.js",
       "./react": "./dist/react.js",
       "./solid": "./dist/solid.js",

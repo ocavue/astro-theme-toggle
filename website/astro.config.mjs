@@ -1,3 +1,4 @@
+import preact from '@astrojs/preact'
 import react from '@astrojs/react'
 import solid from '@astrojs/solid-js'
 import vue from '@astrojs/vue'
@@ -27,6 +28,7 @@ export default defineConfig({
   ],
   integrations: [
     react({ include: ['**/*-react.tsx'] }),
+    preact({ include: ['**/*-preact.tsx'] }),
     solid({ include: ['**/*-solid.tsx'] }),
     vue(),
   ],
