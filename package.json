@@ -23,7 +23,7 @@
     "@ocavue/tsconfig": "^0.7.1",
     "@types/node": "^22.19.0",
     "eslint": "^10.17.0",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3"
   }
 }

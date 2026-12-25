@@ -85,15 +85,15 @@
   "devDependencies": {
     "@ocavue/tsconfig": "^0.7.1",
     "@solidjs/web": "^2.0.6",
-    "@types/react": "^19.2.18",
+    "@types/react": "^19.3.4",
     "astro": "^7.5.3",
     "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.4",
-    "react": "^19.2.8",
+    "react": "^19.3.1",
     "solid-js": "^2.0.6",
     "svelte": "^5.63.0",
     "tsdown": "^0.23.12",
-    "vue": "^3.5.41"
+    "vue": "^3.5.48"
   },
   "publishConfig": {
     "exports": {

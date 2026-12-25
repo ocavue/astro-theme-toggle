@@ -14,21 +14,21 @@
     "@astrojs/solid-js": "^8.0.1",
     "@astrojs/svelte": "^9.1.7",
     "@astrojs/vue": "^7.1.7",
-    "@lucide/vue": "^1.31.0",
+    "@lucide/vue": "^1.96.0",
     "@solidjs/web": "^2.0.6",
     "astro": "^7.5.3",
-    "lucide-react": "^1.31.0",
+    "lucide-react": "^1.96.0",
     "preact": "^11.3.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "solid-js": "^2.0.6",
     "svelte": "^5.63.0",
     "transition-theme-toggle": "workspace:*",
-    "vue": "^3.5.41"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@ocavue/tsconfig": "^0.7.1",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
   }
 }
