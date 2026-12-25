@@ -22,4 +22,4 @@ export {
   type Theme,
 } from './theme.ts'
 export { themeScript, themeScriptHash } from './inline-script.gen.ts'
-export { handleToggleClick, toggleThemeAt } from './toggle.ts'
+export { handleToggleClick, setThemeAt, toggleThemeAt } from './toggle.ts'

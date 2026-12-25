@@ -19,7 +19,10 @@ export type DisplayTheme = 'light' | 'dark'
 
 const isBrowser = typeof window !== 'undefined'
 
-function getSystemTheme(): DisplayTheme {
+/**
+ * @internal
+ */
+export function getSystemTheme(): DisplayTheme {
   return window.matchMedia(DARK_QUERY).matches ? DARK : LIGHT
 }
 
