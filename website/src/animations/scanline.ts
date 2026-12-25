@@ -24,11 +24,12 @@ export const scanline: TransitionAnimation = async ({
     'inset(0)',
   ]
 
-  const animate = (pseudoElement: string, keyframes: Keyframe[]) =>
-    document.documentElement.animate(keyframes, {
+  const animate = (pseudoElement: string, keyframes: Keyframe[]) => {
+    return document.documentElement.animate(keyframes, {
       duration: 700,
       pseudoElement,
     })
+  }
 
   animate('::view-transition-old(root)', [still, still])
   animate(

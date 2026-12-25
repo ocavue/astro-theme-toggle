@@ -23,11 +23,12 @@ export const clock: TransitionAnimation = async ({
     maskImage: `conic-gradient(at ${x}px ${y}px, #000 ${(i / STEPS) * 360}deg, #0000 0)`,
   }))
 
-  const animate = (pseudoElement: string, keyframes: Keyframe[]) =>
-    document.documentElement.animate(keyframes, {
+  const animate = (pseudoElement: string, keyframes: Keyframe[]) => {
+    return document.documentElement.animate(keyframes, {
       duration: DURATION,
       pseudoElement,
     })
+  }
 
   animate('::view-transition-old(root)', [still, still])
   animate('::view-transition-new(root)', frames)

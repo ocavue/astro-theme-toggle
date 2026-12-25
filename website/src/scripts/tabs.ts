@@ -8,8 +8,9 @@ const KEY_STEPS: Partial<Record<string, number>> = {
 function setupTabs(tablist: HTMLElement): void {
   const tabs = Array.from(tablist.querySelectorAll<HTMLElement>('[role="tab"]'))
 
-  const getSelected = () =>
-    tablist.querySelector<HTMLElement>('[aria-selected="true"]')
+  const getSelected = () => {
+    return tablist.querySelector<HTMLElement>('[aria-selected="true"]')
+  }
   const moveIndicator = trackIndicator(tablist, getSelected)
 
   const select = (selected: HTMLElement) => {

@@ -30,11 +30,12 @@ export const glitch: TransitionAnimation = async ({ update }) => {
     easing: 'steps(1, end)',
   }))
 
-  const animate = (pseudoElement: string, keyframes: Keyframe[]) =>
-    document.documentElement.animate(keyframes, {
+  const animate = (pseudoElement: string, keyframes: Keyframe[]) => {
+    return document.documentElement.animate(keyframes, {
       duration: DURATION,
       pseudoElement,
     })
+  }
 
   animate('::view-transition-old(root)', [still, still])
   animate('::view-transition-new(root)', [
