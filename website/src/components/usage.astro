@@ -9,6 +9,7 @@ import { snippets } from './snippets.ts'
 import TogglePreact from './toggle-preact.tsx'
 import ToggleReact from './toggle-react.tsx'
 import ToggleSolid from './toggle-solid.tsx'
+import ToggleSvelte from './toggle-svelte.svelte'
 import ToggleVue from './toggle-vue.vue'
 ---
 
@@ -68,6 +69,7 @@ import ToggleVue from './toggle-vue.vue'
             {snippet.id === 'preact' && <TogglePreact client:visible />}
             {snippet.id === 'vue' && <ToggleVue client:visible />}
             {snippet.id === 'solid' && <ToggleSolid client:visible />}
+            {snippet.id === 'svelte' && <ToggleSvelte client:visible />}
             {snippet.id === 'html' && (
               <transition-theme-toggle
                 class="live-toggle"

@@ -8,7 +8,7 @@ export interface SnippetLine {
 export interface Snippet {
   id: string
   name: string
-  lang: 'astro' | 'tsx' | 'vue' | 'html'
+  lang: 'astro' | 'tsx' | 'vue' | 'svelte' | 'html'
   lines: SnippetLine[]
 }
 
@@ -99,6 +99,21 @@ import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/vue'`,
   `</template>`,
 ]
 
+const svelte: Template = ({ name, preset }) => [
+  `<script lang="ts">
+  import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/svelte'`,
+  !preset && `\n  import { ${name} } from './${name}'`,
+  `</script>
+
+<svelte:head>
+  <ThemeScript />
+</svelte:head>
+`,
+  preset
+    ? `<ThemeToggle animation="${name}">Toggle</ThemeToggle>`
+    : `<ThemeToggle animation={${name}}>Toggle</ThemeToggle>`,
+]
+
 const html: Template = ({ name, preset }) => [
   preset
     ? `<transition-theme-toggle animation="${name}">`
@@ -151,6 +166,12 @@ export const snippets: Snippet[] = [
     name: 'Solid',
     lang: 'tsx',
     lines: mergeAnimations(jsx('solid', '')),
+  },
+  {
+    id: 'svelte',
+    name: 'Svelte',
+    lang: 'svelte',
+    lines: mergeAnimations(svelte),
   },
   {
     id: 'html',

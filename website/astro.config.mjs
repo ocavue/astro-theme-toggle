@@ -1,6 +1,7 @@
 import preact from '@astrojs/preact'
 import react from '@astrojs/react'
 import solid from '@astrojs/solid-js'
+import svelte from '@astrojs/svelte'
 import vue from '@astrojs/vue'
 import { defineConfig, fontProviders } from 'astro/config'
 
@@ -30,6 +31,7 @@ export default defineConfig({
     react({ include: ['**/*-react.tsx'] }),
     preact({ include: ['**/*-preact.tsx'] }),
     solid({ include: ['**/*-solid.tsx'] }),
+    svelte(),
     vue(),
   ],
 })
