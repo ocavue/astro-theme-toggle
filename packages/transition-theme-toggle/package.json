@@ -86,7 +86,7 @@
     "@ocavue/tsconfig": "^0.7.1",
     "@solidjs/web": "^2.0.6",
     "@types/react": "^19.2.18",
-    "astro": "^7.2.2",
+    "astro": "^7.5.3",
     "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.4",
     "react": "^19.2.8",
