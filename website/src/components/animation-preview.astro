@@ -86,6 +86,54 @@ const { name } = Astro.props
     --preview: preview-grow;
   }
 
+  [data-preview='hexagon'] > .next {
+    --half: calc(var(--grow) * 0.5);
+    --rise: calc(var(--grow) * 0.866);
+
+    clip-path: polygon(
+      calc(var(--far) + var(--grow)) var(--edge),
+      calc(var(--far) + var(--half)) calc(var(--edge) + var(--rise)),
+      calc(var(--far) - var(--half)) calc(var(--edge) + var(--rise)),
+      calc(var(--far) - var(--grow)) var(--edge),
+      calc(var(--far) - var(--half)) calc(var(--edge) - var(--rise)),
+      calc(var(--far) + var(--half)) calc(var(--edge) - var(--rise))
+    );
+    --preview: preview-grow;
+  }
+
+  [data-preview='square'] > .next {
+    clip-path: inset(
+      calc(var(--edge) - var(--grow)) calc(var(--edge) - var(--grow))
+        calc(var(--far) - var(--grow)) calc(var(--far) - var(--grow))
+    );
+    --preview: preview-grow;
+  }
+
+  [data-preview='heart'] > .next {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -3 100 100'%3E%3Cpath d='M50 90C20 65 0 45 0 27C0 10 12 0 27 0C38 0 46 6 50 15C54 6 62 0 73 0C88 0 100 10 100 27C100 45 80 65 50 90Z'/%3E%3C/svg%3E");
+    mask-position: center;
+    mask-repeat: no-repeat;
+    --preview: preview-heart;
+  }
+
+  [data-preview='iris'] > .next {
+    mask-image: radial-gradient(
+      circle at var(--origin),
+      transparent var(--reveal),
+      black 0
+    );
+    --preview: preview-iris;
+  }
+
+  [data-preview='sunburst'] > .next {
+    mask-image: repeating-conic-gradient(
+      from calc(var(--angle) / -2) at var(--origin),
+      black 0 var(--angle),
+      transparent var(--angle) 30deg
+    );
+    --preview: preview-sunburst;
+  }
+
   [data-preview='diagonal'] > .next {
     clip-path: polygon(
       100% 0,
@@ -97,6 +145,15 @@ const { name } = Astro.props
 
   [data-preview='wipe'] > .next {
     --preview: preview-wipe;
+  }
+
+  [data-preview='sweep'] > .next {
+    mask-image: linear-gradient(
+      to left,
+      black var(--reveal),
+      transparent calc(var(--reveal) + 30%)
+    );
+    --preview: preview-sweep;
   }
 
   [data-preview='split'] > .next {
@@ -143,6 +200,21 @@ const { name } = Astro.props
     --preview: preview-blinds;
   }
 
+  [data-preview='mosaic'] > .next {
+    mask-image:
+      repeating-linear-gradient(
+        to right,
+        black 0 var(--reveal),
+        transparent var(--reveal) 12.5%
+      ),
+      repeating-linear-gradient(
+        black 0 calc(var(--reveal) * 1.6),
+        transparent calc(var(--reveal) * 1.6) 20%
+      );
+    mask-composite: intersect;
+    --preview: preview-mosaic;
+  }
+
   [data-preview='glitch'] > .next {
     --preview: preview-glitch;
   }
@@ -153,7 +225,9 @@ const { name } = Astro.props
       [data-preview='split'],
       [data-preview='blur'],
       [data-preview='zoom'],
-      [data-preview='blinds']
+      [data-preview='blinds'],
+      [data-preview='sweep'],
+      [data-preview='mosaic']
     )
     > .next {
     animation-timing-function: var(--ease-in-out);
@@ -162,6 +236,10 @@ const { name } = Astro.props
   :global(:is(:hover, :focus-visible)) > [data-preview='fade'] > .next {
     animation-duration: var(--duration-slow);
     animation-timing-function: linear;
+  }
+
+  :global(:is(:hover, :focus-visible)) > [data-preview='iris'] > .next {
+    animation-timing-function: var(--ease-out);
   }
 
   :global(:is(:hover, :focus-visible)) > [data-preview='clock'] > .next {
@@ -196,6 +274,48 @@ const { name } = Astro.props
   @keyframes preview-blinds {
     to {
       --reveal: 25%;
+    }
+  }
+
+  @keyframes preview-sunburst {
+    to {
+      --angle: 30deg;
+    }
+  }
+
+  @keyframes preview-mosaic {
+    to {
+      --reveal: 12.5%;
+    }
+  }
+
+  @keyframes preview-iris {
+    from {
+      --reveal: 150%;
+    }
+
+    to {
+      --reveal: 0%;
+    }
+  }
+
+  @keyframes preview-sweep {
+    from {
+      --reveal: -30%;
+    }
+
+    to {
+      --reveal: 100%;
+    }
+  }
+
+  @keyframes preview-heart {
+    from {
+      mask-size: 0%;
+    }
+
+    to {
+      mask-size: 500%;
     }
   }
 

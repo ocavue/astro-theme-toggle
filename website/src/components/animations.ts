@@ -13,16 +13,27 @@ const PRESET_NAMES: AnimationName[] = [
   'ripple',
   'circle',
   'diamond',
+  'hexagon',
+  'square',
+  'sparkle',
+  'heart',
+  'iris',
+  'clock',
+  'sunburst',
   'diagonal',
   'wipe',
+  'sweep',
   'split',
+  'scanline',
+  'blinds',
+  'mosaic',
   'blur',
   'zoom',
   'fade',
   'none',
 ]
 
-const CUSTOM_NAMES = ['scanline', 'sparkle', 'clock', 'blinds', 'glitch']
+const CUSTOM_NAMES = ['glitch']
 
 export const CUSTOM_ANIMATIONS: AnimationInfo[] = CUSTOM_NAMES.map((name) => ({
   name,
