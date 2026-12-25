@@ -45,9 +45,9 @@ function setupThemeSwitch(container: HTMLElement): void {
   }
 
   render()
-  const moveIndicator = trackIndicator(container, () =>
-    container.querySelector<HTMLElement>('[aria-pressed="true"]'),
-  )
+  const moveIndicator = trackIndicator(container, () => {
+    return container.querySelector<HTMLElement>('[aria-pressed="true"]')
+  })
   subscribeThemeChange(() => {
     render()
     moveIndicator()

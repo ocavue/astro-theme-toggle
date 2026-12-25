@@ -4,10 +4,10 @@
  * The source text of a script that applies the theme. Put it in an inline
  * `<script>` in the `<head>`, so that it runs before the page paints.
  */
-export const themeScript = "(function(){let e=`theme-toggle`,t=`(prefers-color-scheme: dark)`,n=`light`,r=`dark`,i=`system`,a=typeof window<`u`;function o(){return window.matchMedia(t).matches?r:n}function s(){if(!a)return i;let t=localStorage.getItem(e);return t===n||t===r?t:i}function c(){if(!a)return n;let e=s();return e===i?o():e}function l(){if(!a)return;let e=document.documentElement,t=c();e.classList.toggle(r,t===r),e.dataset.theme=t,e.style.colorScheme=t}function u(n,r){window.matchMedia(t).addEventListener(`change`,n,{signal:r}),window.addEventListener(`storage`,t=>{(t.key===e||t.key===null)&&n()},{signal:r})}l(),document.addEventListener(`astro:after-swap`,l),u(l)})();"
+export const themeScript = "(function(){let e=`theme-toggle`,t=`(prefers-color-scheme: dark)`,n=`light`,r=`dark`,i=`system`,a=typeof window<`u`;function o(){return window.matchMedia(t).matches?r:n}function s(){if(!a)return i;let t=localStorage.getItem(e);return t===n||t===r?t:i}function c(){if(!a)return n;let e=s();return e===i?o():e}function l(){if(!a)return;let e=document.documentElement,t=c();e.classList.toggle(r,t===r),e.dataset.theme=t,e.style.colorScheme=t}l(),document.addEventListener(`astro:after-swap`,l),function(n,r){window.matchMedia(t).addEventListener(`change`,n,{signal:r}),window.addEventListener(`storage`,t=>{(t.key===e||t.key===null)&&n()},{signal:r})}(l)})();"
 
 /**
  * The hash of `themeScript`, for the `script-src` directive of a Content
  * Security Policy.
  */
-export const themeScriptHash = "sha256-e7R2IXtMnJOVSZGA/YVq5i8iNMxwrbG3Y8r7SE+2lvk="
+export const themeScriptHash = "sha256-iDRIINpXIk0HSpXEyPf3Ld9wPfQu7mqWIvRdfyan1UY="
