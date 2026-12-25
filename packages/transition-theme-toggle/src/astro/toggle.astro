@@ -9,7 +9,7 @@ export type Props = ToggleProps
 const props: Props = Astro.props
 ---
 
-<transition-theme-toggle {...props}>
+<transition-theme-toggle aria-label="Toggle theme" {...props}>
   <div class="transition-theme-toggle-icon-light">
     <slot name="icon-light">
       <IconSunSvg />
