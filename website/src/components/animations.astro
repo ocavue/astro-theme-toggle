@@ -1,14 +1,12 @@
 ---
 import AnimationTile from './animation-tile.astro'
-import { CUSTOM_ANIMATION, PRESET_ANIMATIONS } from './animations.ts'
+import { ANIMATIONS } from './animations.ts'
 import Section from './section.astro'
-
-const animations = [...PRESET_ANIMATIONS, CUSTOM_ANIMATION]
 ---
 
 <Section id="animations" label="Animations">
   <div class="grid">
-    {animations.map((animation) => <AnimationTile animation={animation} />)}
+    {ANIMATIONS.map((animation) => <AnimationTile animation={animation} />)}
   </div>
 </Section>
 

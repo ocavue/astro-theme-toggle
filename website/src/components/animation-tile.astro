@@ -1,6 +1,6 @@
 ---
 import AnimationPreview from './animation-preview.astro'
-import type { AnimationInfo } from './animations.ts'
+import { DEFAULT_ANIMATION, type AnimationInfo } from './animations.ts'
 import Keycap from './keycap.astro'
 
 interface Props {
@@ -15,9 +15,10 @@ const custom = !animation.preset
   class="tile"
   animation={animation.preset}
   aria-label={`Run ${animation.name}`}
+  aria-current={animation.name === DEFAULT_ANIMATION ? 'true' : 'false'}
   aria-keyshortcuts={animation.key}
   data-hotkey={animation.key}
-  data-custom-animation={custom ? '' : undefined}
+  data-animation-tile={animation.name}
 >
   <span class="top">
     <span class="name">{animation.name}</span>
@@ -67,6 +68,15 @@ const custom = !animation.preset
   .name {
     font-size: var(--text-base);
     font-weight: var(--weight-medium);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .tile[aria-current='true'] {
+    box-shadow: inset 0 var(--border-focus) 0 var(--color-accent);
+  }
+
+  .tile[aria-current='true'] .name {
+    color: var(--color-accent);
   }
 
   .badge {

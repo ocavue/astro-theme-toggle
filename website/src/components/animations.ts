@@ -1,5 +1,7 @@
 import type { AnimationName } from 'transition-theme-toggle'
 
+import { GITHUB_URL } from '../site.ts'
+
 export interface AnimationInfo {
   name: string
   preset?: AnimationName
@@ -8,7 +10,9 @@ export interface AnimationInfo {
   duration: string
 }
 
-export const PRESET_ANIMATIONS: AnimationInfo[] = [
+export const DEFAULT_ANIMATION = 'ripple'
+
+const PRESET_ANIMATIONS: AnimationInfo[] = [
   {
     name: 'ripple',
     preset: 'ripple',
@@ -33,9 +37,15 @@ export const PRESET_ANIMATIONS: AnimationInfo[] = [
   { name: 'none', preset: 'none', key: '4', property: 'none', duration: '0ms' },
 ]
 
-export const CUSTOM_ANIMATION: AnimationInfo = {
-  name: 'scanline',
-  key: '5',
-  property: 'clip-path',
-  duration: '700ms',
+export const CUSTOM_ANIMATIONS: AnimationInfo[] = [
+  { name: 'scanline', key: '5', property: 'clip-path', duration: '700ms' },
+]
+
+export const ANIMATIONS: AnimationInfo[] = [
+  ...PRESET_ANIMATIONS,
+  ...CUSTOM_ANIMATIONS,
+]
+
+export function getSourceUrl(animation: AnimationInfo): string {
+  return `${GITHUB_URL}/blob/master/website/src/animations/${animation.name}.ts`
 }

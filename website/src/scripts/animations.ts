@@ -3,9 +3,19 @@ import {
   type ThemeToggleElement,
 } from 'transition-theme-toggle/web'
 
-import { scanline } from '../components/scanline.ts'
+import { customAnimations } from '../animations/index.ts'
+
+import {
+  getSelectedAnimation,
+  selectAnimation,
+  subscribeSelection,
+} from './selection.ts'
 
 const PRESSED_MS = 160
+
+const tiles = Array.from(
+  document.querySelectorAll<ThemeToggleElement>('[data-animation-tile]'),
+)
 
 function isTyping(target: EventTarget | null): boolean {
   return (
@@ -29,12 +39,21 @@ function handleHotkey(event: KeyboardEvent): void {
   element.click()
 }
 
-registerCustomElement()
-
-for (const element of document.querySelectorAll<ThemeToggleElement>(
-  '[data-custom-animation]',
-)) {
-  element.customAnimation = scanline
+function markSelectedTile(): void {
+  const selected = getSelectedAnimation()
+  for (const tile of tiles) {
+    const current = tile.dataset.animationTile === selected
+    tile.setAttribute('aria-current', String(current))
+  }
 }
 
+registerCustomElement()
+
+for (const tile of tiles) {
+  const name = tile.dataset.animationTile ?? ''
+  tile.customAnimation = customAnimations[name]
+  tile.addEventListener('click', () => selectAnimation(name))
+}
+
+subscribeSelection(markSelectedTile)
 document.addEventListener('keydown', handleHotkey)
