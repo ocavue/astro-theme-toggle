@@ -1,0 +1,91 @@
+{
+  "name": "transition-theme-toggle",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "Toggle between light and dark themes with animated transitions",
+  "author": "ocavue <ocavue@gmail.com>",
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/ocavue",
+  "homepage": "https://astro-theme-toggle.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ocavue/astro-theme-toggle.git",
+    "directory": "packages/transition-theme-toggle"
+  },
+  "bugs": "https://github.com/ocavue/astro-theme-toggle/issues",
+  "keywords": [
+    "astro",
+    "withastro",
+    "astro-component",
+    "react",
+    "vue",
+    "solid",
+    "theme",
+    "dark-mode",
+    "view-transitions"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./astro": "./src/astro/index.ts",
+    "./astro/internal/props": "./src/astro/props.ts",
+    "./presets/*": "./src/presets/*.ts",
+    "./react": "./src/react/index.ts",
+    "./solid": "./src/solid/index.ts",
+    "./vue": "./src/vue/index.ts",
+    "./web": "./src/web/index.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "gen": "node ./scripts/gen-inline-script.ts",
+    "build": "pnpm run gen && tsdown"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "astro": ">=4.0.0",
+    "react": ">=18.0.0",
+    "solid-js": "^2.0.0",
+    "vue": ">=3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@solidjs/web": {
+      "optional": true
+    },
+    "astro": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@ocavue/tsconfig": "^0.7.1",
+    "@solidjs/web": "^2.0.6",
+    "@types/react": "^19.2.18",
+    "astro": "^7.2.2",
+    "react": "^19.2.8",
+    "solid-js": "^2.0.6",
+    "tsdown": "^0.23.0",
+    "vue": "^3.5.41"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./astro": "./dist/astro/index.js",
+      "./astro/internal/props": "./dist/astro/props.js",
+      "./presets/*": "./dist/presets/*.js",
+      "./react": "./dist/react.js",
+      "./solid": "./dist/solid.js",
+      "./vue": "./dist/vue.js",
+      "./web": "./dist/web.js"
+    }
+  }
+}

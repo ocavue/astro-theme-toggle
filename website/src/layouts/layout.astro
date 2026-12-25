@@ -1,0 +1,24 @@
+---
+import '../styles/global.css'
+
+import { ThemeScript } from 'transition-theme-toggle/astro'
+
+const title = 'transition-theme-toggle'
+const description =
+  'A light and dark theme toggle with animated transitions, for Astro, React, Vue, Solid, and plain HTML.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <ThemeScript />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

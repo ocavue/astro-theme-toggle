@@ -1,0 +1,84 @@
+<div class="switch" role="group" aria-label="Theme">
+  <button type="button" data-theme-value="system" aria-label="System">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+  </button>
+  <button type="button" data-theme-value="light" aria-label="Light">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+  </button>
+  <button type="button" data-theme-value="dark" aria-label="Dark">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+  </button>
+</div>
+
+<script>
+  import {
+    getDisplayTheme,
+    getTheme,
+    setTheme,
+    subscribeThemeChange,
+    type Theme,
+  } from 'transition-theme-toggle'
+  import { ripple } from 'transition-theme-toggle/presets/ripple'
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-theme-value]',
+  )
+
+  function render() {
+    const theme = getTheme()
+    for (const button of buttons) {
+      const pressed = button.dataset.themeValue === theme
+      button.setAttribute('aria-pressed', String(pressed))
+    }
+  }
+
+  function getNextDisplayTheme(theme: Theme) {
+    if (theme !== 'system') return theme
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    return dark ? 'dark' : 'light'
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', (event) => {
+      const theme = button.dataset.themeValue as Theme
+      const update = () => setTheme(theme)
+      if (getNextDisplayTheme(theme) === getDisplayTheme()) {
+        update()
+      } else {
+        void ripple({ update, clientX: event.clientX, clientY: event.clientY })
+      }
+    })
+  }
+
+  subscribeThemeChange(render)
+  render()
+</script>
+
+<style>
+  .switch {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: color 0.15s;
+  }
+
+  button:hover {
+    color: var(--fg);
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+</style>

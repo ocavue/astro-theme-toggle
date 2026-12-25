@@ -17,3 +17,6 @@ node_modules
 temp
 dist-types
 *.tsbuildinfo
+
+# Generated
+packages/transition-theme-toggle/src/inline-script.gen.ts

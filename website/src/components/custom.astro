@@ -1,0 +1,25 @@
+---
+import { Code } from 'astro:components'
+
+import source from './sparkle.ts?raw'
+---
+
+<section class="container section">
+  <h2 class="label">Custom</h2>
+  <div class="frame code">
+    <Code
+      code={source.trim()}
+      lang="ts"
+      themes={{ light: 'github-light', dark: 'github-dark' }}
+      defaultColor={false}
+    />
+  </div>
+</section>
+
+<style>
+  .frame {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+</style>

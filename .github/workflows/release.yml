@@ -5,24 +5,19 @@ on:
     branches:
       - master
 
-jobs:
-  version:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
-        id: release-please
-        with:
-          release-type: node
-    outputs:
-      release_created: ${{ steps.release-please.outputs.release_created }}
+permissions: {}
 
-  publish:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
       id-token: write
-    needs: [version]
-    if: ${{ needs.version.outputs.release_created }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -31,5 +26,10 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Publish to NPM
-        run: pnpm publish
+      - name: Version or publish
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          version-script: pnpm run ci:version
+          publish-script: pnpm run ci:publish
+          commit-message: 'chore: version packages'
+          pr-title: 'chore: version packages'
