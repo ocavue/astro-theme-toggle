@@ -1,17 +1,11 @@
-const STYLE_ID = 'transition-theme-toggle-temporary-styles'
 const STYLE_CONTENT =
   '::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }'
 
-function removeTemporaryStyles() {
-  document.getElementById(STYLE_ID)?.remove()
-}
-
-function injectTemporaryStyles() {
-  removeTemporaryStyles()
+function injectTemporaryStyles(): HTMLStyleElement {
   const style = document.createElement('style')
-  style.id = STYLE_ID
   style.textContent = STYLE_CONTENT
   document.head.appendChild(style)
+  return style
 }
 
 /**
@@ -28,10 +22,11 @@ export async function startPlainViewTransition(
     return false
   }
 
-  injectTemporaryStyles()
+  const style = injectTemporaryStyles()
+  const removeStyle = () => style.remove()
 
   const transition = document.startViewTransition(update)
-  void transition.finished.then(removeTemporaryStyles)
+  void transition.finished.then(removeStyle, removeStyle)
 
   try {
     await transition.ready
