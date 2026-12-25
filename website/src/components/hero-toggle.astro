@@ -2,7 +2,11 @@
 import Icon from './icon.astro'
 ---
 
-<transition-theme-toggle class="dial" aria-label="Toggle theme">
+<transition-theme-toggle
+  class="dial"
+  aria-label="Toggle theme"
+  data-live-toggle
+>
   <span class="ring" aria-hidden="true"></span>
   <span class="face">
     <Icon name="sun" class="icon-sun" />

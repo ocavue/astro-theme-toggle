@@ -35,3 +35,4 @@ for (const tile of tiles) {
 }
 
 subscribeSelection(markSelectedTile)
+markSelectedTile()
