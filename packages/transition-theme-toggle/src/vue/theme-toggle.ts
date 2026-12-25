@@ -12,6 +12,7 @@ import { handleToggleClick } from '../toggle.ts'
  */
 export const ThemeToggle = /* @__PURE__ */ defineComponent({
   name: 'ThemeToggle',
+  inheritAttrs: false,
   props: {
     /**
      * The name of a built-in animation, or your own animation function.
@@ -23,7 +24,7 @@ export const ThemeToggle = /* @__PURE__ */ defineComponent({
       default: undefined,
     },
   },
-  setup(props, { slots }) {
+  setup(props, { attrs, slots }) {
     onMounted(() => {
       const animationName = getAnimationName(props.animation)
       if (animationName) {
@@ -36,8 +37,17 @@ export const ThemeToggle = /* @__PURE__ */ defineComponent({
         'button',
         {
           type: 'button',
+          ...attrs,
           onClick: (event: MouseEvent) => {
-            handleToggleClick(event, props.animation)
+            const listeners = [attrs.onClick].flat()
+            for (const listener of listeners) {
+              if (typeof listener === 'function') {
+                ;(listener as (event: MouseEvent) => void)(event)
+              }
+            }
+            if (!event.defaultPrevented) {
+              handleToggleClick(event, props.animation)
+            }
           },
         },
         slots.default?.(),
