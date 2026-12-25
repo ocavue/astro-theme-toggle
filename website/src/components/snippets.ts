@@ -1,12 +1,45 @@
+import { ANIMATIONS, type AnimationInfo } from './animations.ts'
+
+export interface SnippetLine {
+  text: string
+  animation?: string
+}
+
 export interface Snippet {
   id: string
   name: string
   lang: 'astro' | 'tsx' | 'vue' | 'html'
   tag: string
-  code: string
+  lines: SnippetLine[]
 }
 
-const astro = `---
+type Template = (animation: AnimationInfo) => Array<string | false>
+
+function toLines(text: string | false, animation?: string): SnippetLine[] {
+  if (text === false) return []
+  return text.split('\n').map((line) => ({ text: line, animation }))
+}
+
+function mergeAnimations(template: Template): SnippetLine[] {
+  const variants = ANIMATIONS.map((animation) => template(animation))
+  const [first = []] = variants
+
+  return first.flatMap((text, i) => {
+    const texts = variants.map((variant) => variant[i] ?? false)
+    if (texts.every((other) => other === text)) return toLines(text)
+    return texts.flatMap((other, j) => toLines(other, ANIMATIONS[j]?.name))
+  })
+}
+
+export function getCode(lines: SnippetLine[], animation: string): string {
+  return lines
+    .filter((line) => !line.animation || line.animation === animation)
+    .map((line) => line.text)
+    .join('\n')
+}
+
+const astro: Template = ({ name, preset }) => [
+  `---
 import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
 ---
 
@@ -14,86 +47,115 @@ import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
   <head>
     <ThemeScript />
   </head>
-  <body>
-    <Toggle animation="ripple" />
-  </body>
-</html>`
+  <body>`,
+  preset ? `    <Toggle animation="${name}" />` : `    <Toggle />`,
+  !preset &&
+    `
+    <script>
+      import { ${name} } from './${name}'
 
-const react = `import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/react'
+      for (const toggle of document.querySelectorAll('transition-theme-toggle')) {
+        toggle.customAnimation = ${name}
+      }
+    </script>`,
+  `  </body>
+</html>`,
+]
 
+function jsx(entry: string, htmlAttributes: string): Template {
+  return ({ name, preset }) => [
+    `import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/${entry}'`,
+    !preset && `\nimport { ${name} } from './${name}'`,
+    `
 export default function Layout() {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en"${htmlAttributes}>
       <head>
         <ThemeScript />
       </head>
-      <body>
-        <ThemeToggle animation="ripple">Toggle</ThemeToggle>
-      </body>
+      <body>`,
+    preset
+      ? `        <ThemeToggle animation="${name}">Toggle</ThemeToggle>`
+      : `        <ThemeToggle animation={${name}}>Toggle</ThemeToggle>`,
+    `      </body>
     </html>
   )
-}`
+}`,
+  ]
+}
 
-const vue = `<script setup lang="ts">
-import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/vue'
-</script>
+const vue: Template = ({ name, preset }) => [
+  `<script setup lang="ts">
+import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/vue'`,
+  !preset && `\nimport { ${name} } from './${name}'`,
+  `</script>
 
 <template>
   <Head>
     <ThemeScript />
-  </Head>
-  <ThemeToggle animation="ripple">Toggle</ThemeToggle>
-</template>`
+  </Head>`,
+  preset
+    ? `  <ThemeToggle animation="${name}">Toggle</ThemeToggle>`
+    : `  <ThemeToggle :animation="${name}">Toggle</ThemeToggle>`,
+  `</template>`,
+]
 
-const solid = `import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/solid'
-
-export default function Layout() {
-  return (
-    <html lang="en">
-      <head>
-        <ThemeScript />
-      </head>
-      <body>
-        <ThemeToggle animation="ripple">Toggle</ThemeToggle>
-      </body>
-    </html>
-  )
-}`
-
-const html = `<transition-theme-toggle animation="ripple">
-  Toggle
+const html: Template = ({ name, preset }) => [
+  preset
+    ? `<transition-theme-toggle animation="${name}">`
+    : `<transition-theme-toggle>`,
+  `  Toggle
 </transition-theme-toggle>
 
 <script type="module">
   import { applyTheme } from 'transition-theme-toggle'
-  import { registerCustomElement } from 'transition-theme-toggle/web'
-
+  import { registerCustomElement } from 'transition-theme-toggle/web'`,
+  !preset && `\n  import { ${name} } from './${name}.js'`,
+  `
   applyTheme()
-  registerCustomElement()
-</script>`
+  registerCustomElement()`,
+  !preset &&
+    `
+  for (const toggle of document.querySelectorAll('transition-theme-toggle')) {
+    toggle.customAnimation = ${name}
+  }`,
+  `</script>`,
+]
 
 export const snippets: Snippet[] = [
-  { id: 'astro', name: 'Astro', lang: 'astro', tag: '<Toggle />', code: astro },
+  {
+    id: 'astro',
+    name: 'Astro',
+    lang: 'astro',
+    tag: '<Toggle />',
+    lines: mergeAnimations(astro),
+  },
   {
     id: 'react',
     name: 'React',
     lang: 'tsx',
     tag: '<ThemeToggle />',
-    code: react,
+    lines: mergeAnimations(jsx('react', ' suppressHydrationWarning')),
   },
-  { id: 'vue', name: 'Vue', lang: 'vue', tag: '<ThemeToggle />', code: vue },
+  {
+    id: 'vue',
+    name: 'Vue',
+    lang: 'vue',
+    tag: '<ThemeToggle />',
+    lines: mergeAnimations(vue),
+  },
   {
     id: 'solid',
     name: 'Solid',
     lang: 'tsx',
     tag: '<ThemeToggle />',
-    code: solid,
+    lines: mergeAnimations(jsx('solid', '')),
   },
   {
     id: 'html',
     name: 'HTML',
     lang: 'html',
     tag: '<transition-theme-toggle>',
-    code: html,
+    lines: mergeAnimations(html),
   },
 ]

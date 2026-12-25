@@ -135,6 +135,7 @@
   --duration-slow: 280ms;
   --duration-preview: 500ms;
   --duration-preview-long: 700ms;
+  --duration-flash: 900ms;
 
   /* Motion: easings */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -166,6 +167,7 @@
     --duration-slow: 0ms;
     --duration-preview: 0ms;
     --duration-preview-long: 0ms;
+    --duration-flash: 0ms;
     --shift-press: 0rem;
     --scale-press: 1;
     --scale-hover: 1;
