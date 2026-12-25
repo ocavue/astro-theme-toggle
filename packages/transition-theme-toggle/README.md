@@ -54,7 +54,7 @@ import {
 
 ## Animations
 
-The `animation` prop takes `"ripple"` (default), `"sparkle"`, `"mosaic"`, `"heart"`, `"clock"`, `"scanline"`, `"sweep"`, `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"diagonal"`, `"wipe"`, `"split"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`, or your own function. A built-in animation loads on demand.
+The `animation` prop takes `"ripple"` (default), `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"wipe"`, `"sweep"`, `"diagonal"`, `"split"`, `"scanline"`, `"sparkle"`, `"heart"`, `"mosaic"`, `"clock"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`, or your own function. A built-in animation loads on demand.
 
 To change how a built-in animation plays, pass an object with its `name` and options:
 

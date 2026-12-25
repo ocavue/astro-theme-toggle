@@ -8,19 +8,19 @@ import type {
 
 interface AnimationOptionsMap {
   ripple: RevealAnimationOptions
-  sparkle: SparkleAnimationOptions
-  mosaic: RevealAnimationOptions
-  heart: RevealAnimationOptions
-  clock: RevealAnimationOptions
-  scanline: RevealAnimationOptions
-  sweep: RevealAnimationOptions
   circle: RevealAnimationOptions
   diamond: RevealAnimationOptions
   hexagon: RevealAnimationOptions
   square: RevealAnimationOptions
-  diagonal: RevealAnimationOptions
   wipe: RevealAnimationOptions
+  sweep: RevealAnimationOptions
+  diagonal: RevealAnimationOptions
   split: RevealAnimationOptions
+  scanline: RevealAnimationOptions
+  sparkle: SparkleAnimationOptions
+  heart: RevealAnimationOptions
+  mosaic: RevealAnimationOptions
+  clock: RevealAnimationOptions
   blur: AnimationTimingOptions
   zoom: AnimationTimingOptions
   fade: object
@@ -48,16 +48,6 @@ const loaders: {
   [Name in AnimationName]: () => Promise<PresetAnimation<Name>>
 } = {
   ripple: () => import('../presets/ripple.ts').then((module) => module.ripple),
-  sparkle: () => {
-    return import('../presets/sparkle.ts').then((module) => module.sparkle)
-  },
-  mosaic: () => import('../presets/mosaic.ts').then((module) => module.mosaic),
-  heart: () => import('../presets/heart.ts').then((module) => module.heart),
-  clock: () => import('../presets/clock.ts').then((module) => module.clock),
-  scanline: () => {
-    return import('../presets/scanline.ts').then((module) => module.scanline)
-  },
-  sweep: () => import('../presets/sweep.ts').then((module) => module.sweep),
   circle: () => import('../presets/circle.ts').then((module) => module.circle),
   diamond: () => {
     return import('../presets/diamond.ts').then((module) => module.diamond)
@@ -66,11 +56,21 @@ const loaders: {
     return import('../presets/hexagon.ts').then((module) => module.hexagon)
   },
   square: () => import('../presets/square.ts').then((module) => module.square),
+  wipe: () => import('../presets/wipe.ts').then((module) => module.wipe),
+  sweep: () => import('../presets/sweep.ts').then((module) => module.sweep),
   diagonal: () => {
     return import('../presets/diagonal.ts').then((module) => module.diagonal)
   },
-  wipe: () => import('../presets/wipe.ts').then((module) => module.wipe),
   split: () => import('../presets/split.ts').then((module) => module.split),
+  scanline: () => {
+    return import('../presets/scanline.ts').then((module) => module.scanline)
+  },
+  sparkle: () => {
+    return import('../presets/sparkle.ts').then((module) => module.sparkle)
+  },
+  heart: () => import('../presets/heart.ts').then((module) => module.heart),
+  mosaic: () => import('../presets/mosaic.ts').then((module) => module.mosaic),
+  clock: () => import('../presets/clock.ts').then((module) => module.clock),
   blur: () => import('../presets/blur.ts').then((module) => module.blur),
   zoom: () => import('../presets/zoom.ts').then((module) => module.zoom),
   fade: () => import('../presets/fade.ts').then((module) => module.fade),
