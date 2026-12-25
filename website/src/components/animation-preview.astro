@@ -56,6 +56,7 @@ const { name } = Astro.props
   :global(:is(:hover, :focus-visible)) > .preview > .next {
     opacity: 1;
     transition: none;
+    animation-name: var(--preview);
     animation-duration: var(--duration-preview);
     animation-timing-function: var(--ease-in);
     animation-fill-mode: both;
@@ -67,12 +68,12 @@ const { name } = Astro.props
       black calc(var(--reveal) * 0.7),
       transparent var(--reveal)
     );
-    animation-name: preview-reveal;
+    --preview: preview-reveal;
   }
 
   [data-preview='circle'] > .next {
     clip-path: circle(var(--reveal) at var(--origin));
-    animation-name: preview-reveal;
+    --preview: preview-reveal;
   }
 
   [data-preview='diamond'] > .next {
@@ -82,7 +83,7 @@ const { name } = Astro.props
       var(--far) calc(var(--edge) + var(--grow)),
       calc(var(--far) - var(--grow)) var(--edge)
     );
-    animation-name: preview-grow;
+    --preview: preview-grow;
   }
 
   [data-preview='diagonal'] > .next {
@@ -91,38 +92,38 @@ const { name } = Astro.props
       calc(100% - var(--grow)) 0,
       100% var(--grow)
     );
-    animation-name: preview-grow;
+    --preview: preview-grow;
   }
 
   [data-preview='wipe'] > .next {
-    animation-name: preview-wipe;
+    --preview: preview-wipe;
   }
 
   [data-preview='split'] > .next {
-    animation-name: preview-split;
+    --preview: preview-split;
   }
 
   [data-preview='blur'] > .next {
-    animation-name: preview-blur;
+    --preview: preview-blur;
   }
 
   [data-preview='zoom'] > .next {
-    animation-name: preview-zoom;
+    --preview: preview-zoom;
   }
 
   [data-preview='fade'] > .next {
-    animation-name: preview-fade;
+    --preview: preview-fade;
   }
 
   [data-preview='scanline'] > .next {
-    animation-name: preview-scanline;
+    --preview: preview-scanline;
   }
 
   [data-preview='sparkle'] > .next {
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0Q50 50 100 50Q50 50 50 100Q50 50 0 50Q50 50 50 0Z'/%3E%3C/svg%3E");
     mask-position: center;
     mask-repeat: no-repeat;
-    animation-name: preview-sparkle;
+    --preview: preview-sparkle;
   }
 
   [data-preview='clock'] > .next {
@@ -131,7 +132,7 @@ const { name } = Astro.props
       black var(--angle),
       transparent 0
     );
-    animation-name: preview-angle;
+    --preview: preview-angle;
   }
 
   [data-preview='blinds'] > .next {
@@ -139,11 +140,11 @@ const { name } = Astro.props
       black 0 var(--reveal),
       transparent var(--reveal) 25%
     );
-    animation-name: preview-blinds;
+    --preview: preview-blinds;
   }
 
   [data-preview='glitch'] > .next {
-    animation-name: preview-glitch;
+    --preview: preview-glitch;
   }
 
   :global(:is(:hover, :focus-visible))
