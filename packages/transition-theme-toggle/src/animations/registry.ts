@@ -80,6 +80,7 @@ const loaders: {
     return import('../presets/scanline.ts').then((module) => module.default)
   },
   sparkle: () => {
+    // fixme: remove this return
     return import('../presets/sparkle.ts').then((module) => module.default)
   },
   heart: () => import('../presets/heart.ts').then((module) => module.default),
