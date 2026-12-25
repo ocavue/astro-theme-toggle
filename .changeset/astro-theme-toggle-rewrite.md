@@ -2,11 +2,12 @@
 'astro-theme-toggle': minor
 ---
 
-`astro-theme-toggle` now exports the Astro components of [`transition-theme-toggle`](https://www.npmjs.com/package/transition-theme-toggle).
+- `Toggle` has an `animation` prop: `"ripple"`, `"circle"`, `"fade"`, or `"none"`.
+- The theme follows the system theme until the user picks one, and stays in sync across tabs.
 
 Breaking changes:
 
 - The custom element is `<transition-theme-toggle>`. Its icon classes are `transition-theme-toggle-icon-light` and `transition-theme-toggle-icon-dark`.
-- The `astro-theme-toggle/client` and `astro-theme-toggle/components` entries are removed. Import `ThemeScript` and `Toggle` from `astro-theme-toggle`, and the JavaScript API from `transition-theme-toggle`.
+- The `astro-theme-toggle/client` and `astro-theme-toggle/components` entries are removed. Import everything from `astro-theme-toggle`.
 - `getTheme()` can return `"system"`. Use `getDisplayTheme()` for the theme that the page shows.
 - The `window.astroThemeToggle` global is removed.

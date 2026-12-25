@@ -6,14 +6,30 @@ A light and dark theme toggle with animated transitions, for Astro.
 
 **[See the demos and examples →](https://astro-theme-toggle.pages.dev)**
 
-This package exports the Astro components of [transition-theme-toggle](https://www.npmjs.com/package/transition-theme-toggle). The two imports below are equal:
+## Installation
+
+```bash
+npm install astro-theme-toggle
+```
+
+## Usage
 
 ```astro
 ---
 import { ThemeScript, Toggle } from 'astro-theme-toggle'
-import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
 ---
+
+<html lang="en">
+  <head>
+    <ThemeScript />
+  </head>
+  <body>
+    <Toggle animation="ripple" />
+  </body>
+</html>
 ```
+
+The `animation` prop takes `"ripple"` (default), `"circle"`, `"fade"`, or `"none"`.
 
 ## License
 
