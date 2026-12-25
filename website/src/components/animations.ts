@@ -5,6 +5,7 @@ import { GITHUB_URL } from '../site.ts'
 export interface AnimationInfo {
   name: string
   preset?: AnimationName
+  temporary?: boolean
 }
 
 export const DEFAULT_ANIMATION = 'ripple'
@@ -35,9 +36,20 @@ const PRESET_NAMES: AnimationName[] = [
 
 const CUSTOM_NAMES = ['glitch']
 
-export const CUSTOM_ANIMATIONS: AnimationInfo[] = CUSTOM_NAMES.map((name) => ({
-  name,
-}))
+// TODO: Temporary. Keep one sunburst variant and remove the others.
+const TEMPORARY_NAMES = [
+  'sunburstA',
+  'sunburstB',
+  'sunburstC',
+  'sunburstD',
+  'sunburstE',
+  'sunburstF',
+]
+
+export const CUSTOM_ANIMATIONS: AnimationInfo[] = [
+  ...CUSTOM_NAMES.map((name) => ({ name })),
+  ...TEMPORARY_NAMES.map((name) => ({ name, temporary: true })),
+]
 
 export const ANIMATIONS: AnimationInfo[] = [
   ...PRESET_NAMES.map((name) => ({ name, preset: name })),

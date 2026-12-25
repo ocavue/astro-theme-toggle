@@ -22,7 +22,7 @@ const custom = !animation.preset
   </span>
   <span class="stage">
     <AnimationPreview name={animation.name} />
-    {custom && <span class="badge">custom</span>}
+    {custom && <span class="badge">{animation.temporary ? 'temporary' : 'custom'}</span>}
   </span>
 </transition-theme-toggle>
 
