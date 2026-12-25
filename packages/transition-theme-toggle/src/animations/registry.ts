@@ -55,12 +55,12 @@ const loaders: {
     PresetAnimation<AnimationOptionsMap[Name]>
   >
 } & {
-  [Name in PlainAnimationName]: () => Promise<TransitionAnimation>
+  [Name in PlainAnimationName]: () => Promise<TransitionAnimation> // FIXME: Promise<TransitionAnimation> => Promise<{default: TransitionAnimation}>
 } = {
   ripple: () => import('../presets/ripple.ts').then((module) => module.default),
   circle: () => import('../presets/circle.ts').then((module) => module.default),
   mosaic: () => import('../presets/mosaic.ts').then((module) => module.default),
-  sweep: () => import('../presets/sweep.ts').then((module) => module.default),
+  sweep: () => import('../presets/sweep.ts').then((module) => module.default), // FIXME: remove .then((module) => module.default) and remove all "return" in "loaders"
   wipe: () => import('../presets/wipe.ts').then((module) => module.default),
   diagonal: () => {
     return import('../presets/diagonal.ts').then((module) => module.default)
