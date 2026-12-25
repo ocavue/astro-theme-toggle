@@ -4,7 +4,7 @@
 
 Add transition animations and a system theme preference.
 
-- `Toggle` has an `animation` prop: `"ripple"`, `"circle"`, `"diamond"`, `"hexagon"`, `"square"`, `"wipe"`, `"sweep"`, `"diagonal"`, `"split"`, `"scanline"`, `"sparkle"`, `"heart"`, `"mosaic"`, `"clock"`, `"blur"`, `"zoom"`, `"fade"`, or `"none"`. It also takes an object with a `name` and options, for example `{ name: 'circle', reverse: true }`.
+- `Toggle` has an `animation` prop: `"ripple"`, `"circle"`, `"mosaic"`, `"sweep"`, `"wipe"`, `"diagonal"`, `"blur"`, `"zoom"`, `"fade"`, `"diamond"`, `"hexagon"`, `"square"`, `"split"`, `"scanline"`, `"sparkle"`, `"heart"`, `"clock"`, or `"none"`. It also takes an object with a `name` and options, for example `{ name: 'circle', reverse: true }`.
 - The theme follows the system theme until the user picks one, and stays in sync across tabs.
 - `ThemeToggle` renders a `<button>` element with your own content. `ThemeIcon` renders the sun and moon icon.
 
