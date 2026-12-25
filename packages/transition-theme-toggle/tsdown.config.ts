@@ -18,7 +18,7 @@ export default defineConfig({
   format: 'esm',
   platform: 'browser',
   sourcemap: true,
-  dts: true,
+  dts: { sourcemap: false },
   deps: {
     neverBundle: [/\.astro$/],
   },
