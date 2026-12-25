@@ -5,8 +5,10 @@ import Section from './section.astro'
 ---
 
 <Section id="animations" label="Animations">
-  <div class="grid">
-    {ANIMATIONS.map((animation) => <AnimationTile animation={animation} />)}
+  <div class="clip">
+    <div class="grid">
+      {ANIMATIONS.map((animation) => <AnimationTile animation={animation} />)}
+    </div>
   </div>
 </Section>
 
@@ -15,16 +17,17 @@ import Section from './section.astro'
 </script>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--border-hairline);
-    background: var(--color-line);
+  .clip {
+    overflow: hidden;
   }
 
-  @container page (min-width: 56rem) {
-    .grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--size-tile)), 1fr)
+    );
+    margin: 0 calc(var(--border-hairline) * -1) calc(var(--border-hairline) * -1)
+      0;
   }
 </style>
