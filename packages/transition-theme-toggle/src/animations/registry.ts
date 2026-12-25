@@ -15,7 +15,6 @@ interface AnimationOptionsMap {
   diagonal: RevealAnimationOptions
   blur: AnimationTimingOptions
   zoom: AnimationTimingOptions
-  fade: object
   diamond: RevealAnimationOptions
   hexagon: RevealAnimationOptions
   square: RevealAnimationOptions
@@ -24,28 +23,39 @@ interface AnimationOptionsMap {
   sparkle: SparkleAnimationOptions
   heart: RevealAnimationOptions
   clock: RevealAnimationOptions
-  none: object
 }
+
+type ConfigurableAnimationName = keyof AnimationOptionsMap
+
+type PlainAnimationName = 'fade' | 'none'
 
 /**
  * The name of a built-in animation.
  */
-export type AnimationName = keyof AnimationOptionsMap
+export type AnimationName = ConfigurableAnimationName | PlainAnimationName
 
 /**
  * A built-in animation with its options.
  */
-export type AnimationConfig = {
-  [Name in AnimationName]: { name: Name } & AnimationOptionsMap[Name]
-}[AnimationName]
+export type AnimationConfig =
+  | {
+      [Name in ConfigurableAnimationName]: {
+        name: Name
+      } & AnimationOptionsMap[Name]
+    }[ConfigurableAnimationName]
+  | { name: PlainAnimationName }
 
-type PresetAnimation<Name extends AnimationName> = (
+type PresetAnimation<Options> = (
   options: TransitionAnimationOptions,
-  config?: AnimationOptionsMap[Name],
+  config?: Options,
 ) => void | Promise<void>
 
 const loaders: {
-  [Name in AnimationName]: () => Promise<PresetAnimation<Name>>
+  [Name in ConfigurableAnimationName]: () => Promise<
+    PresetAnimation<AnimationOptionsMap[Name]>
+  >
+} & {
+  [Name in PlainAnimationName]: () => Promise<TransitionAnimation>
 } = {
   ripple: () => import('../presets/ripple.ts').then((module) => module.default),
   circle: () => import('../presets/circle.ts').then((module) => module.default),
@@ -144,7 +154,7 @@ export async function loadAnimation(
     )
     name = DEFAULT_ANIMATION
   }
-  const preset = (await loaders[name]()) as PresetAnimation<AnimationName>
+  const preset = (await loaders[name]()) as PresetAnimation<AnimationConfig>
   return (options) => preset(options, config)
 }
 
