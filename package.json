@@ -21,7 +21,7 @@
     "@changesets/cli": "^3.2.0",
     "@ocavue/eslint-config": "^4.27.1",
     "@ocavue/tsconfig": "^0.7.1",
-    "@types/node": "^22.19.0",
+    "@types/node": "^24.0.0",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3"
