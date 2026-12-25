@@ -51,41 +51,30 @@ type PresetAnimation<Options> = (
 ) => void | Promise<void>
 
 const loaders: {
-  [Name in ConfigurableAnimationName]: () => Promise<
-    PresetAnimation<AnimationOptionsMap[Name]>
-  >
+  [Name in ConfigurableAnimationName]: () => Promise<{
+    default: PresetAnimation<AnimationOptionsMap[Name]>
+  }>
 } & {
-  [Name in PlainAnimationName]: () => Promise<TransitionAnimation> // FIXME: Promise<TransitionAnimation> => Promise<{default: TransitionAnimation}>
+  [Name in PlainAnimationName]: () => Promise<{ default: TransitionAnimation }>
 } = {
-  ripple: () => import('../presets/ripple.ts').then((module) => module.default),
-  circle: () => import('../presets/circle.ts').then((module) => module.default),
-  mosaic: () => import('../presets/mosaic.ts').then((module) => module.default),
-  sweep: () => import('../presets/sweep.ts').then((module) => module.default), // FIXME: remove .then((module) => module.default) and remove all "return" in "loaders"
-  wipe: () => import('../presets/wipe.ts').then((module) => module.default),
-  diagonal: () => {
-    return import('../presets/diagonal.ts').then((module) => module.default)
-  },
-  blur: () => import('../presets/blur.ts').then((module) => module.default),
-  zoom: () => import('../presets/zoom.ts').then((module) => module.default),
-  fade: () => import('../presets/fade.ts').then((module) => module.default),
-  diamond: () => {
-    return import('../presets/diamond.ts').then((module) => module.default)
-  },
-  hexagon: () => {
-    return import('../presets/hexagon.ts').then((module) => module.default)
-  },
-  square: () => import('../presets/square.ts').then((module) => module.default),
-  split: () => import('../presets/split.ts').then((module) => module.default),
-  scanline: () => {
-    return import('../presets/scanline.ts').then((module) => module.default)
-  },
-  sparkle: () => {
-    // fixme: remove this return
-    return import('../presets/sparkle.ts').then((module) => module.default)
-  },
-  heart: () => import('../presets/heart.ts').then((module) => module.default),
-  clock: () => import('../presets/clock.ts').then((module) => module.default),
-  none: () => import('../presets/none.ts').then((module) => module.default),
+  ripple: () => import('../presets/ripple.ts'),
+  circle: () => import('../presets/circle.ts'),
+  mosaic: () => import('../presets/mosaic.ts'),
+  sweep: () => import('../presets/sweep.ts'),
+  wipe: () => import('../presets/wipe.ts'),
+  diagonal: () => import('../presets/diagonal.ts'),
+  blur: () => import('../presets/blur.ts'),
+  zoom: () => import('../presets/zoom.ts'),
+  fade: () => import('../presets/fade.ts'),
+  diamond: () => import('../presets/diamond.ts'),
+  hexagon: () => import('../presets/hexagon.ts'),
+  square: () => import('../presets/square.ts'),
+  split: () => import('../presets/split.ts'),
+  scanline: () => import('../presets/scanline.ts'),
+  sparkle: () => import('../presets/sparkle.ts'),
+  heart: () => import('../presets/heart.ts'),
+  clock: () => import('../presets/clock.ts'),
+  none: () => import('../presets/none.ts'),
 }
 
 /**
@@ -156,7 +145,8 @@ export async function loadAnimation(
     )
     name = DEFAULT_ANIMATION
   }
-  const preset = (await loaders[name]()) as PresetAnimation<AnimationConfig>
+  const module = await loaders[name]()
+  const preset = module.default as PresetAnimation<AnimationConfig>
   return (options) => preset(options, config)
 }
 
