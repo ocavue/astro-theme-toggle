@@ -28,10 +28,6 @@ const custom = !animation.preset
     <AnimationPreview name={animation.name} />
     {custom && <span class="badge">custom</span>}
   </span>
-  <span class="meta">
-    <span>{animation.property}</span>
-    <span>{animation.duration}</span>
-  </span>
 </transition-theme-toggle>
 
 <style>
@@ -99,15 +95,6 @@ const custom = !animation.preset
 
   .top > :global(.key) {
     margin-left: auto;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-3);
-    color: var(--color-text-faint);
-    font-size: var(--text-xs);
   }
 
   .tile:active .stage > :global(.preview) {

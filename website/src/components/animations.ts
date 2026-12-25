@@ -6,8 +6,6 @@ export interface AnimationInfo {
   name: string
   preset?: AnimationName
   key: string
-  property: string
-  duration: string
 }
 
 export const DEFAULT_ANIMATION = 'ripple'
@@ -17,28 +15,22 @@ const PRESET_ANIMATIONS: AnimationInfo[] = [
     name: 'ripple',
     preset: 'ripple',
     key: '1',
-    property: 'mask-size',
-    duration: '500ms',
   },
   {
     name: 'circle',
     preset: 'circle',
     key: '2',
-    property: 'clip-path',
-    duration: '500ms',
   },
   {
     name: 'fade',
     preset: 'fade',
     key: '3',
-    property: 'opacity',
-    duration: '250ms',
   },
-  { name: 'none', preset: 'none', key: '4', property: 'none', duration: '0ms' },
+  { name: 'none', preset: 'none', key: '4' },
 ]
 
 export const CUSTOM_ANIMATIONS: AnimationInfo[] = [
-  { name: 'scanline', key: '5', property: 'clip-path', duration: '700ms' },
+  { name: 'scanline', key: '5' },
 ]
 
 export const ANIMATIONS: AnimationInfo[] = [
