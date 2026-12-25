@@ -5,36 +5,31 @@ import { GITHUB_URL } from '../site.ts'
 export interface AnimationInfo {
   name: string
   preset?: AnimationName
-  key: string
 }
 
 export const DEFAULT_ANIMATION = 'ripple'
 
-const PRESET_ANIMATIONS: AnimationInfo[] = [
-  {
-    name: 'ripple',
-    preset: 'ripple',
-    key: '1',
-  },
-  {
-    name: 'circle',
-    preset: 'circle',
-    key: '2',
-  },
-  {
-    name: 'fade',
-    preset: 'fade',
-    key: '3',
-  },
-  { name: 'none', preset: 'none', key: '4' },
+const PRESET_NAMES: AnimationName[] = [
+  'ripple',
+  'circle',
+  'diamond',
+  'diagonal',
+  'wipe',
+  'split',
+  'blur',
+  'zoom',
+  'fade',
+  'none',
 ]
 
-export const CUSTOM_ANIMATIONS: AnimationInfo[] = [
-  { name: 'scanline', key: '5' },
-]
+const CUSTOM_NAMES = ['scanline', 'sparkle', 'clock', 'blinds', 'glitch']
+
+export const CUSTOM_ANIMATIONS: AnimationInfo[] = CUSTOM_NAMES.map((name) => ({
+  name,
+}))
 
 export const ANIMATIONS: AnimationInfo[] = [
-  ...PRESET_ANIMATIONS,
+  ...PRESET_NAMES.map((name) => ({ name, preset: name })),
   ...CUSTOM_ANIMATIONS,
 ]
 
