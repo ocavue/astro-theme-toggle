@@ -7,9 +7,20 @@ export type AnimationName =
   | 'ripple'
   | 'circle'
   | 'diamond'
+  | 'hexagon'
+  | 'square'
+  | 'sparkle'
+  | 'heart'
+  | 'iris'
+  | 'clock'
+  | 'sunburst'
   | 'diagonal'
   | 'wipe'
+  | 'sweep'
   | 'split'
+  | 'scanline'
+  | 'blinds'
+  | 'mosaic'
   | 'blur'
   | 'zoom'
   | 'fade'
@@ -21,11 +32,30 @@ const loaders = {
   diamond: () => {
     return import('../presets/diamond.ts').then((module) => module.diamond)
   },
+  hexagon: () => {
+    return import('../presets/hexagon.ts').then((module) => module.hexagon)
+  },
+  square: () => import('../presets/square.ts').then((module) => module.square),
+  sparkle: () => {
+    return import('../presets/sparkle.ts').then((module) => module.sparkle)
+  },
+  heart: () => import('../presets/heart.ts').then((module) => module.heart),
+  iris: () => import('../presets/iris.ts').then((module) => module.iris),
+  clock: () => import('../presets/clock.ts').then((module) => module.clock),
+  sunburst: () => {
+    return import('../presets/sunburst.ts').then((module) => module.sunburst)
+  },
   diagonal: () => {
     return import('../presets/diagonal.ts').then((module) => module.diagonal)
   },
   wipe: () => import('../presets/wipe.ts').then((module) => module.wipe),
+  sweep: () => import('../presets/sweep.ts').then((module) => module.sweep),
   split: () => import('../presets/split.ts').then((module) => module.split),
+  scanline: () => {
+    return import('../presets/scanline.ts').then((module) => module.scanline)
+  },
+  blinds: () => import('../presets/blinds.ts').then((module) => module.blinds),
+  mosaic: () => import('../presets/mosaic.ts').then((module) => module.mosaic),
   blur: () => import('../presets/blur.ts').then((module) => module.blur),
   zoom: () => import('../presets/zoom.ts').then((module) => module.zoom),
   fade: () => import('../presets/fade.ts').then((module) => module.fade),
