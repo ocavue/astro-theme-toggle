@@ -2,6 +2,14 @@
 import HeroToggle from './hero-toggle.astro'
 import InstallCommand from './install-command.astro'
 import { snippets } from './snippets.ts'
+
+const MONO_ADVANCE_EM = 0.62
+const SEPARATOR_CHARS = 3
+
+const targetsChars =
+  snippets.reduce((sum, snippet) => sum + snippet.name.length, 0) +
+  (snippets.length - 1) * SEPARATOR_CHARS
+const targetsWidthEm = targetsChars * MONO_ADVANCE_EM
 ---
 
 <section class="hero">
@@ -11,7 +19,11 @@ import { snippets } from './snippets.ts'
       Theme toggle
       <span class="soft">with view transitions.</span>
     </h1>
-    <ul class="targets" aria-label="Frameworks">
+    <ul
+      class="targets"
+      aria-label="Frameworks"
+      style={`--targets-width-em: ${targetsWidthEm}`}
+    >
       {snippets.map((snippet) => <li>{snippet.name}</li>)}
     </ul>
     <InstallCommand />
@@ -55,6 +67,7 @@ import { snippets } from './snippets.ts'
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-6);
+    container-type: inline-size;
   }
 
   .title {
@@ -72,19 +85,18 @@ import { snippets } from './snippets.ts'
 
   .targets {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) 0;
     margin: 0;
     padding: 0;
     color: var(--color-text-muted);
     font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-size: min(var(--text-sm), 100cqi / var(--targets-width-em));
+    white-space: nowrap;
     list-style: none;
   }
 
   .targets li:not(:last-child)::after {
     content: '/';
-    margin-inline: var(--space-2);
+    margin-inline: 1ch;
     color: var(--color-line-strong);
   }
 
