@@ -10,6 +10,7 @@ import { handleToggleClick } from '../toggle.ts'
 export { themeIconAttributes, themeIconHtml } from '../icon.ts'
 
 const ATTRIBUTE = 'data-transition-theme-toggle'
+const SELECTOR = '[data-transition-theme-toggle]'
 
 function getToggleAnimation(toggle: Element): AnimationName | undefined {
   const name = toggle.getAttribute(ATTRIBUTE)
@@ -26,7 +27,7 @@ export function registerThemeToggles(): void {
   applyTheme()
   watchTheme(applyTheme)
 
-  for (const toggle of document.querySelectorAll(`[${ATTRIBUTE}]`)) {
+  for (const toggle of document.querySelectorAll(SELECTOR)) {
     const animationName = getAnimationName(getToggleAnimation(toggle))
     if (animationName) {
       preloadAnimation(animationName)
@@ -35,7 +36,7 @@ export function registerThemeToggles(): void {
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || !(event.target instanceof Element)) return
-    const toggle = event.target.closest(`[${ATTRIBUTE}]`)
+    const toggle = event.target.closest(SELECTOR)
     if (!toggle) return
     const { clientX, clientY, detail } = event
     handleToggleClick(
