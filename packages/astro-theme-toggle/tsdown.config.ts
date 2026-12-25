@@ -5,4 +5,14 @@ export default defineConfig({
   format: 'esm',
   platform: 'neutral',
   dts: true,
+  deps: {
+    neverBundle: [/\.astro$/],
+  },
+  copy: [
+    {
+      from: './src/**/*.astro',
+      to: './dist',
+      flatten: false,
+    },
+  ],
 })

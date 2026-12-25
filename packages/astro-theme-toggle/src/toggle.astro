@@ -1,0 +1,69 @@
+---
+import {
+  ThemeIcon,
+  ThemeToggle,
+  type ThemeToggleProps,
+} from 'transition-theme-toggle/astro'
+
+export type Props = ThemeToggleProps
+
+const { class: className, ...props }: Props = Astro.props
+---
+
+<ThemeToggle
+  aria-label="Toggle theme"
+  {...props}
+  class:list={['astro-theme-toggle', className]}
+>
+  <span class="astro-theme-toggle-icon-light">
+    <slot name="icon-light">
+      <ThemeIcon />
+    </slot>
+  </span>
+  <span class="astro-theme-toggle-icon-dark">
+    <slot name="icon-dark">
+      <ThemeIcon />
+    </slot>
+  </span>
+</ThemeToggle>
+
+<style is:global>
+  .astro-theme-toggle {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .astro-theme-toggle-icon-light,
+  .astro-theme-toggle-icon-dark {
+    width: 100%;
+    height: 100%;
+
+    & > svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .astro-theme-toggle-icon-light {
+    display: block;
+
+    .dark & {
+      display: none;
+    }
+  }
+
+  .astro-theme-toggle-icon-dark {
+    display: none;
+
+    .dark & {
+      display: block;
+    }
+  }
+</style>
