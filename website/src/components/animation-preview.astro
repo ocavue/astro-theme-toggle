@@ -126,11 +126,18 @@ const { name } = Astro.props
   }
 
   [data-preview='sunburst'] > .next {
-    mask-image: repeating-conic-gradient(
-      from calc(var(--angle) / -2) at var(--origin),
-      black 0 var(--angle),
-      transparent var(--angle) 30deg
-    );
+    mask-image:
+      repeating-conic-gradient(
+        from calc(var(--angle) / -2) at var(--origin),
+        black 0 var(--angle),
+        transparent var(--angle) 30deg
+      ),
+      radial-gradient(
+        circle at var(--origin),
+        black var(--reveal),
+        transparent var(--reveal)
+      );
+    mask-composite: intersect;
     --preview: preview-sunburst;
   }
 
@@ -278,8 +285,18 @@ const { name } = Astro.props
   }
 
   @keyframes preview-sunburst {
+    from,
+    30% {
+      --angle: 4deg;
+    }
+
+    45% {
+      --reveal: 100%;
+    }
+
     to {
       --angle: 30deg;
+      --reveal: 100%;
     }
   }
 
