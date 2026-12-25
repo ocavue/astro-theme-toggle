@@ -20,6 +20,18 @@ const { name } = Astro.props
     initial-value: 0%;
   }
 
+  @property --grow {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @property --angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
   .preview {
     --edge: calc(var(--space-3) + var(--space-1-5));
     --far: calc(100% - var(--edge));
@@ -27,6 +39,7 @@ const { name } = Astro.props
 
     position: relative;
     display: block;
+    container-type: size;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: var(--radius-sm);
@@ -40,25 +53,193 @@ const { name } = Astro.props
     transition: opacity var(--duration-fast) var(--ease-out);
   }
 
+  :global(:is(:hover, :focus-visible)) > .preview > .next {
+    opacity: 1;
+    transition: none;
+    animation-name: var(--preview);
+    animation-duration: var(--duration-preview);
+    animation-timing-function: var(--ease-in);
+    animation-fill-mode: both;
+  }
+
   [data-preview='ripple'] > .next {
     mask-image: radial-gradient(
       circle at var(--origin),
       black calc(var(--reveal) * 0.7),
       transparent var(--reveal)
     );
-    transition:
-      opacity var(--duration-fast) var(--ease-out),
-      --reveal 0s var(--duration-fast);
+    --preview: preview-reveal;
   }
 
   [data-preview='circle'] > .next {
     clip-path: circle(var(--reveal) at var(--origin));
-    transition:
-      opacity var(--duration-fast) var(--ease-out),
-      --reveal 0s var(--duration-fast);
+    --preview: preview-reveal;
   }
 
-  @keyframes scanline {
+  [data-preview='diamond'] > .next {
+    clip-path: polygon(
+      var(--far) calc(var(--edge) - var(--grow)),
+      calc(var(--far) + var(--grow)) var(--edge),
+      var(--far) calc(var(--edge) + var(--grow)),
+      calc(var(--far) - var(--grow)) var(--edge)
+    );
+    --preview: preview-grow;
+  }
+
+  [data-preview='diagonal'] > .next {
+    clip-path: polygon(
+      100% 0,
+      calc(100% - var(--grow)) 0,
+      100% var(--grow)
+    );
+    --preview: preview-grow;
+  }
+
+  [data-preview='wipe'] > .next {
+    --preview: preview-wipe;
+  }
+
+  [data-preview='split'] > .next {
+    --preview: preview-split;
+  }
+
+  [data-preview='blur'] > .next {
+    --preview: preview-blur;
+  }
+
+  [data-preview='zoom'] > .next {
+    --preview: preview-zoom;
+  }
+
+  [data-preview='fade'] > .next {
+    --preview: preview-fade;
+  }
+
+  [data-preview='scanline'] > .next {
+    --preview: preview-scanline;
+  }
+
+  [data-preview='sparkle'] > .next {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0Q50 50 100 50Q50 50 50 100Q50 50 0 50Q50 50 50 0Z'/%3E%3C/svg%3E");
+    mask-position: center;
+    mask-repeat: no-repeat;
+    --preview: preview-sparkle;
+  }
+
+  [data-preview='clock'] > .next {
+    mask-image: conic-gradient(
+      at var(--origin),
+      black var(--angle),
+      transparent 0
+    );
+    --preview: preview-angle;
+  }
+
+  [data-preview='blinds'] > .next {
+    mask-image: repeating-linear-gradient(
+      black 0 var(--reveal),
+      transparent var(--reveal) 25%
+    );
+    --preview: preview-blinds;
+  }
+
+  [data-preview='glitch'] > .next {
+    --preview: preview-glitch;
+  }
+
+  :global(:is(:hover, :focus-visible))
+    > :is(
+      [data-preview='wipe'],
+      [data-preview='split'],
+      [data-preview='blur'],
+      [data-preview='zoom'],
+      [data-preview='blinds']
+    )
+    > .next {
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  :global(:is(:hover, :focus-visible)) > [data-preview='fade'] > .next {
+    animation-duration: var(--duration-slow);
+    animation-timing-function: linear;
+  }
+
+  :global(:is(:hover, :focus-visible)) > [data-preview='clock'] > .next {
+    animation-timing-function: linear;
+  }
+
+  :global(:is(:hover, :focus-visible))
+    > :is([data-preview='scanline'], [data-preview='sparkle'])
+    > .next {
+    animation-duration: var(--duration-preview-long);
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  @keyframes preview-reveal {
+    to {
+      --reveal: 150%;
+    }
+  }
+
+  @keyframes preview-grow {
+    to {
+      --grow: calc(100cqw + 100cqh);
+    }
+  }
+
+  @keyframes preview-angle {
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  @keyframes preview-blinds {
+    to {
+      --reveal: 25%;
+    }
+  }
+
+  @keyframes preview-wipe {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes preview-split {
+    from {
+      clip-path: inset(0 var(--edge) 0 var(--far));
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes preview-blur {
+    from {
+      opacity: 0;
+      filter: blur(var(--space-2));
+    }
+  }
+
+  @keyframes preview-zoom {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes preview-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes preview-scanline {
     from {
       clip-path: inset(var(--edge) var(--edge) var(--far) var(--far));
     }
@@ -75,39 +256,44 @@ const { name } = Astro.props
     }
   }
 
-  :global(:is(:hover, :focus-visible, [data-pressed])) > .preview > .next {
-    --reveal: 150%;
+  @keyframes preview-sparkle {
+    from {
+      mask-size: 0%;
+    }
 
-    opacity: 1;
+    30%,
+    50% {
+      mask-size: 30%;
+    }
+
+    to {
+      mask-size: 800%;
+    }
   }
 
-  :global(:is(:hover, :focus-visible, [data-pressed]))
-    > [data-preview='ripple']
-    > .next,
-  :global(:is(:hover, :focus-visible, [data-pressed]))
-    > [data-preview='circle']
-    > .next {
-    transition:
-      opacity 0s,
-      --reveal var(--duration-preview) var(--ease-in);
-  }
+  @keyframes preview-glitch {
+    0% {
+      clip-path: inset(15% 0 70% 0);
+      animation-timing-function: steps(1, end);
+    }
 
-  :global(:is(:hover, :focus-visible, [data-pressed]))
-    > [data-preview='fade']
-    > .next {
-    transition: opacity var(--duration-slow) linear;
-  }
+    25% {
+      clip-path: inset(60% 0 22% 0);
+      animation-timing-function: steps(1, end);
+    }
 
-  :global(:is(:hover, :focus-visible, [data-pressed]))
-    > [data-preview='none']
-    > .next {
-    transition: none;
-  }
+    50% {
+      clip-path: inset(5% 0 48% 0);
+      animation-timing-function: steps(1, end);
+    }
 
-  :global(:is(:hover, :focus-visible, [data-pressed]))
-    > [data-preview='scanline']
-    > .next {
-    animation: scanline var(--duration-preview-long) var(--ease-in-out) both;
-    transition: none;
+    75% {
+      clip-path: inset(38% 0 8% 0);
+      animation-timing-function: steps(1, end);
+    }
+
+    100% {
+      clip-path: inset(0);
+    }
   }
 </style>

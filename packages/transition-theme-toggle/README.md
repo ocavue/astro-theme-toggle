@@ -44,7 +44,7 @@ import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
 
 ## Animations
 
-The `animation` prop takes `"ripple"` (default), `"circle"`, `"fade"`, `"none"`, or your own function. A built-in animation loads on demand.
+The `animation` prop takes `"ripple"` (default), `"circle"`, `"diamond"`, `"diagonal"`, `"wipe"`, `"split"`, `"blur"`, `"zoom"`, `"fade"`, `"none"`, or your own function. A built-in animation loads on demand.
 
 ```ts
 import type { TransitionAnimation } from 'transition-theme-toggle'

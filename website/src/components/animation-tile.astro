@@ -1,7 +1,6 @@
 ---
 import AnimationPreview from './animation-preview.astro'
 import { DEFAULT_ANIMATION, type AnimationInfo } from './animations.ts'
-import Keycap from './keycap.astro'
 
 interface Props {
   animation: AnimationInfo
@@ -16,13 +15,10 @@ const custom = !animation.preset
   animation={animation.preset}
   aria-label={`Run ${animation.name}`}
   aria-current={animation.name === DEFAULT_ANIMATION ? 'true' : 'false'}
-  aria-keyshortcuts={animation.key}
-  data-hotkey={animation.key}
   data-animation-tile={animation.name}
 >
   <span class="top">
     <span class="name">{animation.name}</span>
-    <Keycap>{animation.key}</Keycap>
   </span>
   <span class="stage">
     <AnimationPreview name={animation.name} />
@@ -70,7 +66,10 @@ const custom = !animation.preset
   }
 
   .tile[aria-current='true'] {
-    box-shadow: inset 0 var(--border-focus) 0 var(--color-accent);
+    background-image: linear-gradient(
+      var(--color-accent-soft),
+      var(--color-accent-soft)
+    );
   }
 
   .tile[aria-current='true'] .name {
@@ -93,10 +92,6 @@ const custom = !animation.preset
     font-size: var(--text-2xs);
   }
 
-  .top > :global(.key) {
-    margin-left: auto;
-  }
-
   .tile:active .stage > :global(.preview) {
     transform: scale(var(--scale-press));
   }
@@ -106,7 +101,7 @@ const custom = !animation.preset
   }
 
   @media (hover: hover) {
-    .tile:hover {
+    .tile:not([aria-current='true']):hover {
       background: var(--color-sunken);
     }
   }
