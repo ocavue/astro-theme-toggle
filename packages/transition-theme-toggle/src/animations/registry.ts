@@ -106,8 +106,7 @@ export function parseAnimation(
   value: string | null,
 ): AnimationName | AnimationConfig | undefined {
   if (isAnimationName(value)) return value
-  // FIXME: do not use startsiwth because it can have whitespace before the {, . just use includes('{') and check if it is a valid JSON
-  if (!value?.startsWith('{')) return
+  if (!value?.includes('{')) return
   try {
     const config = JSON.parse(value) as { name?: unknown }
     return isAnimationName(config.name)
