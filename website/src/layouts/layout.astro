@@ -1,10 +1,9 @@
 ---
-import '@fontsource-variable/geist/wght.css'
-import '@fontsource-variable/geist-mono/wght.css'
 import '../styles/tokens.css'
 import '../styles/base.css'
 import '../styles/live-toggle.css'
 
+import { Font } from 'astro:assets'
 import { ThemeScript } from 'transition-theme-toggle/astro'
 
 import { SITE_DESCRIPTION, SITE_NAME } from '../site.ts'
@@ -18,6 +17,8 @@ import { SITE_DESCRIPTION, SITE_NAME } from '../site.ts'
     <title>{SITE_NAME}</title>
     <meta name="description" content={SITE_DESCRIPTION} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" preload />
     <ThemeScript />
   </head>
   <body>
