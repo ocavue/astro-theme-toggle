@@ -16,6 +16,13 @@ export async function toggleThemeAt(
   clientY: number,
   animation?: AnimationInput | null,
 ): Promise<void> {
+  let updated = false
+  const update = () => {
+    if (updated) return
+    updated = true
+    toggleTheme()
+  }
+
   let run: TransitionAnimation
   if (typeof animation === 'function') {
     run = animation
@@ -23,11 +30,15 @@ export async function toggleThemeAt(
     try {
       run = await loadAnimation(animation ?? DEFAULT_ANIMATION)
     } catch {
-      toggleTheme()
+      update()
       return
     }
   }
-  await run({ update: toggleTheme, clientX, clientY })
+  try {
+    await run({ update, clientX, clientY })
+  } finally {
+    update()
+  }
 }
 
 /**
