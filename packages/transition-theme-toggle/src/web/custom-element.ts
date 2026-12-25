@@ -11,36 +11,49 @@ import { handleToggleClick } from '../toggle.ts'
 export const TAG_NAME = 'transition-theme-toggle'
 
 /**
- * The `<transition-theme-toggle>` element. Its `animation` attribute holds the name
- * of a built-in animation.
+ * The `<transition-theme-toggle>` element.
  */
 export interface ThemeToggleElement extends HTMLElement {
   /**
-   * Your own animation. It has priority over the `animation` attribute.
+   * The name of a built-in animation, or your own animation function. A name
+   * is also the value of the `animation` attribute.
    */
-  customAnimation?: TransitionAnimation | null
+  animation: AnimationInput | null
 }
 
 function defineElement(): CustomElementConstructor {
   return class extends HTMLElement implements ThemeToggleElement {
-    #customAnimation: TransitionAnimation | null = null
+    #animationFunction: TransitionAnimation | null = null
     private controller: AbortController | undefined
 
     constructor() {
       super()
-      if (Object.hasOwn(this, 'customAnimation')) {
-        const { customAnimation } = this
-        delete (this as ThemeToggleElement).customAnimation
-        this.customAnimation = customAnimation
+      if (Object.hasOwn(this, 'animation')) {
+        const { animation } = this
+        delete (this as Partial<ThemeToggleElement>).animation
+        this.animation = animation
       }
     }
 
-    get customAnimation(): TransitionAnimation | null {
-      return this.#customAnimation
+    get animation(): AnimationInput | null {
+      if (this.#animationFunction) {
+        return this.#animationFunction
+      }
+      const name = this.getAttribute('animation')
+      return isAnimationName(name) ? name : null
     }
 
-    set customAnimation(value: TransitionAnimation | null | undefined) {
-      this.#customAnimation = value ?? null
+    set animation(value: AnimationInput | null | undefined) {
+      if (typeof value === 'function') {
+        this.#animationFunction = value
+        return
+      }
+      this.#animationFunction = null
+      if (value == null) {
+        this.removeAttribute('animation')
+      } else {
+        this.setAttribute('animation', value)
+      }
     }
 
     connectedCallback() {
@@ -51,7 +64,7 @@ function defineElement(): CustomElementConstructor {
         this.setAttribute('role', 'button')
       }
 
-      const animationName = getAnimationName(this.getAnimation())
+      const animationName = getAnimationName(this.animation)
       if (animationName) {
         preloadAnimation(animationName)
       }
@@ -62,7 +75,7 @@ function defineElement(): CustomElementConstructor {
       this.addEventListener(
         'click',
         (event) => {
-          handleToggleClick(event, this.getAnimation())
+          handleToggleClick(event, this.animation)
         },
         { signal },
       )
@@ -81,14 +94,6 @@ function defineElement(): CustomElementConstructor {
 
     disconnectedCallback() {
       this.controller?.abort()
-    }
-
-    private getAnimation(): AnimationInput | undefined {
-      if (this.customAnimation) {
-        return this.customAnimation
-      }
-      const name = this.getAttribute('animation')
-      return isAnimationName(name) ? name : undefined
     }
   }
 }

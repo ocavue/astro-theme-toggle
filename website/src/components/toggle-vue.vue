@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Moon, Sun } from '@lucide/vue'
-import { ThemeToggle } from 'transition-theme-toggle/vue'
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
 import { onMounted, onUnmounted, shallowRef } from 'vue'
 
 import {
@@ -31,7 +30,6 @@ onUnmounted(() => unsubscribe?.())
     aria-label="Toggle theme"
     :animation="resolveAnimation(selected)"
   >
-    <Moon class="icon-moon" :stroke-width="1.75" />
-    <Sun class="icon-sun" :stroke-width="1.75" />
+    <ThemeIcon stroke-width="1.75" />
   </ThemeToggle>
 </template>

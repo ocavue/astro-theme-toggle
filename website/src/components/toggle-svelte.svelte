@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ThemeToggle, useDisplayTheme } from 'transition-theme-toggle/svelte'
+  import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/svelte'
 
   import {
     getSelectedAnimation,
@@ -8,9 +8,7 @@
   } from '../scripts/selection.ts'
 
   import { DEFAULT_ANIMATION } from './animations.ts'
-  import { icons } from './icons.ts'
 
-  const displayTheme = useDisplayTheme()
   let selected = $state(DEFAULT_ANIMATION)
 
   $effect(() => {
@@ -27,15 +25,5 @@
   aria-label="Toggle theme"
   animation={resolveAnimation(selected)}
 >
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.75"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    {@html displayTheme.current === 'dark' ? icons.moon : icons.sun}
-  </svg>
+  <ThemeIcon stroke-width="1.75" />
 </ThemeToggle>

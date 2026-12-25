@@ -1,6 +1,7 @@
 import type {
   HTMLButtonAttributes,
   HTMLScriptAttributes,
+  SVGAttributes,
 } from 'svelte/elements'
 
 import type { AnimationInput } from '../animations/registry.ts'
@@ -13,5 +14,7 @@ export interface ThemeToggleProps extends HTMLButtonAttributes {
    */
   animation?: AnimationInput
 }
+
+export type ThemeIconProps = Omit<SVGAttributes<SVGSVGElement>, 'children'>
 
 export type ThemeScriptProps = Pick<HTMLScriptAttributes, 'nonce'>

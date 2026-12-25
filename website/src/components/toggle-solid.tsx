@@ -1,7 +1,7 @@
 /** @jsxImportSource @solidjs/web */
 
 import { createSignal, onSettled } from 'solid-js'
-import { ThemeToggle, useDisplayTheme } from 'transition-theme-toggle/solid'
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/solid'
 
 import {
   getSelectedAnimation,
@@ -10,10 +10,8 @@ import {
 } from '../scripts/selection.ts'
 
 import { DEFAULT_ANIMATION } from './animations.ts'
-import { icons } from './icons.ts'
 
 export default function ToggleSolid() {
-  const displayTheme = useDisplayTheme()
   const [selected, setSelected] = createSignal(DEFAULT_ANIMATION)
 
   onSettled(() => {
@@ -28,16 +26,7 @@ export default function ToggleSolid() {
       aria-label="Toggle theme"
       animation={resolveAnimation(selected())}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-        innerHTML={displayTheme() === 'dark' ? icons.moon : icons.sun}
-      />
+      <ThemeIcon stroke-width="1.75" />
     </ThemeToggle>
   )
 }

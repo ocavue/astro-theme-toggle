@@ -1,0 +1,17 @@
+---
+import type { ThemeToggleProps } from 'transition-theme-toggle/astro/internal/props'
+
+export type Props = ThemeToggleProps
+
+const { animation, ...props }: Props = Astro.props
+---
+
+<button type="button" data-transition-theme-toggle={animation ?? ''} {...props}>
+  <slot />
+</button>
+
+<script>
+  import { registerThemeToggles } from 'transition-theme-toggle/astro/internal/client'
+
+  registerThemeToggles()
+</script>

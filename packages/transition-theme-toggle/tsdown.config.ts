@@ -11,6 +11,7 @@ export default defineConfig({
     'svelte/index': './src/svelte/index.ts',
     'svelte/internal': './src/svelte/internal.ts',
     'astro/index': './src/astro/index.ts',
+    'astro/client': './src/astro/client.ts',
     'astro/props': './src/astro/props.ts',
     'presets/ripple': './src/presets/ripple.ts',
     'presets/circle': './src/presets/circle.ts',
