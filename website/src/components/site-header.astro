@@ -1,0 +1,126 @@
+---
+import { GITHUB_URL, NPM_URL, SITE_NAME } from '../site.ts'
+import Icon from './icon.astro'
+import ThemeSwitch from './theme-switch.astro'
+---
+
+<header class="header">
+  <div class="frame bar">
+    <a class="brand" href="/" aria-label={SITE_NAME}>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <circle
+          cx="16"
+          cy="16"
+          r="12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"></circle>
+        <path d="M16 4a12 12 0 0 1 0 24Z" fill="currentColor"></path>
+      </svg>
+      <span class="name">{SITE_NAME}</span>
+    </a>
+    <nav class="nav" aria-label="Links">
+      <ThemeSwitch />
+      <span class="divider" aria-hidden="true"></span>
+      <a class="link" href={GITHUB_URL} aria-label="GitHub" title="GitHub">
+        <Icon name="github" />
+      </a>
+      <a class="link" href={NPM_URL} aria-label="npm" title="npm">
+        <Icon name="package" />
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    background: var(--color-bg);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-2) var(--space-gutter);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    min-height: var(--size-control);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .logo {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    margin-inline-start: auto;
+  }
+
+  .divider {
+    width: var(--border-hairline);
+    height: var(--space-4);
+    margin-inline: var(--space-2);
+    background: var(--color-line);
+  }
+
+  .link {
+    display: grid;
+    place-items: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .link:active :global(.icon) {
+    transform: scale(var(--scale-press));
+  }
+
+  @media (hover: hover) {
+    .brand:hover .logo {
+      transform: rotate(180deg);
+    }
+
+    .link:hover {
+      background: var(--color-hover);
+      color: var(--color-text);
+    }
+  }
+
+  @container page (max-width: 36rem) {
+    .name {
+      display: none;
+    }
+  }
+</style>

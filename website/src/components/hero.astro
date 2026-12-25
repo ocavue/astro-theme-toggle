@@ -1,83 +1,102 @@
 ---
-const command = 'npm install transition-theme-toggle'
+import Inspector from './inspector.astro'
+import InstallCommand from './install-command.astro'
+import { snippets } from './snippets.ts'
 ---
 
-<section class="container hero">
-  <h1>Switch themes,<br />with a transition.</h1>
-  <p>Astro · React · Vue · Solid · HTML</p>
-  <button type="button" class="install" data-copy={command} aria-label="Copy">
-    <code>{command}</code>
-    <span class="icons">
-      <svg class="copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
-      <svg class="check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
-    </span>
-  </button>
+<section class="hero">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="intro">
+    <h1 class="title">
+      Theme toggle
+      <span class="soft">with view transitions.</span>
+    </h1>
+    <ul class="targets" aria-label="Frameworks">
+      {snippets.map((snippet) => <li>{snippet.name}</li>)}
+    </ul>
+    <InstallCommand />
+  </div>
+  <div class="panel">
+    <Inspector />
+  </div>
 </section>
-
-<script>
-  const COPIED_MS = 1500
-
-  for (const button of document.querySelectorAll<HTMLElement>('[data-copy]')) {
-    button.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(button.dataset.copy ?? '')
-      button.dataset.copied = ''
-      setTimeout(() => delete button.dataset.copied, COPIED_MS)
-    })
-  }
-</script>
 
 <style>
   .hero {
-    padding-block: clamp(72px, 14vw, 168px) clamp(56px, 9vw, 112px);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-10) var(--space-12);
+    padding: var(--space-hero) var(--space-gutter);
   }
 
-  h1 {
-    margin: 0;
-    font-size: clamp(2.6rem, 8.4vw, 6.5rem);
-    font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.045em;
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle at center,
+      var(--color-grid) var(--border-hairline),
+      transparent calc(var(--border-hairline) + 0.5px)
+    );
+    background-position: calc(var(--size-grid) / -2) calc(var(--size-grid) / -2);
+    background-size: var(--size-grid) var(--size-grid);
+    mask-image: radial-gradient(
+      ellipse 80% 100% at 100% 50%,
+      black 30%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .title {
+    font-size: var(--text-display);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }
 
-  p {
-    margin: clamp(24px, 3vw, 40px) 0 0;
-    color: var(--muted);
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
-  }
-
-  .install {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: clamp(32px, 4vw, 56px);
-    padding: 14px 18px 14px 22px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    transition: border-color 0.15s;
-  }
-
-  .install:hover {
-    border-color: var(--fg);
-  }
-
-  code {
-    font-family: var(--mono);
-    font-size: clamp(12px, 3.4vw, 14px);
-    white-space: nowrap;
-  }
-
-  .icons {
-    color: var(--muted);
-  }
-
-  .check,
-  [data-copied] .copy {
-    display: none;
-  }
-
-  [data-copied] .check {
+  .soft {
     display: block;
+    color: var(--color-text-faint);
+  }
+
+  .targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+
+  .targets li:not(:last-child)::after {
+    content: '/';
+    margin-inline: var(--space-2);
+    color: var(--color-line-strong);
+  }
+
+  .panel {
+    position: relative;
+    width: 100%;
+    max-width: var(--size-inspector);
+  }
+
+  @container page (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--size-inspector));
+    }
   }
 </style>
