@@ -1,7 +1,7 @@
 import { createSvgMask, getMaskKeyframe } from '../../animations/mask.ts'
 import { createRevealSpec } from '../../animations/reveal.ts'
+import type { AnimationGeometry, AnimationSpec } from '../../animations/spec.ts'
 import type { SparkleAnimationOptions } from '../../animations/types.ts'
-import type { AnimationGeometry, AnimationSpec } from '../spec.ts'
 
 const maskImage = /* @__PURE__ */ createSvgMask(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0Q50 50 100 50Q50 50 50 100Q50 50 0 50Q50 50 50 0Z"/></svg>',

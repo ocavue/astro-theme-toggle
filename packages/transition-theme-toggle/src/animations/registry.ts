@@ -1,9 +1,10 @@
+import { createTransitionAnimation } from './runner.ts'
+import { isAnimationDefinition, type AnimationDefinition } from './spec.ts'
 import type {
   AnimationTimingOptions,
   RevealAnimationOptions,
   SparkleAnimationOptions,
   TransitionAnimation,
-  TransitionAnimationOptions,
 } from './types.ts'
 
 interface AnimationOptionsMap {
@@ -45,17 +46,14 @@ export type AnimationConfig =
     }[ConfigurableAnimationName]
   | { name: PlainAnimationName }
 
-type PresetAnimation<Options> = (
-  options: TransitionAnimationOptions,
-  config?: Options,
-) => void | Promise<void>
-
 const loaders: {
   [Name in ConfigurableAnimationName]: () => Promise<{
-    default: PresetAnimation<AnimationOptionsMap[Name]>
+    default: AnimationDefinition<AnimationOptionsMap[Name]>
   }>
 } & {
-  [Name in PlainAnimationName]: () => Promise<{ default: TransitionAnimation }>
+  [Name in PlainAnimationName]: () => Promise<{
+    default: AnimationDefinition
+  }>
 } = {
   ripple: () => import('../presets/ripple.ts'),
   circle: () => import('../presets/circle.ts'),
@@ -79,10 +77,10 @@ const loaders: {
 
 /**
  * A built-in animation name, a built-in animation with its options, or your
- * own animation function.
+ * own animation definition or function.
  */
 export type AnimationInput =
-  AnimationName | AnimationConfig | TransitionAnimation
+  AnimationName | AnimationConfig | TransitionAnimation | AnimationDefinition
 
 /**
  * @internal
@@ -145,8 +143,8 @@ export async function loadAnimation(
     name = DEFAULT_ANIMATION
   }
   const module = await loaders[name]()
-  const preset = module.default as PresetAnimation<AnimationConfig>
-  return (options) => preset(options, config)
+  const definition = module.default as AnimationDefinition<AnimationConfig>
+  return createTransitionAnimation(definition, config)
 }
 
 /**
@@ -159,7 +157,8 @@ export function getAnimationName(
   animation: AnimationInput | null | undefined,
 ): AnimationName | undefined {
   if (typeof animation === 'function') return
-  if (typeof animation === 'object' && animation) return animation.name
+  if (isAnimationDefinition(animation)) return
+  if (animation && typeof animation === 'object') return animation.name
   return animation ?? DEFAULT_ANIMATION
 }
 

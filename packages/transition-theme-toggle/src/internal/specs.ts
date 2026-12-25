@@ -1,4 +1,5 @@
-import type { AnimationGeometry, AnimationSpec } from './spec.ts'
+import type { AnimationGeometry, AnimationSpec } from '../animations/spec.ts'
+
 import { getSpec as blur } from './specs/blur.ts'
 import { getSpec as circle } from './specs/circle.ts'
 import { getSpec as clock } from './specs/clock.ts'
@@ -27,9 +28,9 @@ const specs: Record<string, SpecFactory> = {
   sweep,
   wipe,
   diagonal,
-  blur: () => blur(),
-  zoom: () => zoom(),
-  fade: () => fade(),
+  blur,
+  zoom,
+  fade,
   diamond,
   hexagon,
   square,
@@ -38,7 +39,7 @@ const specs: Record<string, SpecFactory> = {
   sparkle,
   heart,
   clock,
-  none: () => none(),
+  none,
 }
 
 export function getPresetSpec(

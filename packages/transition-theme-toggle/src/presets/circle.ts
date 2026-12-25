@@ -1,21 +1,9 @@
-import type {
-  RevealAnimationOptions,
-  TransitionAnimationOptions,
-} from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
-import { applyAnimationSpec } from '../internal/apply.ts'
+import type { AnimationDefinition } from '../animations/spec.ts'
+import type { RevealAnimationOptions } from '../animations/types.ts'
 import { getSpec } from '../internal/specs/circle.ts'
 
-export default async function circle(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
-  config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
-
-  applyAnimationSpec(
-    getSpec(
-      { width: window.innerWidth, height: window.innerHeight, x, y },
-      config,
-    ),
-  )
+const animation: AnimationDefinition<RevealAnimationOptions> = {
+  createSpec: getSpec,
 }
+
+export default animation

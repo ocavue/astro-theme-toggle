@@ -1,7 +1,4 @@
-import type {
-  AnimationLayerSpec,
-  AnimationSpec,
-} from 'transition-theme-toggle/internal'
+import type { AnimationLayerSpec, AnimationSpec } from 'transition-theme-toggle'
 
 import { getPreviewSpec } from '../animations/specs.ts'
 

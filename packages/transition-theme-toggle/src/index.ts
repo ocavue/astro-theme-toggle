@@ -5,6 +5,12 @@ export {
   type AnimationName,
 } from './animations/registry.ts'
 export type {
+  AnimationDefinition,
+  AnimationGeometry,
+  AnimationLayerSpec,
+  AnimationSpec,
+} from './animations/spec.ts'
+export type {
   AnimationTimingOptions,
   RevealAnimationOptions,
   SparkleAnimationOptions,

@@ -1,4 +1,4 @@
-import type { AnimationLayerSpec, AnimationSpec } from './spec.ts'
+import type { AnimationLayerSpec, AnimationSpec } from '../animations/spec.ts'
 
 function animateLayer(layer: AnimationLayerSpec, pseudoElement: string): void {
   document.documentElement.animate(layer.keyframes, {

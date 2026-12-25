@@ -5,6 +5,8 @@ import {
   stringifyAnimation,
   type AnimationInput,
 } from '../animations/registry.ts'
+import { isAnimationDefinition } from '../animations/spec.ts'
+import type { AnimationDefinition } from '../animations/spec.ts'
 import type { TransitionAnimation } from '../animations/types.ts'
 import { applyTheme, watchTheme } from '../theme.ts'
 import { handleToggleClick } from '../toggle.ts'
@@ -25,7 +27,7 @@ export interface ThemeToggleElement extends HTMLElement {
 
 function defineElement(): CustomElementConstructor {
   return class extends HTMLElement implements ThemeToggleElement {
-    #animationFunction: TransitionAnimation | null = null
+    #animationFunction: TransitionAnimation | AnimationDefinition | null = null
     private controller: AbortController | undefined
 
     constructor() {
@@ -45,7 +47,7 @@ function defineElement(): CustomElementConstructor {
     }
 
     set animation(value: AnimationInput | null | undefined) {
-      if (typeof value === 'function') {
+      if (typeof value === 'function' || isAnimationDefinition(value)) {
         this.#animationFunction = value
         return
       }

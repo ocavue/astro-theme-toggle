@@ -1,5 +1,8 @@
-import type { TransitionAnimationOptions } from '../animations/types.ts'
+import type { AnimationDefinition } from '../animations/spec.ts'
+import { getSpec } from '../internal/specs/none.ts'
 
-export default function none({ update }: TransitionAnimationOptions): void {
-  update()
+const animation: AnimationDefinition = {
+  createSpec: getSpec,
 }
+
+export default animation

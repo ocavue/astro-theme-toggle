@@ -3,6 +3,8 @@ import {
   loadAnimation,
   type AnimationInput,
 } from './animations/registry.ts'
+import { runAnimationDefinition } from './animations/runner.ts'
+import { isAnimationDefinition } from './animations/spec.ts'
 import type { TransitionAnimation } from './animations/types.ts'
 import {
   getDisplayTheme,
@@ -28,6 +30,8 @@ async function changeThemeAt(
   let run: TransitionAnimation
   if (typeof animation === 'function') {
     run = animation
+  } else if (isAnimationDefinition(animation)) {
+    run = (options) => runAnimationDefinition(animation, options)
   } else {
     try {
       run = await loadAnimation(animation ?? DEFAULT_ANIMATION)

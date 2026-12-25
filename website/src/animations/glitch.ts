@@ -1,9 +1,8 @@
-import type { TransitionAnimation } from 'transition-theme-toggle'
-import {
-  applyAnimationSpec,
-  type AnimationGeometry,
-  type AnimationSpec,
-} from 'transition-theme-toggle/internal'
+import type {
+  AnimationDefinition,
+  AnimationGeometry,
+  AnimationSpec,
+} from 'transition-theme-toggle'
 
 const still = { opacity: 1, mixBlendMode: 'normal' }
 
@@ -20,7 +19,7 @@ function getSlices(): string {
   return `polygon(${points.join(', ')})`
 }
 
-export function getSpec(_geometry?: AnimationGeometry): AnimationSpec {
+export function getSpec(_geometry: AnimationGeometry): AnimationSpec {
   const frames = Array.from({ length: FRAMES }, () => ({
     ...still,
     clipPath: getSlices(),
@@ -39,14 +38,6 @@ export function getSpec(_geometry?: AnimationGeometry): AnimationSpec {
   }
 }
 
-export const glitch: TransitionAnimation = async ({ update }) => {
-  if (!document.startViewTransition) return update()
-
-  try {
-    await document.startViewTransition(update).ready
-  } catch {
-    return
-  }
-
-  applyAnimationSpec(getSpec())
+export const glitch: AnimationDefinition = {
+  createSpec: getSpec,
 }

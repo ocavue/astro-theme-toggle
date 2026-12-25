@@ -1,5 +1,5 @@
-import type { AnimationGeometry, AnimationSpec } from '../spec.ts'
+import type { AnimationGeometry, AnimationSpec } from '../../animations/spec.ts'
 
-export function getSpec(_geometry?: AnimationGeometry): AnimationSpec {
-  return {}
+export function getSpec(_geometry: AnimationGeometry): AnimationSpec {
+  return { instant: true }
 }

@@ -1,6 +1,6 @@
 import { createRevealSpec } from '../../animations/reveal.ts'
+import type { AnimationGeometry, AnimationSpec } from '../../animations/spec.ts'
 import type { RevealAnimationOptions } from '../../animations/types.ts'
-import type { AnimationGeometry, AnimationSpec } from '../spec.ts'
 
 export function getSpec(
   { width, x }: AnimationGeometry,

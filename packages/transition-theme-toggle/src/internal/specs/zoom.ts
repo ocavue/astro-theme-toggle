@@ -1,7 +1,10 @@
+import type { AnimationGeometry, AnimationSpec } from '../../animations/spec.ts'
 import type { AnimationTimingOptions } from '../../animations/types.ts'
-import type { AnimationSpec } from '../spec.ts'
 
-export function getSpec(config?: AnimationTimingOptions): AnimationSpec {
+export function getSpec(
+  _geometry: AnimationGeometry,
+  config?: AnimationTimingOptions,
+): AnimationSpec {
   const duration = config?.duration ?? 400
   const easing = config?.easing ?? 'ease-in-out'
 

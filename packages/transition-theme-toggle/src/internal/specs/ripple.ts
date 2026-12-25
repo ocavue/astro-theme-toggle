@@ -1,6 +1,6 @@
 import { createRevealSpec } from '../../animations/reveal.ts'
+import type { AnimationGeometry, AnimationSpec } from '../../animations/spec.ts'
 import type { RevealAnimationOptions } from '../../animations/types.ts'
-import type { AnimationGeometry, AnimationSpec } from '../spec.ts'
 
 const gradientOffset = 0.7
 const maskSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><defs><radialGradient id="toggle-theme-gradient"><stop offset="${gradientOffset}"/><stop offset="1" stop-opacity="0"/></radialGradient></defs><circle cx="4" cy="4" r="4" fill="url(#toggle-theme-gradient)"/></svg>`
