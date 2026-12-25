@@ -8,7 +8,13 @@ export const scanline: TransitionAnimation = async ({
   clientX: x,
   clientY: y,
 }) => {
-  await document.startViewTransition(update).ready
+  if (!document.startViewTransition) return update()
+
+  try {
+    await document.startViewTransition(update).ready
+  } catch {
+    return
+  }
 
   const right = window.innerWidth - x
   const bottom = window.innerHeight - y
