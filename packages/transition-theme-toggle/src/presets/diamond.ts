@@ -1,31 +1,10 @@
-import { applyAnimationSpec } from '../animations/apply.ts'
-import { createRevealSpec } from '../animations/reveal.ts'
-import type { AnimationGeometry, AnimationSpec } from '../animations/spec.ts'
 import type {
   RevealAnimationOptions,
   TransitionAnimationOptions,
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
-
-export function getSpec(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
-): AnimationSpec {
-  const reach = Math.max(x, width - x) + Math.max(y, height - y)
-  const center = `${x}px ${y}px`
-
-  return createRevealSpec(
-    {
-      clipPath: [
-        `polygon(${center}, ${center}, ${center}, ${center})`,
-        `polygon(${x}px ${y - reach}px, ${x + reach}px ${y}px, ${x}px ${y + reach}px, ${x - reach}px ${y}px)`,
-      ],
-    },
-    config?.duration ?? 500,
-    config?.easing ?? 'ease-in',
-    config?.reverse ?? false,
-  )
-}
+import { applyAnimationSpec } from '../internal/apply.ts'
+import { getSpec } from '../internal/specs/diamond.ts'
 
 export default async function diamond(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,

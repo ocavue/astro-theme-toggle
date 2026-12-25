@@ -1,32 +1,10 @@
-import { applyAnimationSpec } from '../animations/apply.ts'
-import { createRevealSpec } from '../animations/reveal.ts'
-import type { AnimationGeometry, AnimationSpec } from '../animations/spec.ts'
 import type {
   RevealAnimationOptions,
   TransitionAnimationOptions,
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
-
-export function getSpec(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
-): AnimationSpec {
-  const maxRadius = Math.ceil(
-    Math.hypot(Math.max(x, width - x), Math.max(y, height - y)),
-  )
-
-  return createRevealSpec(
-    {
-      clipPath: [
-        `circle(0px at ${x}px ${y}px)`,
-        `circle(${maxRadius}px at ${x}px ${y}px)`,
-      ],
-    },
-    config?.duration ?? 500,
-    config?.easing ?? 'ease-in',
-    config?.reverse ?? false,
-  )
-}
+import { applyAnimationSpec } from '../internal/apply.ts'
+import { getSpec } from '../internal/specs/circle.ts'
 
 export default async function circle(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,

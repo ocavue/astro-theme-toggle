@@ -1,9 +1,9 @@
+import type { TransitionAnimation } from 'transition-theme-toggle'
 import {
   applyAnimationSpec,
   type AnimationGeometry,
   type AnimationSpec,
-  type TransitionAnimation,
-} from 'transition-theme-toggle'
+} from 'transition-theme-toggle/internal'
 
 const MASK_URL = 'url("/shigure-ui-smol.gif")'
 const STORAGE_KEY = 'theme-switch'

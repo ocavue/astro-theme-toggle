@@ -1,4 +1,4 @@
-import type { AnimationSpec } from './spec.ts'
+import type { AnimationSpec } from '../internal/spec.ts'
 
 /**
  * Creates the spec that reveals the new theme with a shape. In reverse, the

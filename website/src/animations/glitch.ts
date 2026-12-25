@@ -1,9 +1,9 @@
+import type { TransitionAnimation } from 'transition-theme-toggle'
 import {
   applyAnimationSpec,
   type AnimationGeometry,
   type AnimationSpec,
-  type TransitionAnimation,
-} from 'transition-theme-toggle'
+} from 'transition-theme-toggle/internal'
 
 const still = { opacity: 1, mixBlendMode: 'normal' }
 
