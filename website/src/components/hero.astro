@@ -1,5 +1,5 @@
 ---
-import Inspector from './inspector.astro'
+import HeroToggle from './hero-toggle.astro'
 import InstallCommand from './install-command.astro'
 import { snippets } from './snippets.ts'
 ---
@@ -17,7 +17,7 @@ import { snippets } from './snippets.ts'
     <InstallCommand />
   </div>
   <div class="panel">
-    <Inspector />
+    <HeroToggle />
   </div>
 </section>
 
@@ -90,13 +90,14 @@ import { snippets } from './snippets.ts'
 
   .panel {
     position: relative;
-    width: 100%;
-    max-width: var(--size-inspector);
+    display: grid;
+    place-items: center;
   }
 
   @container page (min-width: 60rem) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) minmax(0, var(--size-inspector));
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-inline-end: calc(var(--space-gutter) + var(--space-hero) / 2);
     }
   }
 </style>

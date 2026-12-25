@@ -93,7 +93,10 @@
   --size-mark: 0.6875rem;
   --size-thumb: 6rem;
   --size-live: 15rem;
-  --size-inspector: 24rem;
+  --size-dial: clamp(11rem, 8rem + 12vw, 16rem);
+  --size-dial-face: 78%;
+  --size-dial-icon: 28%;
+  --stroke-dial-icon: 1.25;
 
   /* Radii */
   --radius-xs: 0.1875rem;
@@ -110,6 +113,10 @@
   --shadow-raised:
     0 0 0 var(--border-hairline) var(--color-line),
     0 1px 2px light-dark(#11111414, #00000066);
+  --shadow-dial:
+    0 0 0 var(--border-hairline) var(--color-line),
+    0 1px 2px light-dark(#11111414, #00000066),
+    0 12px 32px -12px light-dark(#11111433, #000000b3);
   --shadow-key:
     0 0 0 var(--border-hairline) var(--color-line-strong),
     0 2px 0 var(--color-line-strong);
@@ -141,6 +148,8 @@
   /* Motion: distances */
   --shift-press: 0.0625rem;
   --scale-press: 0.96;
+  --scale-hover: 1.04;
+  --rotate-hover: 30deg;
 }
 
 @media (pointer: coarse), (max-width: 48em) {
@@ -159,6 +168,8 @@
     --duration-preview-long: 0ms;
     --shift-press: 0rem;
     --scale-press: 1;
+    --scale-hover: 1;
+    --rotate-hover: 0deg;
   }
 }
 
