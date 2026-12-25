@@ -148,7 +148,7 @@ export const snippets: Snippet[] = [
   },
   {
     id: 'html',
-    name: 'HTML',
+    name: 'Web Component',
     lang: 'html',
     lines: mergeAnimations(html),
   },
