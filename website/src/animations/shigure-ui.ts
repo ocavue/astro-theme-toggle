@@ -1,34 +1,23 @@
 import type {
+  AnimationDefinition,
   AnimationGeometry,
   AnimationSpec,
-  TransitionAnimation,
 } from 'transition-theme-toggle'
-import { applyAnimationSpec } from 'transition-theme-toggle/internal'
 
 const MASK_URL = 'url("/shigure-ui-smol.gif")'
 const STORAGE_KEY = 'theme-switch'
 const FAST_WINDOW = 180 * 1000
-const SLOW_DURATION = 1750
-const FAST_DURATION = 1000
 const EASING = 'cubic-bezier(0.7, 0, 0.84, 0)'
 
-const STYLE = `
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-`
-
-export interface ShigureTiming {
+interface Timing {
   duration: number
   hold: number
 }
 
-const SLOW_TIMING: ShigureTiming = { duration: SLOW_DURATION, hold: 0.9 }
-const FAST_TIMING: ShigureTiming = { duration: FAST_DURATION, hold: 0.875 }
+const SLOW_TIMING: Timing = { duration: 1750, hold: 0.9 }
+const FAST_TIMING: Timing = { duration: 1000, hold: 0.875 }
 
-function getTiming(): ShigureTiming {
+function getTiming(): Timing {
   const now = Date.now()
   const stored = localStorage.getItem(STORAGE_KEY)
   const previous = stored === null ? NaN : Number(stored)
@@ -37,9 +26,9 @@ function getTiming(): ShigureTiming {
   return fast ? FAST_TIMING : SLOW_TIMING
 }
 
-export function getSpec(
+function createSpec(
   { width, height }: AnimationGeometry,
-  timing: ShigureTiming = SLOW_TIMING,
+  { duration, hold }: Timing,
 ): AnimationSpec {
   const reach = Math.max(width, height)
   const smallSize = `${reach * 0.25}px`
@@ -55,43 +44,25 @@ export function getSpec(
       keyframes: [
         { ...mask, maskSize: '0px', easing: EASING },
         { ...mask, offset: 0.1, maskSize: smallSize, easing: EASING },
-        { ...mask, offset: timing.hold, maskSize: smallSize, easing: EASING },
+        { ...mask, offset: hold, maskSize: smallSize, easing: EASING },
         { ...mask, maskSize: fullSize },
       ],
-      duration: timing.duration,
+      duration,
     },
   }
 }
 
-export const shigureUi: TransitionAnimation = async ({ update }) => {
-  if (
-    typeof document.startViewTransition !== 'function' ||
-    !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-  ) {
-    update()
-    return
-  }
+export const shigureUi: AnimationDefinition = {
+  createSpec(geometry) {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      return {}
+    }
+    return createSpec(geometry, getTiming())
+  },
+}
 
-  const timing = getTiming()
-
-  const style = document.createElement('style')
-  style.textContent = STYLE
-  document.head.appendChild(style)
-
-  const transition = document.startViewTransition(update)
-  const removeStyle = () => style.remove()
-  void transition.finished.then(removeStyle, removeStyle)
-
-  try {
-    await transition.ready
-  } catch {
-    return
-  }
-
-  applyAnimationSpec(
-    getSpec(
-      { width: window.innerWidth, height: window.innerHeight, x: 0, y: 0 },
-      timing,
-    ),
-  )
+export const shigureUiPreview: AnimationDefinition = {
+  createSpec(geometry) {
+    return createSpec(geometry, SLOW_TIMING)
+  },
 }

@@ -54,7 +54,7 @@ import {
 
 ## Animations
 
-The `animation` prop takes `"ripple"` (default), `"circle"`, `"mosaic"`, `"sweep"`, `"wipe"`, `"diagonal"`, `"blur"`, `"zoom"`, `"fade"`, `"diamond"`, `"hexagon"`, `"square"`, `"split"`, `"scanline"`, `"sparkle"`, `"heart"`, `"clock"`, `"none"`, or your own function. A built-in animation loads on demand.
+The `animation` prop takes `"ripple"` (default), `"circle"`, `"mosaic"`, `"sweep"`, `"wipe"`, `"diagonal"`, `"blur"`, `"zoom"`, `"fade"`, `"diamond"`, `"hexagon"`, `"square"`, `"split"`, `"scanline"`, `"sparkle"`, `"heart"`, `"clock"`, `"none"`, or your own animation. A built-in animation loads on demand.
 
 To change how a built-in animation plays, pass an object with its `name` and options:
 
@@ -81,9 +81,27 @@ const instant: TransitionAnimation = ({ update }) => {
 }
 ```
 
-On the web component, set your function as the `animation` property.
+To animate the old and the new theme layers with keyframes, write an `AnimationDefinition` instead. Its `createSpec()` method receives the size of the page and the point where the user triggered the toggle:
 
-An Astro component takes an animation name or an object. For your own function, call `handleToggleClick` in a `click` listener:
+```ts
+import type { AnimationDefinition } from 'transition-theme-toggle'
+
+const drop: AnimationDefinition = {
+  createSpec({ height }) {
+    return {
+      new: {
+        keyframes: { transform: [`translateY(-${height}px)`, 'translateY(0)'] },
+        duration: 400,
+        easing: 'ease-out',
+      },
+    }
+  },
+}
+```
+
+On the web component, set your function or definition as the `animation` property.
+
+An Astro component takes an animation name or an object. For your own animation, call `handleToggleClick` in a `click` listener:
 
 ```astro
 <button type="button" id="theme-toggle">Toggle</button>

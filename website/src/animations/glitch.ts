@@ -1,8 +1,4 @@
-import type {
-  AnimationDefinition,
-  AnimationGeometry,
-  AnimationSpec,
-} from 'transition-theme-toggle'
+import type { AnimationDefinition } from 'transition-theme-toggle'
 
 const still = { opacity: 1, mixBlendMode: 'normal' }
 
@@ -19,25 +15,23 @@ function getSlices(): string {
   return `polygon(${points.join(', ')})`
 }
 
-export function getSpec(_geometry: AnimationGeometry): AnimationSpec {
-  const frames = Array.from({ length: FRAMES }, () => ({
-    ...still,
-    clipPath: getSlices(),
-    easing: 'steps(1, end)',
-  }))
-
-  return {
-    old: {
-      keyframes: [still, still],
-      duration: DURATION,
-    },
-    new: {
-      keyframes: [...frames, { ...still, clipPath: 'inset(0)' }],
-      duration: DURATION,
-    },
-  }
-}
-
 export const glitch: AnimationDefinition = {
-  createSpec: getSpec,
+  createSpec() {
+    const frames = Array.from({ length: FRAMES }, () => ({
+      ...still,
+      clipPath: getSlices(),
+      easing: 'steps(1, end)',
+    }))
+
+    return {
+      old: {
+        keyframes: [still, still],
+        duration: DURATION,
+      },
+      new: {
+        keyframes: [...frames, { ...still, clipPath: 'inset(0)' }],
+        duration: DURATION,
+      },
+    }
+  },
 }

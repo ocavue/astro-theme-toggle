@@ -1,47 +1,47 @@
-import { applyAnimationSpec } from '../internal/apply.ts'
-
 import type {
   AnimationDefinition,
-  AnimationGeometry,
+  AnimationLayerSpec,
   AnimationSpec,
 } from './spec.ts'
-import type {
-  TransitionAnimation,
-  TransitionAnimationOptions,
-} from './types.ts'
+import type { TransitionAnimation } from './types.ts'
 import { startPlainViewTransition } from './view-transition.ts'
 
-function getGeometry(options: TransitionAnimationOptions): AnimationGeometry {
-  return {
-    width: window.innerWidth,
-    height: window.innerHeight,
-    x: options.clientX,
-    y: options.clientY,
-  }
+function animateLayer(
+  layer: AnimationLayerSpec | undefined,
+  pseudoElement: string,
+): void {
+  if (!layer) return
+  const { keyframes, ...timing } = layer
+  document.documentElement.animate(keyframes, { ...timing, fill: 'both', pseudoElement })
 }
 
-export async function runAnimationDefinition<Options>(
-  definition: AnimationDefinition<Options>,
-  options: TransitionAnimationOptions,
-  config?: Options,
-): Promise<void> {
-  const spec: AnimationSpec = definition.createSpec(
-    getGeometry(options),
-    config,
-  )
-  if (spec.instant) {
-    options.update()
-    return
-  }
-
-  if (!(await startPlainViewTransition(options.update))) return
-
-  applyAnimationSpec(spec)
-}
-
+/**
+ * Returns the function that plays an animation definition on the page.
+ *
+ * @internal
+ */
 export function createTransitionAnimation<Options>(
   definition: AnimationDefinition<Options>,
   config?: Options,
 ): TransitionAnimation {
-  return (options) => runAnimationDefinition(definition, options, config)
+  return async ({ update, clientX, clientY }) => {
+    const spec: AnimationSpec = definition.createSpec(
+      {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        x: clientX,
+        y: clientY,
+      },
+      config,
+    )
+    if (!spec.old && !spec.new) {
+      update()
+      return
+    }
+
+    if (!(await startPlainViewTransition(update))) return
+
+    animateLayer(spec.old, '::view-transition-old(root)')
+    animateLayer(spec.new, '::view-transition-new(root)')
+  }
 }

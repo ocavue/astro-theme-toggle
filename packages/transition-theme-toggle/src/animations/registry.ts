@@ -127,13 +127,18 @@ export function stringifyAnimation(
 }
 
 /**
- * Loads the code of a built-in animation.
+ * Returns the function that plays the animation. Loads the code of a built-in
+ * animation.
  *
  * @internal
  */
 export async function loadAnimation(
-  animation: AnimationName | AnimationConfig,
+  animation: AnimationInput,
 ): Promise<TransitionAnimation> {
+  if (typeof animation === 'function') return animation
+  if (isAnimationDefinition(animation)) {
+    return createTransitionAnimation(animation)
+  }
   const config = typeof animation === 'string' ? { name: animation } : animation
   let { name } = config
   if (!isAnimationName(name)) {
@@ -149,17 +154,19 @@ export async function loadAnimation(
 
 /**
  * Returns the name of the built-in animation that the input selects. Returns
- * `undefined` for an animation function.
+ * `undefined` for your own animation.
  *
  * @internal
  */
 export function getAnimationName(
   animation: AnimationInput | null | undefined,
 ): AnimationName | undefined {
-  if (typeof animation === 'function') return
-  if (isAnimationDefinition(animation)) return
-  if (animation && typeof animation === 'object') return animation.name
-  return animation ?? DEFAULT_ANIMATION
+  if (animation == null) return DEFAULT_ANIMATION
+  if (typeof animation === 'string') return animation
+  if (typeof animation === 'object' && 'name' in animation) {
+    return animation.name
+  }
+  return
 }
 
 /**

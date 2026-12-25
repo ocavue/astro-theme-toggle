@@ -5,8 +5,10 @@ import {
   stringifyAnimation,
   type AnimationInput,
 } from '../animations/registry.ts'
-import { isAnimationDefinition } from '../animations/spec.ts'
-import type { AnimationDefinition } from '../animations/spec.ts'
+import {
+  isAnimationDefinition,
+  type AnimationDefinition,
+} from '../animations/spec.ts'
 import type { TransitionAnimation } from '../animations/types.ts'
 import { applyTheme, watchTheme } from '../theme.ts'
 import { handleToggleClick } from '../toggle.ts'
@@ -19,7 +21,7 @@ export const TAG_NAME = 'transition-theme-toggle'
 export interface ThemeToggleElement extends HTMLElement {
   /**
    * The name of a built-in animation, a built-in animation with its options,
-   * or your own animation function. The `animation` attribute holds a name,
+   * or your own animation definition or function. The `animation` attribute holds a name,
    * or the options as JSON.
    */
   animation: AnimationInput | null
@@ -27,7 +29,7 @@ export interface ThemeToggleElement extends HTMLElement {
 
 function defineElement(): CustomElementConstructor {
   return class extends HTMLElement implements ThemeToggleElement {
-    #animationFunction: TransitionAnimation | AnimationDefinition | null = null
+    #customAnimation: TransitionAnimation | AnimationDefinition | null = null
     private controller: AbortController | undefined
 
     constructor() {
@@ -40,18 +42,18 @@ function defineElement(): CustomElementConstructor {
     }
 
     get animation(): AnimationInput | null {
-      if (this.#animationFunction) {
-        return this.#animationFunction
+      if (this.#customAnimation) {
+        return this.#customAnimation
       }
       return parseAnimation(this.getAttribute('animation')) ?? null
     }
 
     set animation(value: AnimationInput | null | undefined) {
       if (typeof value === 'function' || isAnimationDefinition(value)) {
-        this.#animationFunction = value
+        this.#customAnimation = value
         return
       }
-      this.#animationFunction = null
+      this.#customAnimation = null
       if (value == null) {
         this.removeAttribute('animation')
       } else {

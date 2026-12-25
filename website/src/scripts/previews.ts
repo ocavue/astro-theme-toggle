@@ -1,81 +1,64 @@
-import type { AnimationLayerSpec, AnimationSpec } from 'transition-theme-toggle'
+import type {
+  AnimationGeometry,
+  AnimationLayerSpec,
+} from 'transition-theme-toggle'
 
-import { getPreviewSpec } from '../animations/specs.ts'
+import { previewAnimations } from '../animations/previews.ts'
 
-interface PreviewState {
-  animations: Animation[]
-  playing: boolean
-}
-
-function getGeometry(
-  preview: HTMLElement,
-  oldLayer: HTMLElement,
-): { width: number; height: number; x: number; y: number } {
-  const rect = preview.getBoundingClientRect()
-  const toggle = oldLayer.querySelector<HTMLElement>('.toggle')
-  if (toggle) {
-    const toggleRect = toggle.getBoundingClientRect()
-    return {
-      width: rect.width,
-      height: rect.height,
-      x: toggleRect.left + toggleRect.width / 2 - rect.left,
-      y: toggleRect.top + toggleRect.height / 2 - rect.top,
-    }
-  }
+function getGeometry(preview: HTMLElement): AnimationGeometry {
+  const { width, height, left, top } = preview.getBoundingClientRect()
+  const toggle = preview.querySelector('.toggle')?.getBoundingClientRect()
   return {
-    width: rect.width,
-    height: rect.height,
-    x: rect.width / 2,
-    y: rect.height / 2,
+    width,
+    height,
+    x: toggle ? toggle.left + toggle.width / 2 - left : width / 2,
+    y: toggle ? toggle.top + toggle.height / 2 - top : height / 2,
   }
 }
 
-function startLayer(
-  layer: AnimationLayerSpec | undefined,
+function animateLayer(
   element: HTMLElement,
-  animations: Animation[],
-  reducedMotion: boolean,
-): void {
-  if (!layer) return
-  const animation = element.animate(layer.keyframes, {
-    duration: reducedMotion ? 0 : layer.duration,
-    ...(layer.easing === undefined ? {} : { easing: layer.easing }),
-    ...(layer.direction === undefined ? {} : { direction: layer.direction }),
+  layer: AnimationLayerSpec | undefined,
+): Animation[] {
+  if (!layer) return []
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches
+  const { keyframes, ...timing } = layer
+  const animation = element.animate(keyframes, {
+    ...timing,
+    ...(reducedMotion ? { duration: 0 } : {}),
     fill: 'both',
   })
-  animations.push(animation)
+  return [animation]
 }
 
 for (const preview of document.querySelectorAll<HTMLElement>(
   '[data-preview]',
 )) {
-  const name = preview.dataset.preview
+  const definition = previewAnimations[preview.dataset.preview ?? '']
   const oldLayer = preview.querySelector<HTMLElement>('.old')
   const nextLayer = preview.querySelector<HTMLElement>('.next')
-  if (!name || !oldLayer || !nextLayer) continue
+  if (!definition || !oldLayer || !nextLayer) continue
 
   const tile = preview.closest<HTMLElement>('[data-animation-tile]') ?? preview
-  const state: PreviewState = { animations: [], playing: false }
-
-  const stop = () => {
-    if (!state.playing) return
-    state.playing = false
-    for (const animation of state.animations) animation.cancel()
-    state.animations = []
-    delete preview.dataset.playing
-  }
+  let animations: Animation[] | undefined
 
   const play = () => {
-    if (state.playing) return
-    state.playing = true
+    if (animations) return
     preview.dataset.playing = ''
-    const geometry = getGeometry(preview, oldLayer)
-    const spec: AnimationSpec = getPreviewSpec(name, geometry)
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    startLayer(spec.old, oldLayer, state.animations, reducedMotion)
-    startLayer(spec.new, nextLayer, state.animations, reducedMotion)
+    const spec = definition.createSpec(getGeometry(preview))
+    animations = [
+      ...animateLayer(oldLayer, spec.old),
+      ...animateLayer(nextLayer, spec.new),
+    ]
+  }
+
+  const stop = () => {
+    if (!animations) return
+    for (const animation of animations) animation.cancel()
+    animations = undefined
+    delete preview.dataset.playing
   }
 
   const maybeStop = () => {

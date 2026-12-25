@@ -1,8 +1,9 @@
-import type { AnimationDefinition } from '../animations/spec.ts'
-import { getSpec } from '../internal/specs/none.ts'
+import type { AnimationDefinition, AnimationSpec } from '../animations/spec.ts'
 
-const animation: AnimationDefinition = {
-  createSpec: getSpec,
+function createSpec(): AnimationSpec {
+  return {}
 }
+
+const animation: AnimationDefinition = { createSpec }
 
 export default animation
