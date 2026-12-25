@@ -1,162 +1,190 @@
 ---
-import { Code } from 'astro:components'
 import { Toggle } from 'transition-theme-toggle/astro'
 
+import CodeBlock from './code-block.astro'
+import Icon from './icon.astro'
+import Section from './section.astro'
 import { snippets } from './snippets.ts'
 import ToggleReact from './toggle-react.tsx'
 import ToggleSolid from './toggle-solid.tsx'
 import ToggleVue from './toggle-vue.vue'
 ---
 
-<section class="container section">
-  <h2 class="label">Usage</h2>
-  <div class="usage">
-    <div class="tabs" role="radiogroup" aria-label="Framework">
-      {
-        snippets.map((snippet, i) => (
-          <label class="tab">
-            <input
-              type="radio"
-              name="framework"
-              value={snippet.id}
-              checked={i === 0}
-            />
-            {snippet.name}
-          </label>
-        ))
-      }
-    </div>
+<Section id="usage" label="Usage">
+  <div class="tabs" role="tablist" aria-label="Framework" data-tabs>
+    <span class="indicator" data-indicator></span>
     {
-      snippets.map((snippet) => (
-        <div class="panel" data-panel={snippet.id}>
+      snippets.map((snippet, i) => (
+        <button
+          type="button"
+          class="tab"
+          role="tab"
+          id={`tab-${snippet.id}`}
+          aria-controls={`panel-${snippet.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {snippet.name}
+        </button>
+      ))
+    }
+  </div>
+  <div class="panels">
+    {
+      snippets.map((snippet, i) => (
+        <div
+          class="panel"
+          role="tabpanel"
+          id={`panel-${snippet.id}`}
+          aria-labelledby={`tab-${snippet.id}`}
+          data-active={i === 0 ? '' : undefined}
+        >
           <div class="live">
-            {snippet.id === 'astro' && <Toggle class="live-toggle" />}
+            {snippet.id === 'astro' && (
+              <Toggle class="live-toggle" aria-label="Toggle theme" />
+            )}
             {snippet.id === 'react' && <ToggleReact client:visible />}
             {snippet.id === 'vue' && <ToggleVue client:visible />}
             {snippet.id === 'solid' && <ToggleSolid client:visible />}
             {snippet.id === 'html' && (
-              <transition-theme-toggle class="live-toggle live-toggle-text">
-                Toggle
+              <transition-theme-toggle
+                class="live-toggle"
+                aria-label="Toggle theme"
+              >
+                <Icon name="sun" class="icon-sun" />
+                <Icon name="moon" class="icon-moon" />
               </transition-theme-toggle>
             )}
+            <code class="tag">{snippet.tag}</code>
           </div>
-          <div class="code">
-            <Code
-              code={snippet.code}
-              lang={snippet.lang}
-              themes={{ light: 'github-light', dark: 'github-dark' }}
-              defaultColor={false}
-            />
-          </div>
+          <CodeBlock code={snippet.code} lang={snippet.lang} />
         </div>
       ))
     }
   </div>
-</section>
+</Section>
+
+<script>
+  import '../scripts/tabs.ts'
+</script>
 
 <style>
-  .usage {
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-
   .tabs {
+    position: relative;
     display: flex;
-    gap: 4px;
     overflow-x: auto;
-    padding: 10px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    scrollbar-width: none;
   }
 
   .tab {
-    padding: 7px 14px;
-    border-radius: 999px;
-    color: var(--muted);
-    font-size: 14px;
-    cursor: pointer;
-    transition: color 0.15s;
+    flex: none;
+    min-width: var(--size-control-lg);
+    min-height: var(--size-control-lg);
+    padding-inline: var(--space-3);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
-  .tab:hover {
-    color: var(--fg);
+  .tab:first-of-type {
+    padding-inline-start: var(--space-gutter);
   }
 
-  .tab:has(input:checked) {
-    background: var(--fg);
-    color: var(--bg);
+  .tab:focus-visible {
+    outline-offset: calc(var(--border-focus) * -1);
   }
 
-  .tab:has(input:focus-visible) {
-    outline: 2px solid var(--fg);
-    outline-offset: 2px;
+  .tab[aria-selected='true'] {
+    color: var(--color-text);
   }
 
-  .tab input {
+  .indicator {
     position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--indicator-width, 0);
+    height: var(--border-focus);
+    background: var(--color-text);
     opacity: 0;
-    pointer-events: none;
+    transform: translateX(var(--indicator-x, 0));
+  }
+
+  [data-indicator-ready] > .indicator {
+    opacity: 1;
+    transition:
+      transform var(--duration-slow) var(--ease-out),
+      width var(--duration-slow) var(--ease-out);
+  }
+
+  .panels {
+    display: grid;
   }
 
   .panel {
-    display: none;
-    grid-template-columns: 200px minmax(0, 1fr);
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
   }
 
-  .usage:has([value='astro']:checked) [data-panel='astro'],
-  .usage:has([value='react']:checked) [data-panel='react'],
-  .usage:has([value='vue']:checked) [data-panel='vue'],
-  .usage:has([value='solid']:checked) [data-panel='solid'],
-  .usage:has([value='html']:checked) [data-panel='html'] {
-    display: grid;
+  .panel[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--duration-base) var(--ease-out);
   }
 
   .live {
-    display: grid;
-    place-items: center;
-    min-height: 160px;
-    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-gutter);
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    background-color: var(--color-sunken);
+    background-image: radial-gradient(
+      circle at center,
+      var(--color-grid) var(--border-hairline),
+      transparent calc(var(--border-hairline) + 0.5px)
+    );
+    background-position: center;
+    background-size: var(--size-grid) var(--size-grid);
   }
 
-  .live :global(.live-toggle) {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    cursor: pointer;
-    transition: border-color 0.15s;
+  .tag {
+    padding: var(--space-0-5) var(--space-2);
+    border-radius: var(--radius-xs);
+    background: var(--color-sunken);
+    color: var(--color-text-faint);
+    font-size: var(--text-xs);
   }
 
-  .live :global(.live-toggle:hover) {
-    border-color: var(--fg);
+  @media (hover: hover) {
+    .tab:hover {
+      color: var(--color-text);
+    }
   }
 
-  .live :global(.live-toggle-text) {
-    width: auto;
-    height: auto;
-    padding: 10px 20px;
-    font-family: var(--mono);
-    font-size: 13px;
-  }
+  @container page (min-width: 48rem) {
+    .tab {
+      padding-inline: var(--space-5);
+    }
 
-  .live :global(.live-toggle svg) {
-    width: 22px;
-    height: 22px;
-  }
+    .tab:first-of-type {
+      padding-inline-start: var(--space-gutter);
+    }
 
-  @media (max-width: 700px) {
     .panel {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: var(--size-live) minmax(0, 1fr);
     }
 
     .live {
-      min-height: 120px;
-      border-right: 0;
-      border-bottom: 1px solid var(--line);
+      border-right: var(--border-hairline) solid var(--color-line);
+      border-bottom: 0;
     }
   }
 </style>

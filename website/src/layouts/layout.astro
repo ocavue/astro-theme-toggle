@@ -1,11 +1,13 @@
 ---
-import '../styles/global.css'
+import '@fontsource-variable/geist/wght.css'
+import '@fontsource-variable/geist-mono/wght.css'
+import '../styles/tokens.css'
+import '../styles/base.css'
+import '../styles/live-toggle.css'
 
 import { ThemeScript } from 'transition-theme-toggle/astro'
 
-const title = 'transition-theme-toggle'
-const description =
-  'A light and dark theme toggle with animated transitions, for Astro, React, Vue, Solid, and plain HTML.'
+import { SITE_DESCRIPTION, SITE_NAME } from '../site.ts'
 ---
 
 <!doctype html>
@@ -13,12 +15,24 @@ const description =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{SITE_NAME}</title>
+    <meta name="description" content={SITE_DESCRIPTION} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <ThemeScript />
   </head>
   <body>
-    <slot />
+    <div class="page">
+      <slot />
+    </div>
   </body>
 </html>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    overflow-x: clip;
+    container: page / inline-size;
+  }
+</style>

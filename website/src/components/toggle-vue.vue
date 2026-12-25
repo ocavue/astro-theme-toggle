@@ -5,7 +5,7 @@ import { ThemeToggle } from 'transition-theme-toggle/vue'
 
 <template>
   <ThemeToggle class="live-toggle" aria-label="Toggle theme">
-    <Moon class="icon-moon" />
-    <Sun class="icon-sun" />
+    <Moon class="icon-moon" :stroke-width="1.75" />
+    <Sun class="icon-sun" :stroke-width="1.75" />
   </ThemeToggle>
 </template>

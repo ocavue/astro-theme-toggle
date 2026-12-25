@@ -2,6 +2,7 @@ export interface Snippet {
   id: string
   name: string
   lang: 'astro' | 'tsx' | 'vue' | 'html'
+  tag: string
   code: string
 }
 
@@ -72,9 +73,27 @@ const html = `<transition-theme-toggle animation="ripple">
 </script>`
 
 export const snippets: Snippet[] = [
-  { id: 'astro', name: 'Astro', lang: 'astro', code: astro },
-  { id: 'react', name: 'React', lang: 'tsx', code: react },
-  { id: 'vue', name: 'Vue', lang: 'vue', code: vue },
-  { id: 'solid', name: 'Solid', lang: 'tsx', code: solid },
-  { id: 'html', name: 'HTML', lang: 'html', code: html },
+  { id: 'astro', name: 'Astro', lang: 'astro', tag: '<Toggle />', code: astro },
+  {
+    id: 'react',
+    name: 'React',
+    lang: 'tsx',
+    tag: '<ThemeToggle />',
+    code: react,
+  },
+  { id: 'vue', name: 'Vue', lang: 'vue', tag: '<ThemeToggle />', code: vue },
+  {
+    id: 'solid',
+    name: 'Solid',
+    lang: 'tsx',
+    tag: '<ThemeToggle />',
+    code: solid,
+  },
+  {
+    id: 'html',
+    name: 'HTML',
+    lang: 'html',
+    tag: '<transition-theme-toggle>',
+    code: html,
+  },
 ]
