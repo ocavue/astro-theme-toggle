@@ -1,7 +1,7 @@
 const LIGHT_CLASS = 'transition-theme-toggle-icon-light'
 const DARK_CLASS = 'transition-theme-toggle-icon-dark'
 
-const STYLE = `.${DARK_CLASS},.dark .${LIGHT_CLASS}{display:none}.dark .${DARK_CLASS}{display:inline}`
+const STYLE = `:root:not(.dark) .${DARK_CLASS},.dark .${LIGHT_CLASS}{display:none}`
 
 // https://github.com/lucide-icons/lucide/blob/1.0.0/icons/sun.svg
 const SUN = `<g class="${LIGHT_CLASS}"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g>`
