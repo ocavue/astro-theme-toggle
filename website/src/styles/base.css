@@ -1,0 +1,119 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-size: var(--text-base);
+}
+
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+:focus-visible {
+  outline: var(--border-focus) solid var(--color-focus);
+  outline-offset: var(--border-focus-offset);
+}
+
+.frame {
+  width: 100%;
+  max-width: var(--size-frame);
+  margin-inline: auto;
+}
+
+@container page (min-width: 48rem) {
+  .frame {
+    max-width: min(var(--size-frame), 100% - 2 * var(--space-6));
+    border-inline: var(--border-hairline) solid var(--color-line);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon-moon,
+.dark .icon-sun {
+  display: none;
+}
+
+.dark .icon-moon {
+  display: block;
+}
+
+.astro-code {
+  --astro-code-foreground: var(--color-syntax-text);
+  --astro-code-background: transparent;
+  --astro-code-token-comment: var(--color-syntax-comment);
+  --astro-code-token-punctuation: var(--color-syntax-punctuation);
+  --astro-code-token-keyword: var(--color-syntax-keyword);
+  --astro-code-token-function: var(--color-syntax-function);
+  --astro-code-token-string: var(--color-syntax-string);
+  --astro-code-token-string-expression: var(--color-syntax-string);
+  --astro-code-token-constant: var(--color-syntax-constant);
+  --astro-code-token-parameter: var(--color-syntax-text);
+  --astro-code-token-link: var(--color-syntax-keyword);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition {
+    display: none;
+  }
+}

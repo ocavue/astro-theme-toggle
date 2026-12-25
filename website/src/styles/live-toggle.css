@@ -1,0 +1,37 @@
+.live-toggle {
+  display: grid;
+  place-items: center;
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+  padding: calc((var(--size-control-lg) - var(--size-icon-lg)) / 2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.live-toggle svg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.live-toggle:active {
+  transform: scale(var(--scale-press));
+}
+
+@media (hover: hover) {
+  .live-toggle:hover {
+    box-shadow:
+      0 0 0 var(--border-hairline) var(--color-line-strong),
+      var(--shadow-raised);
+  }
+
+  .live-toggle:hover svg {
+    transform: rotate(30deg);
+  }
+}

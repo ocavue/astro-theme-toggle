@@ -1,0 +1,175 @@
+:root {
+  color-scheme: light dark;
+
+  /* Color: surfaces */
+  --color-bg: light-dark(#fbfbfc, #09090b);
+  --color-surface: light-dark(#ffffff, #0f0f12);
+  --color-sunken: light-dark(#f4f4f6, #0c0c0e);
+  --color-hover: light-dark(#f0f0f3, #18181c);
+  --color-raised: light-dark(#ffffff, #212127);
+
+  /* Color: lines */
+  --color-line: light-dark(#e4e4e8, #212126);
+  --color-line-strong: light-dark(#c9c9d1, #3a3a43);
+  --color-grid: light-dark(#d5d5dc, #2a2a31);
+
+  /* Color: text */
+  --color-text: light-dark(#111114, #ededf0);
+  --color-text-muted: light-dark(#5c5c66, #a1a1ac);
+  --color-text-faint: light-dark(#73737e, #7f7f8b);
+
+  /* Color: accent */
+  --color-accent: light-dark(#3451d1, #8ea2ff);
+  --color-accent-line: light-dark(#3451d166, #8ea2ff66);
+  --color-accent-soft: light-dark(#3451d114, #8ea2ff1f);
+  --color-focus: var(--color-accent);
+
+  /* Color: syntax */
+  --color-syntax-text: var(--color-text);
+  --color-syntax-comment: var(--color-text-faint);
+  --color-syntax-punctuation: var(--color-text-muted);
+  --color-syntax-keyword: light-dark(#3451d1, #8ea2ff);
+  --color-syntax-function: light-dark(#7a3fc4, #c4a1ff);
+  --color-syntax-string: light-dark(#0f7b6c, #6fd3bf);
+  --color-syntax-constant: light-dark(#a4590b, #e3b574);
+
+  /* Font families */
+  --font-sans:
+    'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-mono:
+    'Geist Mono Variable', ui-monospace, 'SF Mono', SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  /* Font weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Type scale */
+  --text-2xs: clamp(0.6875rem, 0.67rem + 0.05vw, 0.71875rem);
+  --text-xs: clamp(0.75rem, 0.73rem + 0.06vw, 0.78125rem);
+  --text-sm: clamp(0.8125rem, 0.79rem + 0.08vw, 0.84375rem);
+  --text-base: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-lg: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+  --text-display: clamp(2rem, 1.3rem + 3.2vw, 3.75rem);
+
+  /* Line heights */
+  --leading-tight: 1.04;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-code: 1.7;
+
+  /* Letter spacing */
+  --tracking-display: -0.045em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-label: 0.08em;
+
+  /* Spacing */
+  --space-px: 0.0625rem;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-gutter: clamp(1rem, 0.5rem + 2.2vw, 2rem);
+  --space-band: clamp(2rem, 1.25rem + 3.5vw, 4rem);
+  --space-hero: clamp(3rem, 1.5rem + 7vw, 7rem);
+
+  /* Sizes */
+  --size-frame: 72rem;
+  --size-control: 2rem;
+  --size-control-lg: 2.75rem;
+  --size-strip: 3rem;
+  --size-icon: 1rem;
+  --size-icon-lg: 1.25rem;
+  --size-key: 1.375rem;
+  --size-dot: 0.375rem;
+  --size-grid: 1.5rem;
+  --size-mark: 0.6875rem;
+  --size-thumb: 6rem;
+  --size-live: 15rem;
+  --size-inspector: 24rem;
+
+  /* Radii */
+  --radius-xs: 0.1875rem;
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.5rem;
+  --radius-full: 999rem;
+
+  /* Borders */
+  --border-hairline: 1px;
+  --border-focus: 2px;
+  --border-focus-offset: 2px;
+
+  /* Shadows */
+  --shadow-raised:
+    0 0 0 var(--border-hairline) var(--color-line),
+    0 1px 2px light-dark(#11111414, #00000066);
+  --shadow-key:
+    0 0 0 var(--border-hairline) var(--color-line-strong),
+    0 2px 0 var(--color-line-strong);
+  --shadow-key-pressed: 0 0 0 var(--border-hairline) var(--color-line-strong);
+
+  /* Layers */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-mark: 2;
+  --z-sticky: 10;
+
+  /* Motion: durations */
+  --duration-instant: 80ms;
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 280ms;
+  --duration-preview: 500ms;
+  --duration-preview-long: 700ms;
+
+  /* Motion: easings */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Opacity */
+  --opacity-hover: 0.86;
+
+  /* Motion: distances */
+  --shift-press: 0.0625rem;
+  --scale-press: 0.96;
+}
+
+@media (pointer: coarse), (max-width: 48em) {
+  :root {
+    --size-control: var(--size-control-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-preview: 0ms;
+    --duration-preview-long: 0ms;
+    --shift-press: 0rem;
+    --scale-press: 1;
+  }
+}
+
+.scheme-invert {
+  color-scheme: dark;
+}
+
+.dark .scheme-invert {
+  color-scheme: light;
+}
