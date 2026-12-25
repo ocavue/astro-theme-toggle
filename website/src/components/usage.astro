@@ -6,6 +6,7 @@ import CodeBlock from './code-block.astro'
 import Icon from './icon.astro'
 import Section from './section.astro'
 import { snippets } from './snippets.ts'
+import TogglePreact from './toggle-preact.tsx'
 import ToggleReact from './toggle-react.tsx'
 import ToggleSolid from './toggle-solid.tsx'
 import ToggleVue from './toggle-vue.vue'
@@ -64,6 +65,7 @@ import ToggleVue from './toggle-vue.vue'
               />
             )}
             {snippet.id === 'react' && <ToggleReact client:visible />}
+            {snippet.id === 'preact' && <TogglePreact client:visible />}
             {snippet.id === 'vue' && <ToggleVue client:visible />}
             {snippet.id === 'solid' && <ToggleSolid client:visible />}
             {snippet.id === 'html' && (

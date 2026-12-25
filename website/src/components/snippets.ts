@@ -135,6 +135,12 @@ export const snippets: Snippet[] = [
     lines: mergeAnimations(jsx('react', ' suppressHydrationWarning')),
   },
   {
+    id: 'preact',
+    name: 'Preact',
+    lang: 'tsx',
+    lines: mergeAnimations(jsx('preact', '')),
+  },
+  {
     id: 'vue',
     name: 'Vue',
     lang: 'vue',
