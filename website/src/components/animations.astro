@@ -1,159 +1,32 @@
 ---
-const presets = ['ripple', 'circle', 'fade', 'none']
+import AnimationTile from './animation-tile.astro'
+import { CUSTOM_ANIMATION, PRESET_ANIMATIONS } from './animations.ts'
+import Section from './section.astro'
+
+const animations = [...PRESET_ANIMATIONS, CUSTOM_ANIMATION]
 ---
 
-<section class="container section">
-  <h2 class="label">Animations</h2>
+<Section id="animations" label="Animations">
   <div class="grid">
-    {
-      presets.map((name, i) => (
-        <transition-theme-toggle class="tile" animation={name} data-preview={name}>
-          <span class="index">{String(i + 1).padStart(2, '0')}</span>
-          <span class="name">{name}</span>
-        </transition-theme-toggle>
-      ))
-    }
-    <transition-theme-toggle class="tile" id="tile-custom" data-preview="custom">
-      <span class="index">05</span>
-      <span class="name">custom</span>
-    </transition-theme-toggle>
+    {animations.map((animation) => <AnimationTile animation={animation} />)}
   </div>
-</section>
+</Section>
 
 <script>
-  import {
-    registerCustomElement,
-    type ThemeToggleElement,
-  } from 'transition-theme-toggle/web'
-
-  import { sparkle } from './sparkle.ts'
-
-  registerCustomElement()
-
-  const tile = document.querySelector<ThemeToggleElement>('#tile-custom')
-  if (tile) {
-    tile.customAnimation = sparkle
-  }
+  import '../scripts/animations.ts'
 </script>
 
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--border-hairline);
+    background: var(--color-line);
   }
 
-  .tile {
-    position: relative;
-    display: block;
-    isolation: isolate;
-    overflow: hidden;
-    width: auto;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--bg);
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .tile::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--fg);
-  }
-
-  .index,
-  .name {
-    position: absolute;
-    left: 20px;
-    color: #fff;
-    font-family: var(--mono);
-    mix-blend-mode: difference;
-  }
-
-  .index {
-    top: 18px;
-    font-size: 12px;
-    opacity: 0.5;
-  }
-
-  .name {
-    bottom: 18px;
-    font-size: 15px;
-  }
-
-  [data-preview='ripple']::before {
-    mask: radial-gradient(circle closest-side, #000 70%, transparent)
-      center / 0% no-repeat;
-    transition: mask-size 0.6s ease-in;
-  }
-
-  [data-preview='circle']::before {
-    clip-path: circle(0% at 50% 50%);
-    transition: clip-path 0.6s ease-in;
-  }
-
-  [data-preview='fade']::before {
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-
-  [data-preview='none']::before {
-    opacity: 0;
-  }
-
-  [data-preview='custom']::before {
-    mask: url('/sparkle.svg') center / 0 no-repeat;
-  }
-
-  @keyframes sparkle {
-    0% {
-      mask-size: 0;
-    }
-    15%,
-    60% {
-      mask-size: 45%;
-    }
-    100% {
-      mask-size: 1400%;
-    }
-  }
-
-  @media (hover: hover) {
-    [data-preview='ripple']:hover::before {
-      mask-size: 420%;
-    }
-
-    [data-preview='circle']:hover::before {
-      clip-path: circle(90% at 50% 50%);
-    }
-
-    [data-preview='fade']:hover::before,
-    [data-preview='none']:hover::before {
-      opacity: 1;
-    }
-
-    [data-preview='custom']:hover::before {
-      animation: sparkle 1.1s cubic-bezier(0.7, 0, 0.84, 0) both;
-    }
-  }
-
-  @media (max-width: 860px) {
+  @container page (min-width: 56rem) {
     .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .tile {
-      aspect-ratio: 1;
-    }
-
-    .tile:last-child {
-      grid-column: span 2;
-      aspect-ratio: 2.4;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 </style>
