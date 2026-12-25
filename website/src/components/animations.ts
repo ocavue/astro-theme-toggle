@@ -30,7 +30,7 @@ const PRESET_NAMES: AnimationName[] = [
   'none',
 ]
 
-const CUSTOM_NAMES = ['glitch']
+const CUSTOM_NAMES = ['glitch', 'shigure-ui']
 
 export const CUSTOM_ANIMATIONS: AnimationInfo[] = CUSTOM_NAMES.map((name) => ({
   name,
