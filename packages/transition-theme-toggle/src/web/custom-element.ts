@@ -5,6 +5,7 @@ import {
   type AnimationInput,
 } from '../animations/registry.ts'
 import type { TransitionAnimation } from '../animations/types.ts'
+import { applyTheme, watchTheme } from '../theme.ts'
 import { handleToggleClick } from '../toggle.ts'
 
 export const TAG_NAME = 'transition-theme-toggle'
@@ -75,11 +76,14 @@ function defineElement(): CustomElementConstructor {
 }
 
 /**
- * Defines the `<transition-theme-toggle>` custom element. Does nothing on the
- * server, or when the element is already defined.
+ * Defines the `<transition-theme-toggle>` custom element and keeps the page in
+ * sync with the theme. Does nothing on the server, or when the element is
+ * already defined.
  */
 export function registerCustomElement(): void {
   if (typeof customElements === 'undefined') return
   if (customElements.get(TAG_NAME)) return
+  applyTheme()
+  watchTheme(applyTheme)
   customElements.define(TAG_NAME, defineElement())
 }
