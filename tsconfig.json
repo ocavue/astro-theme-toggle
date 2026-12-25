@@ -1,8 +1,14 @@
 {
-  "extends": "@ocavue/tsconfig/dom/app.json",
-  "compilerOptions": {
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "jsx": "preserve"
-  }
+  "extends": "@ocavue/tsconfig/dom/root.json",
+  "references": [
+    {
+      "path": "./packages/astro-theme-toggle/tsconfig.json"
+    },
+    {
+      "path": "./packages/transition-theme-toggle/tsconfig.json"
+    },
+    {
+      "path": "./website/tsconfig.json"
+    }
+  ]
 }

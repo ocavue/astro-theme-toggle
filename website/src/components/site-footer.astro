@@ -1,0 +1,72 @@
+---
+import { GITHUB_URL, NPM_URL } from '../site.ts'
+import Icon from './icon.astro'
+
+const links = [
+  { label: 'GitHub', href: GITHUB_URL },
+  { label: 'npm', href: NPM_URL },
+]
+---
+
+<footer class="footer">
+  <div class="frame bar">
+    <span>MIT</span>
+    <nav class="nav" aria-label="Links">
+      {
+        links.map((link) => (
+          <a class="link" href={link.href}>
+            {link.label}
+            <Icon name="arrow-up-right" />
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: var(--border-hairline) solid var(--color-line);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-gutter);
+  }
+
+  .nav {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--size-control-lg);
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .link :global(.icon) {
+    width: var(--space-3);
+    height: var(--space-3);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .link:hover {
+      color: var(--color-text);
+    }
+
+    .link:hover :global(.icon) {
+      transform: translate(var(--shift-press), calc(var(--shift-press) * -1));
+    }
+  }
+</style>

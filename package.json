@@ -1,57 +1,29 @@
 {
-  "name": "astro-theme-toggle",
+  "name": "transition-theme-toggle-monorepo",
   "type": "module",
-  "version": "0.8.2",
+  "private": true,
   "packageManager": "pnpm@11.21.0",
-  "description": "Add a ripple-style theme toggle animation to your Astro project with ease",
-  "author": "ocavue <ocavue@gmail.com>",
-  "license": "MIT",
-  "funding": "https://github.com/sponsors/ocavue",
-  "homepage": "https://github.com/ocavue/astro-theme-toggle#readme",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ocavue/astro-theme-toggle.git"
-  },
-  "bugs": "https://github.com/ocavue/astro-theme-toggle/issues",
-  "keywords": [
-    "astro",
-    "withastro",
-    "astro-component"
-  ],
-  "sideEffects": false,
-  "exports": {
-    ".": "./lib/index.ts",
-    "./client": "./lib/client.ts",
-    "./components": "./lib/components.ts"
-  },
-  "files": [
-    "./lib"
-  ],
   "scripts": {
-    "dev": "astro dev",
-    "build": "bash build.sh",
-    "lint": "eslint .",
-    "fix": "eslint --fix . && prettier --write .",
-    "typecheck": "tsc -b ."
+    "dev": "pnpm --filter ./website run dev",
+    "build": "pnpm -r --stream --sequential run build",
+    "change": "changeset",
+    "ci:version": "changeset version && pnpm install --no-frozen-lockfile",
+    "ci:publish": "changeset publish",
+    "lint": "pnpm run lint:eslint && pnpm run lint:prettier",
+    "lint:eslint": "eslint --max-warnings 0 .",
+    "lint:prettier": "prettier --check .",
+    "fix": "pnpm run fix:eslint && pnpm run fix:prettier",
+    "fix:eslint": "eslint --max-warnings 0 --fix .",
+    "fix:prettier": "prettier --write .",
+    "typecheck": "tsc -b"
   },
   "devDependencies": {
-    "@astrojs/react": "^6.0.2",
-    "@astrojs/vue": "^7.0.2",
-    "@lucide/vue": "^1.31.0",
+    "@changesets/cli": "^3.2.0",
     "@ocavue/eslint-config": "^4.13.5",
     "@ocavue/tsconfig": "^0.7.1",
     "@types/node": "^22.19.0",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "astro": "^7.2.2",
-    "astro-expressive-code": "^0.44.1",
-    "esbuild": "^0.28.2",
     "eslint": "^10.8.1",
-    "lucide-react": "^1.31.0",
     "prettier": "^3.9.6",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "typescript": "^6.0.3",
-    "vue": "^3.5.41"
+    "typescript": "^6.0.3"
   }
 }

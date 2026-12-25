@@ -17,6 +17,11 @@ jobs:
 
       - uses: ./.github/actions/setup
 
+      - run: pnpm run build
+
+      - name: Check generated files
+        run: git diff --exit-code
+
       - run: pnpm run lint
 
       - run: pnpm run typecheck

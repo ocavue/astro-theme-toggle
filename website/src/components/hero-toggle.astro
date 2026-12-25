@@ -1,0 +1,69 @@
+---
+import Icon from './icon.astro'
+---
+
+<transition-theme-toggle class="dial" aria-label="Toggle theme">
+  <span class="ring" aria-hidden="true"></span>
+  <span class="face">
+    <Icon name="sun" class="icon-sun" />
+    <Icon name="moon" class="icon-moon" />
+  </span>
+</transition-theme-toggle>
+
+<style>
+  .dial {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size-dial);
+    height: var(--size-dial);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dial:focus-visible {
+    outline-offset: var(--space-1);
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    border: var(--border-hairline) dashed var(--color-line-strong);
+    border-radius: inherit;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .face {
+    display: grid;
+    place-items: center;
+    width: var(--size-dial-face);
+    height: var(--size-dial-face);
+    border-radius: inherit;
+    background: var(--color-raised);
+    box-shadow: var(--shadow-dial);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .face :global(.icon) {
+    width: var(--size-dial-icon);
+    height: var(--size-dial-icon);
+    stroke-width: var(--stroke-dial-icon);
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .dial:active > .face {
+    transform: scale(var(--scale-press));
+  }
+
+  @media (hover: hover) {
+    .dial:hover > .ring {
+      transform: rotate(var(--rotate-hover)) scale(var(--scale-hover));
+    }
+
+    .dial:hover :global(.icon) {
+      transform: rotate(var(--rotate-hover));
+    }
+  }
+</style>

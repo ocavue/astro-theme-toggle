@@ -1,0 +1,27 @@
+---
+import Animations from '../components/animations.astro'
+import Band from '../components/band.astro'
+import Hero from '../components/hero.astro'
+import SiteFooter from '../components/site-footer.astro'
+import SiteHeader from '../components/site-header.astro'
+import Usage from '../components/usage.astro'
+import Layout from '../layouts/layout.astro'
+---
+
+<Layout>
+  <SiteHeader />
+  <main class="frame">
+    <Hero />
+    <Animations />
+    <Band />
+    <Usage />
+    <Band />
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  main {
+    flex: 1;
+  }
+</style>

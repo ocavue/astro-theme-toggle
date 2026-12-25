@@ -1,0 +1,27 @@
+---
+import Mark from './mark.astro'
+---
+
+<div class="band" aria-hidden="true">
+  <Mark corner="top-left" />
+  <Mark corner="top-right" />
+  <Mark corner="bottom-left" />
+  <Mark corner="bottom-right" />
+</div>
+
+<style>
+  .band {
+    position: relative;
+    height: var(--space-band);
+    border-block: var(--border-hairline) solid var(--color-line);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-line) 0 var(--border-hairline),
+      transparent 0 var(--space-2)
+    );
+  }
+
+  .band:last-child {
+    border-bottom: 0;
+  }
+</style>

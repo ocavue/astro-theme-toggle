@@ -1,0 +1,62 @@
+---
+interface Props {
+  corner: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+}
+
+const { corner } = Astro.props
+---
+
+<span class="mark" data-corner={corner} aria-hidden="true"></span>
+
+<style>
+  .mark {
+    --offset: calc(var(--border-hairline) / -2 - var(--size-mark) / 2);
+
+    position: absolute;
+    z-index: var(--z-mark);
+    width: var(--size-mark);
+    height: var(--size-mark);
+    pointer-events: none;
+  }
+
+  .mark::before,
+  .mark::after {
+    content: '';
+    position: absolute;
+    background: var(--color-text-faint);
+  }
+
+  .mark::before {
+    inset-inline: 0;
+    top: calc(50% - var(--border-hairline) / 2);
+    height: var(--border-hairline);
+  }
+
+  .mark::after {
+    inset-block: 0;
+    left: calc(50% - var(--border-hairline) / 2);
+    width: var(--border-hairline);
+  }
+
+  [data-corner^='top'] {
+    top: calc(var(--offset) - var(--border-hairline));
+  }
+
+  [data-corner^='bottom'] {
+    bottom: calc(var(--offset) - var(--border-hairline));
+  }
+
+  [data-corner$='left'] {
+    left: var(--offset);
+  }
+
+  [data-corner$='right'] {
+    right: var(--offset);
+  }
+
+  @container page (width < 48rem) {
+    .mark {
+      display: none;
+    }
+  }
+</style>

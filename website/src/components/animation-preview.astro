@@ -1,0 +1,113 @@
+---
+import MiniPage from './mini-page.astro'
+
+interface Props {
+  name: string
+}
+
+const { name } = Astro.props
+---
+
+<span class="preview" data-preview={name} aria-hidden="true">
+  <MiniPage />
+  <span class="next scheme-invert"><MiniPage /></span>
+</span>
+
+<style>
+  @property --reveal {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+
+  .preview {
+    --edge: calc(var(--space-3) + var(--space-1-5));
+    --far: calc(100% - var(--edge));
+    --origin: var(--far) var(--edge);
+
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 var(--border-hairline) var(--color-line);
+  }
+
+  .next {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  [data-preview='ripple'] > .next {
+    mask-image: radial-gradient(
+      circle at var(--origin),
+      black calc(var(--reveal) * 0.7),
+      transparent var(--reveal)
+    );
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      --reveal 0s var(--duration-fast);
+  }
+
+  [data-preview='circle'] > .next {
+    clip-path: circle(var(--reveal) at var(--origin));
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      --reveal 0s var(--duration-fast);
+  }
+
+  @keyframes scanline {
+    from {
+      clip-path: inset(var(--edge) var(--edge) var(--far) var(--far));
+    }
+
+    40% {
+      clip-path: inset(
+        calc(var(--edge) - var(--border-hairline)) 0
+          calc(var(--far) - var(--border-hairline)) 0
+      );
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  :global(:is(:hover, :focus-visible, [data-pressed])) > .preview > .next {
+    --reveal: 150%;
+
+    opacity: 1;
+  }
+
+  :global(:is(:hover, :focus-visible, [data-pressed]))
+    > [data-preview='ripple']
+    > .next,
+  :global(:is(:hover, :focus-visible, [data-pressed]))
+    > [data-preview='circle']
+    > .next {
+    transition:
+      opacity 0s,
+      --reveal var(--duration-preview) var(--ease-in);
+  }
+
+  :global(:is(:hover, :focus-visible, [data-pressed]))
+    > [data-preview='fade']
+    > .next {
+    transition: opacity var(--duration-slow) linear;
+  }
+
+  :global(:is(:hover, :focus-visible, [data-pressed]))
+    > [data-preview='none']
+    > .next {
+    transition: none;
+  }
+
+  :global(:is(:hover, :focus-visible, [data-pressed]))
+    > [data-preview='scanline']
+    > .next {
+    animation: scanline var(--duration-preview-long) var(--ease-in-out) both;
+    transition: none;
+  }
+</style>

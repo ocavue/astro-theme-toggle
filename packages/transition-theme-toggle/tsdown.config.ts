@@ -1,0 +1,30 @@
+import { defineConfig } from 'tsdown'
+
+export default defineConfig({
+  entry: {
+    index: './src/index.ts',
+    web: './src/web/index.ts',
+    react: './src/react/index.ts',
+    vue: './src/vue/index.ts',
+    solid: './src/solid/index.ts',
+    'astro/index': './src/astro/index.ts',
+    'astro/props': './src/astro/props.ts',
+    'presets/ripple': './src/presets/ripple.ts',
+    'presets/circle': './src/presets/circle.ts',
+    'presets/fade': './src/presets/fade.ts',
+    'presets/none': './src/presets/none.ts',
+  },
+  outDir: './dist',
+  format: 'esm',
+  platform: 'browser',
+  sourcemap: true,
+  dts: { sourcemap: false },
+  deps: {
+    neverBundle: [/\.astro$/],
+  },
+  copy: {
+    from: './src/astro/**/*.astro',
+    to: './dist',
+    flatten: false,
+  },
+})

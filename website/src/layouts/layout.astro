@@ -1,0 +1,39 @@
+---
+import '../styles/tokens.css'
+import '../styles/base.css'
+import '../styles/live-toggle.css'
+
+import { Font } from 'astro:assets'
+import { ThemeScript } from 'transition-theme-toggle/astro'
+
+import { SITE_DESCRIPTION, SITE_NAME } from '../site.ts'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE_NAME}</title>
+    <meta name="description" content={SITE_DESCRIPTION} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" preload />
+    <ThemeScript />
+  </head>
+  <body>
+    <div class="page">
+      <slot />
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    overflow-x: clip;
+    container: page / inline-size;
+  }
+</style>

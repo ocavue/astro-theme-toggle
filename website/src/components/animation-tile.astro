@@ -1,0 +1,120 @@
+---
+import AnimationPreview from './animation-preview.astro'
+import { DEFAULT_ANIMATION, type AnimationInfo } from './animations.ts'
+import Keycap from './keycap.astro'
+
+interface Props {
+  animation: AnimationInfo
+}
+
+const { animation } = Astro.props
+const custom = !animation.preset
+---
+
+<transition-theme-toggle
+  class="tile"
+  animation={animation.preset}
+  aria-label={`Run ${animation.name}`}
+  aria-current={animation.name === DEFAULT_ANIMATION ? 'true' : 'false'}
+  aria-keyshortcuts={animation.key}
+  data-hotkey={animation.key}
+  data-animation-tile={animation.name}
+>
+  <span class="top">
+    <span class="name">{animation.name}</span>
+    <Keycap>{animation.key}</Keycap>
+  </span>
+  <span class="stage">
+    <AnimationPreview name={animation.name} />
+    {custom && <span class="badge">custom</span>}
+  </span>
+</transition-theme-toggle>
+
+<style>
+  .tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-3);
+    width: auto;
+    height: auto;
+    padding: var(--space-3);
+    border-right: var(--border-hairline) solid var(--color-line);
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tile:focus-visible {
+    z-index: var(--z-raised);
+    outline-offset: calc(var(--border-focus) * -1);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-key);
+  }
+
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .tile[aria-current='true'] {
+    box-shadow: inset 0 var(--border-focus) 0 var(--color-accent);
+  }
+
+  .tile[aria-current='true'] .name {
+    color: var(--color-accent);
+  }
+
+  .stage {
+    position: relative;
+    display: block;
+  }
+
+  .badge {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    padding: var(--space-0-5) var(--space-1-5);
+    border-radius: var(--radius-xs);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: var(--text-2xs);
+  }
+
+  .top > :global(.key) {
+    margin-left: auto;
+  }
+
+  .tile:active .stage > :global(.preview) {
+    transform: scale(var(--scale-press));
+  }
+
+  .stage > :global(.preview) {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .tile:hover {
+      background: var(--color-sunken);
+    }
+  }
+
+  @container page (min-width: 56rem) {
+    .tile {
+      gap: var(--space-4);
+      padding: var(--space-4);
+    }
+  }
+</style>

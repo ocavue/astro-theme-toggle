@@ -1,0 +1,33 @@
+---
+import AnimationTile from './animation-tile.astro'
+import { ANIMATIONS } from './animations.ts'
+import Section from './section.astro'
+---
+
+<Section id="animations" label="Animations">
+  <div class="clip">
+    <div class="grid">
+      {ANIMATIONS.map((animation) => <AnimationTile animation={animation} />)}
+    </div>
+  </div>
+</Section>
+
+<script>
+  import '../scripts/animations.ts'
+</script>
+
+<style>
+  .clip {
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--size-tile)), 1fr)
+    );
+    margin: 0 calc(var(--border-hairline) * -1) calc(var(--border-hairline) * -1)
+      0;
+  }
+</style>

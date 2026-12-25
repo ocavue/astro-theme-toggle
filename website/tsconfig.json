@@ -1,0 +1,13 @@
+{
+  "extends": "@ocavue/tsconfig/dom/app.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "jsx": "preserve"
+  },
+  "references": [
+    {
+      "path": "../packages/transition-theme-toggle/tsconfig.json"
+    }
+  ]
+}

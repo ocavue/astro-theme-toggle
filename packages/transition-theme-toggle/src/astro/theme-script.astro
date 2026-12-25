@@ -1,0 +1,10 @@
+---
+import { themeScript } from 'transition-theme-toggle'
+import type { ThemeScriptProps } from 'transition-theme-toggle/astro/internal/props'
+
+export type Props = ThemeScriptProps
+
+const props: Props = Astro.props
+---
+
+<script is:inline nonce={props.nonce} set:html={themeScript}></script>

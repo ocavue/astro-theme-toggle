@@ -1,0 +1,119 @@
+---
+import { Code } from 'astro:components'
+import type { ComponentProps } from 'astro/types'
+
+import { DEFAULT_ANIMATION } from './animations.ts'
+import CopyButton from './copy-button.astro'
+import { getCode, type SnippetLine } from './snippets.ts'
+
+type CodeProps = ComponentProps<typeof Code>
+type Transformer = NonNullable<CodeProps['transformers']>[number]
+
+interface Props {
+  lines: SnippetLine[]
+  lang: CodeProps['lang']
+}
+
+const { lines, lang } = Astro.props
+const code = lines.map((line) => line.text).join('\n')
+
+const transformer: Transformer = {
+  line(node, line) {
+    const animation = lines[line - 1]?.animation
+    if (!animation) return
+    node.properties['data-for-animation'] = animation
+    node.properties.hidden = animation !== DEFAULT_ANIMATION
+  },
+  code(node) {
+    node.children = node.children.filter((child) => child.type === 'element')
+  },
+}
+---
+
+<div class="code" data-code>
+  <Code
+    code={code}
+    lang={lang}
+    theme="css-variables"
+    transformers={[transformer]}
+  />
+  <div class="copy">
+    <CopyButton text={getCode(lines, DEFAULT_ANIMATION)} />
+  </div>
+</div>
+
+<style>
+  .code {
+    --pad-start: var(--space-4);
+    --pad-end: var(--space-gutter);
+
+    position: relative;
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-code);
+  }
+
+  .code :global(pre) {
+    padding-block: var(--space-5);
+    overflow-x: auto;
+    counter-reset: line;
+    tab-size: 2;
+  }
+
+  .code :global(pre:focus-visible) {
+    outline-offset: calc(var(--border-focus) * -1);
+  }
+
+  .code :global(code) {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .code :global(.line) {
+    display: block;
+    padding-inline: var(--pad-start) var(--pad-end);
+  }
+
+  .code :global(.line[hidden]) {
+    display: none;
+  }
+
+  .code :global(.line)::before {
+    content: counter(line);
+    display: inline-block;
+    width: 2ch;
+    margin-right: var(--space-5);
+    color: var(--color-line-strong);
+    text-align: right;
+    counter-increment: line;
+    user-select: none;
+  }
+
+  .code :global(.line[data-for-animation]) {
+    background: var(--color-accent-soft);
+    box-shadow: inset var(--border-focus) 0 0 var(--color-accent);
+  }
+
+  .code :global(.line[data-for-animation])::before {
+    color: var(--color-accent);
+  }
+
+  :global(html[data-animation]) .code :global(.line[data-for-animation]) {
+    animation: line-flash var(--duration-flash) var(--ease-out);
+  }
+
+  @keyframes line-flash {
+    from {
+      background: var(--color-accent-line);
+    }
+  }
+
+  .copy {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 var(--space-2) var(--color-surface);
+  }
+</style>

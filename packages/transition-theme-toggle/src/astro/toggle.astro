@@ -1,0 +1,64 @@
+---
+import type { ToggleProps } from 'transition-theme-toggle/astro/internal/props'
+
+import IconMoonSvg from './icons/lucide-moon.astro'
+import IconSunSvg from './icons/lucide-sun.astro'
+
+export type Props = ToggleProps
+
+const props: Props = Astro.props
+---
+
+<transition-theme-toggle aria-label="Toggle theme" {...props}>
+  <div class="transition-theme-toggle-icon-light">
+    <slot name="icon-light">
+      <IconSunSvg />
+    </slot>
+  </div>
+  <div class="transition-theme-toggle-icon-dark">
+    <slot name="icon-dark">
+      <IconMoonSvg />
+    </slot>
+  </div>
+</transition-theme-toggle>
+
+<script>
+  import { registerCustomElement } from 'transition-theme-toggle/web'
+
+  registerCustomElement()
+</script>
+
+<style is:global>
+  transition-theme-toggle {
+    display: block;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .transition-theme-toggle-icon-light,
+  .transition-theme-toggle-icon-dark {
+    width: 100%;
+    height: 100%;
+
+    & * {
+      display: block;
+    }
+  }
+
+  .transition-theme-toggle-icon-light {
+    display: block;
+
+    .dark & {
+      display: none;
+    }
+  }
+
+  .transition-theme-toggle-icon-dark {
+    display: none;
+
+    .dark & {
+      display: block;
+    }
+  }
+</style>

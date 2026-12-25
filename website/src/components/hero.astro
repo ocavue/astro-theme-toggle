@@ -1,0 +1,103 @@
+---
+import HeroToggle from './hero-toggle.astro'
+import InstallCommand from './install-command.astro'
+import { snippets } from './snippets.ts'
+---
+
+<section class="hero">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="intro">
+    <h1 class="title">
+      Theme toggle
+      <span class="soft">with view transitions.</span>
+    </h1>
+    <ul class="targets" aria-label="Frameworks">
+      {snippets.map((snippet) => <li>{snippet.name}</li>)}
+    </ul>
+    <InstallCommand />
+  </div>
+  <div class="panel">
+    <HeroToggle />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-10) var(--space-12);
+    padding: var(--space-hero) var(--space-gutter);
+  }
+
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle at center,
+      var(--color-grid) var(--border-hairline),
+      transparent calc(var(--border-hairline) + 0.5px)
+    );
+    background-position: calc(var(--size-grid) / -2) calc(var(--size-grid) / -2);
+    background-size: var(--size-grid) var(--size-grid);
+    mask-image: radial-gradient(
+      ellipse 80% 100% at 100% 50%,
+      black 30%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  .title {
+    font-size: var(--text-display);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .soft {
+    display: block;
+    color: var(--color-text-faint);
+  }
+
+  .targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) 0;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+
+  .targets li:not(:last-child)::after {
+    content: '/';
+    margin-inline: var(--space-2);
+    color: var(--color-line-strong);
+  }
+
+  .panel {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  @container page (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-inline-end: calc(var(--space-gutter) + var(--space-hero) / 2);
+    }
+  }
+</style>

@@ -1,0 +1,217 @@
+---
+import { Toggle } from 'transition-theme-toggle/astro'
+
+import { CUSTOM_ANIMATIONS, getSourceUrl } from './animations.ts'
+import CodeBlock from './code-block.astro'
+import Icon from './icon.astro'
+import Section from './section.astro'
+import { snippets } from './snippets.ts'
+import ToggleReact from './toggle-react.tsx'
+import ToggleSolid from './toggle-solid.tsx'
+import ToggleVue from './toggle-vue.vue'
+---
+
+<Section id="usage" label="Usage">
+  <Fragment slot="meta">
+    {
+      CUSTOM_ANIMATIONS.map((animation) => (
+        <a
+          class="source"
+          href={getSourceUrl(animation)}
+          data-for-animation={animation.name}
+          hidden
+        >
+          {animation.name}.ts
+          <Icon name="arrow-up-right" />
+        </a>
+      ))
+    }
+  </Fragment>
+  <div class="tabs" role="tablist" aria-label="Framework" data-tabs>
+    <span class="indicator" data-indicator></span>
+    {
+      snippets.map((snippet, i) => (
+        <button
+          type="button"
+          class="tab"
+          role="tab"
+          id={`tab-${snippet.id}`}
+          aria-controls={`panel-${snippet.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {snippet.name}
+        </button>
+      ))
+    }
+  </div>
+  <div class="panels">
+    {
+      snippets.map((snippet, i) => (
+        <div
+          class="panel"
+          role="tabpanel"
+          id={`panel-${snippet.id}`}
+          aria-labelledby={`tab-${snippet.id}`}
+          data-active={i === 0 ? '' : undefined}
+        >
+          <div class="live">
+            {snippet.id === 'astro' && (
+              <Toggle
+                class="live-toggle"
+                aria-label="Toggle theme"
+                data-live-toggle
+              />
+            )}
+            {snippet.id === 'react' && <ToggleReact client:visible />}
+            {snippet.id === 'vue' && <ToggleVue client:visible />}
+            {snippet.id === 'solid' && <ToggleSolid client:visible />}
+            {snippet.id === 'html' && (
+              <transition-theme-toggle
+                class="live-toggle"
+                aria-label="Toggle theme"
+                data-live-toggle
+              >
+                <Icon name="sun" class="icon-sun" />
+                <Icon name="moon" class="icon-moon" />
+              </transition-theme-toggle>
+            )}
+          </div>
+          <CodeBlock lines={snippet.lines} lang={snippet.lang} />
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<script>
+  import '../scripts/tabs.ts'
+  import '../scripts/usage.ts'
+</script>
+
+<style>
+  .source {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-accent);
+  }
+
+  .source[hidden] {
+    display: none;
+  }
+
+  .source :global(.icon) {
+    width: var(--space-3);
+    height: var(--space-3);
+  }
+
+  .tabs {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: none;
+    min-width: var(--size-control-lg);
+    min-height: var(--size-control-lg);
+    padding-inline: var(--space-3);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .tab:first-of-type {
+    padding-inline-start: var(--space-gutter);
+  }
+
+  .tab:focus-visible {
+    outline-offset: calc(var(--border-focus) * -1);
+  }
+
+  .tab[aria-selected='true'] {
+    color: var(--color-text);
+  }
+
+  .indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--indicator-width, 0);
+    height: var(--border-focus);
+    background: var(--color-text);
+    opacity: 0;
+    transform: translateX(var(--indicator-x, 0));
+  }
+
+  [data-indicator-ready] > .indicator {
+    opacity: 1;
+    transition:
+      transform var(--duration-slow) var(--ease-out),
+      width var(--duration-slow) var(--ease-out);
+  }
+
+  .panels {
+    display: grid;
+  }
+
+  .panel {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .panel[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .live {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8) var(--space-gutter);
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    background-color: var(--color-sunken);
+    background-image: radial-gradient(
+      circle at center,
+      var(--color-grid) var(--border-hairline),
+      transparent calc(var(--border-hairline) + 0.5px)
+    );
+    background-position: center;
+    background-size: var(--size-grid) var(--size-grid);
+  }
+
+  @media (hover: hover) {
+    .tab:hover {
+      color: var(--color-text);
+    }
+  }
+
+  @container page (min-width: 48rem) {
+    .tab {
+      padding-inline: var(--space-5);
+    }
+
+    .tab:first-of-type {
+      padding-inline-start: var(--space-gutter);
+    }
+
+    .panel {
+      grid-template-columns: var(--size-live) minmax(0, 1fr);
+    }
+
+    .live {
+      border-right: var(--border-hairline) solid var(--color-line);
+      border-bottom: 0;
+    }
+  }
+</style>

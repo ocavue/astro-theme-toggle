@@ -1,0 +1,32 @@
+<kbd class="key"><slot /></kbd>
+
+<style>
+  .key {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--size-key);
+    height: var(--size-key);
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-xs);
+    background: var(--color-raised);
+    box-shadow: var(--shadow-key);
+    color: var(--color-text-muted);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+    transition:
+      transform var(--duration-instant) var(--ease-out),
+      box-shadow var(--duration-instant) var(--ease-out);
+  }
+
+  :global(transition-theme-toggle:is(:active, [data-pressed])) .key {
+    transform: translateY(var(--shift-press));
+    box-shadow: var(--shadow-key-pressed);
+  }
+
+  @media (hover: none) {
+    .key {
+      display: none;
+    }
+  }
+</style>
