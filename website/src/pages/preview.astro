@@ -1,0 +1,216 @@
+---
+import MiniPage from '../components/mini-page.astro'
+import '../styles/tokens.css'
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Animation preview</title>
+    <script is:inline>
+      (() => {
+        const store = new Map()
+        const storage = {
+          get length() {
+            return store.size
+          },
+          clear() {
+            store.clear()
+          },
+          getItem(key) {
+            return store.has(key) ? store.get(key) : null
+          },
+          key(index) {
+            return Array.from(store.keys())[index] ?? null
+          },
+          removeItem(key) {
+            store.delete(key)
+          },
+          setItem(key, value) {
+            store.set(String(key), String(value))
+          },
+        }
+
+        Object.defineProperty(window, 'localStorage', {
+          configurable: true,
+          value: storage,
+        })
+
+        const theme = new URLSearchParams(location.search).get('theme')
+        if (theme === 'light' || theme === 'dark') {
+          const root = document.documentElement
+          root.classList.toggle('dark', theme === 'dark')
+          root.dataset.theme = theme
+          root.style.colorScheme = theme
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <MiniPage />
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+  }
+
+  html {
+    background: var(--color-bg);
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import {
+    setTheme,
+    setThemeAt,
+    type DisplayTheme,
+  } from 'transition-theme-toggle'
+
+  import { resolveAnimation } from '../scripts/selection.ts'
+
+  interface PlayMessage {
+    type: 'play'
+    animation: string
+    theme: DisplayTheme
+  }
+
+  interface StopMessage {
+    type: 'stop'
+    theme: DisplayTheme
+  }
+
+  interface SyncMessage {
+    type: 'sync'
+    theme: DisplayTheme
+  }
+
+  type PreviewMessage = PlayMessage | StopMessage | SyncMessage
+
+  let activeTransition: ViewTransition | undefined
+  let pending: PreviewMessage | undefined
+  let running = false
+
+  const nativeStartViewTransition = document.startViewTransition?.bind(document)
+
+  function nextFrame(): Promise<void> {
+    return new Promise((resolve) => {
+      requestAnimationFrame(() => resolve())
+    })
+  }
+
+  function getOrigin(): { x: number; y: number } {
+    const toggle = document.querySelector<HTMLElement>('.toggle')
+    if (toggle) {
+      const rect = toggle.getBoundingClientRect()
+      return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      }
+    }
+    return { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+  }
+
+  async function runAnimation(
+    animationName: string,
+    startTheme: DisplayTheme,
+  ): Promise<void> {
+    activeTransition = undefined
+    const targetTheme: DisplayTheme = startTheme === 'dark' ? 'light' : 'dark'
+    const { x, y } = getOrigin()
+    const animation = resolveAnimation(animationName)
+
+    if (!nativeStartViewTransition) {
+      await setThemeAt(targetTheme, x, y, animation)
+      return
+    }
+
+    const original = document.startViewTransition
+    document.startViewTransition = ((callback: () => void | Promise<void>) => {
+      const transition = nativeStartViewTransition(callback)
+      activeTransition = transition
+      return transition
+    }) as typeof document.startViewTransition
+
+    try {
+      await setThemeAt(targetTheme, x, y, animation)
+    } catch {
+      return
+    } finally {
+      document.startViewTransition = original
+    }
+
+    const transition = activeTransition
+    if (!transition) return
+    try {
+      await transition.finished
+    } catch {
+      activeTransition = undefined
+      return
+    }
+    activeTransition = undefined
+  }
+
+  async function drain(): Promise<void> {
+    running = true
+    try {
+      while (pending) {
+        const message = pending
+        pending = undefined
+
+        if (message.type === 'sync') {
+          if (!activeTransition) setTheme(message.theme)
+          continue
+        }
+
+        if (message.type === 'stop') {
+          activeTransition?.skipTransition()
+          setTheme(message.theme)
+          continue
+        }
+
+        setTheme(message.theme)
+        await nextFrame()
+        if (pending) continue
+        await runAnimation(message.animation, message.theme)
+      }
+    } finally {
+      running = false
+    }
+  }
+
+  function enqueue(message: PreviewMessage): void {
+    pending = message
+    if (running) {
+      activeTransition?.skipTransition()
+      return
+    }
+    void drain()
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== window.parent) return
+    const message = event.data as PreviewMessage | undefined
+    if (!message || typeof message !== 'object') return
+    if (message.type === 'play' || message.type === 'stop') {
+      enqueue(message)
+    } else if (message.type === 'sync' && !running) {
+      if (!activeTransition) setTheme(message.theme)
+    }
+  })
+</script>

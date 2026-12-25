@@ -1,7 +1,8 @@
 ---
+import '../styles/preview-frame.css'
+
 import AnimationTile from './animation-tile.astro'
 import { ANIMATIONS } from './animations.ts'
-import { mosaicKeyframes } from './mosaic-keyframes.ts'
 import Section from './section.astro'
 ---
 
@@ -13,10 +14,9 @@ import Section from './section.astro'
   </div>
 </Section>
 
-<style is:inline set:html={mosaicKeyframes}></style>
-
 <script>
   import '../scripts/animations.ts'
+  import '../scripts/previews.ts'
 </script>
 
 <style>

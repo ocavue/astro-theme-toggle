@@ -1,0 +1,21 @@
+.preview-frame {
+  position: fixed;
+  z-index: var(--z-raised);
+  display: block;
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 var(--border-hairline) var(--color-line);
+  background: var(--color-bg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    visibility 0s linear var(--duration-fast);
+}
+
+.preview-frame[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
