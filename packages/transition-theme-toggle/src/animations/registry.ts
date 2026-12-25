@@ -3,11 +3,29 @@ import type { TransitionAnimation } from './types.ts'
 /**
  * The name of a built-in animation.
  */
-export type AnimationName = 'ripple' | 'circle' | 'fade' | 'none'
+export type AnimationName =
+  | 'ripple'
+  | 'circle'
+  | 'diamond'
+  | 'diagonal'
+  | 'wipe'
+  | 'split'
+  | 'blur'
+  | 'zoom'
+  | 'fade'
+  | 'none'
 
 const loaders = {
   ripple: () => import('../presets/ripple.ts').then((module) => module.ripple),
   circle: () => import('../presets/circle.ts').then((module) => module.circle),
+  diamond: () =>
+    import('../presets/diamond.ts').then((module) => module.diamond),
+  diagonal: () =>
+    import('../presets/diagonal.ts').then((module) => module.diagonal),
+  wipe: () => import('../presets/wipe.ts').then((module) => module.wipe),
+  split: () => import('../presets/split.ts').then((module) => module.split),
+  blur: () => import('../presets/blur.ts').then((module) => module.blur),
+  zoom: () => import('../presets/zoom.ts').then((module) => module.zoom),
   fade: () => import('../presets/fade.ts').then((module) => module.fade),
   none: () => import('../presets/none.ts').then((module) => module.none),
 } satisfies Record<AnimationName, () => Promise<TransitionAnimation>>
