@@ -8,6 +8,8 @@ export default defineConfig({
     preact: './src/preact/index.ts',
     vue: './src/vue/index.ts',
     solid: './src/solid/index.ts',
+    'svelte/index': './src/svelte/index.ts',
+    'svelte/internal': './src/svelte/internal.ts',
     'astro/index': './src/astro/index.ts',
     'astro/props': './src/astro/props.ts',
     'presets/ripple': './src/presets/ripple.ts',
@@ -27,11 +29,18 @@ export default defineConfig({
   sourcemap: true,
   dts: { sourcemap: false },
   deps: {
-    neverBundle: [/\.astro$/],
+    neverBundle: [/\.astro$/, /\.svelte$/],
   },
-  copy: {
-    from: './src/astro/**/*.astro',
-    to: './dist',
-    flatten: false,
-  },
+  copy: [
+    {
+      from: './src/astro/**/*.astro',
+      to: './dist',
+      flatten: false,
+    },
+    {
+      from: './src/svelte/**/*.svelte{,.d.ts}',
+      to: './dist',
+      flatten: false,
+    },
+  ],
 })

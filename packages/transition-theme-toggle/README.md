@@ -40,6 +40,7 @@ import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
 | `transition-theme-toggle/preact` | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
 | `transition-theme-toggle/vue`    | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
 | `transition-theme-toggle/solid`  | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
+| `transition-theme-toggle/svelte` | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
 | `transition-theme-toggle/web`    | `registerCustomElement` for `<transition-theme-toggle>`       |
 | `transition-theme-toggle`        | `getTheme`, `getDisplayTheme`, `setTheme`, `toggleTheme`, ... |
 
