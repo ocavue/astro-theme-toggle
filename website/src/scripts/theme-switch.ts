@@ -1,29 +1,18 @@
 import {
-  getDisplayTheme,
   getTheme,
-  setTheme,
+  setThemeAt,
   subscribeThemeChange,
-  type DisplayTheme,
   type Theme,
 } from 'transition-theme-toggle'
-import { ripple } from 'transition-theme-toggle/presets/ripple'
 
 import { getClickPoint } from './click-point.ts'
 import { trackIndicator } from './segmented.ts'
-
-function resolveDisplayTheme(theme: Theme): DisplayTheme {
-  if (theme !== 'system') return theme
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  return dark ? 'dark' : 'light'
-}
+import { getSelectedAnimation, resolveAnimation } from './selection.ts'
 
 function selectTheme(theme: Theme, event: MouseEvent): void {
-  const update = () => setTheme(theme)
-  if (resolveDisplayTheme(theme) === getDisplayTheme()) {
-    update()
-  } else {
-    void ripple({ update, ...getClickPoint(event) })
-  }
+  const { clientX, clientY } = getClickPoint(event)
+  const animation = resolveAnimation(getSelectedAnimation())
+  void setThemeAt(theme, clientX, clientY, animation)
 }
 
 function setupThemeSwitch(container: HTMLElement): void {
