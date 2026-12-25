@@ -33,14 +33,15 @@ import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
 
 `ThemeScript` sets the `dark` class, the `data-theme` attribute, and the `color-scheme` style on the `<html>` element. Style your page with any of them.
 
-| Entry                           | Exports                                                       |
-| ------------------------------- | ------------------------------------------------------------- |
-| `transition-theme-toggle/astro` | `ThemeScript`, `Toggle`                                       |
-| `transition-theme-toggle/react` | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
-| `transition-theme-toggle/vue`   | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
-| `transition-theme-toggle/solid` | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
-| `transition-theme-toggle/web`   | `registerCustomElement` for `<transition-theme-toggle>`       |
-| `transition-theme-toggle`       | `getTheme`, `getDisplayTheme`, `setTheme`, `toggleTheme`, ... |
+| Entry                            | Exports                                                       |
+| -------------------------------- | ------------------------------------------------------------- |
+| `transition-theme-toggle/astro`  | `ThemeScript`, `Toggle`                                       |
+| `transition-theme-toggle/react`  | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
+| `transition-theme-toggle/preact` | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
+| `transition-theme-toggle/vue`    | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
+| `transition-theme-toggle/solid`  | `ThemeScript`, `ThemeToggle`, `useTheme`, `useDisplayTheme`   |
+| `transition-theme-toggle/web`    | `registerCustomElement` for `<transition-theme-toggle>`       |
+| `transition-theme-toggle`        | `getTheme`, `getDisplayTheme`, `setTheme`, `toggleTheme`, ... |
 
 ## Animations
 
