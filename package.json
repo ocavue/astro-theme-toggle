@@ -2,7 +2,7 @@
   "name": "transition-theme-toggle-monorepo",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@11.21.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "dev": "pnpm --filter ./website run dev",
     "build": "pnpm -r --stream --sequential run build",
