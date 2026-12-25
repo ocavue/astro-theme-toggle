@@ -9,13 +9,16 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity var(--duration-fast) var(--ease-out),
-    visibility 0s linear var(--duration-fast);
+  transition: none;
 }
 
-.preview-frame[data-visible] {
+.preview-frame[data-state='visible'] {
   opacity: 1;
+  visibility: visible;
+}
+
+.preview-frame[data-state='leaving'] {
+  opacity: 0;
   visibility: visible;
   transition: opacity var(--duration-fast) var(--ease-out);
 }

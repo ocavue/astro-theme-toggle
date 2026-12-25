@@ -6,8 +6,14 @@ import {
 
 interface PlayMessage {
   type: 'play'
+  id: number
   animation: string
   theme: DisplayTheme
+}
+
+interface StartMessage {
+  type: 'start'
+  id: number
 }
 
 interface StopMessage {
@@ -20,18 +26,26 @@ interface SyncMessage {
   theme: DisplayTheme
 }
 
-type FrameMessage = PlayMessage | StopMessage | SyncMessage
+interface ReadyMessage {
+  type: 'ready'
+  id: number
+}
+
+type FrameMessage = PlayMessage | StartMessage | StopMessage | SyncMessage
 
 const frame = document.createElement('iframe')
 frame.className = 'preview-frame'
 frame.title = ''
 frame.tabIndex = -1
 frame.setAttribute('aria-hidden', 'true')
+frame.dataset.state = 'hidden'
 frame.src = `/preview/?theme=${getDisplayTheme()}`
 document.body.appendChild(frame)
 
 let frameReady = false
 let activePreview: HTMLElement | null = null
+let requestId = 0
+let hideTimer: number | undefined
 
 function send(message: FrameMessage): void {
   if (!frameReady) return
@@ -46,34 +60,90 @@ function positionFrame(preview: HTMLElement): void {
   frame.style.height = `${rect.height}px`
 }
 
+function cancelHide(): void {
+  if (hideTimer === undefined) return
+  window.clearTimeout(hideTimer)
+  hideTimer = undefined
+}
+
+function getFadeDuration(): number {
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue('--duration-fast')
+    .trim()
+  if (value.endsWith('ms')) return Number.parseFloat(value)
+  if (value.endsWith('s')) return Number.parseFloat(value) * 1000
+  return 120
+}
+
 function show(preview: HTMLElement, animation: string): void {
   if (activePreview === preview) return
+  cancelHide()
   activePreview = preview
   positionFrame(preview)
-  if (frameReady) frame.dataset.visible = ''
-  send({ type: 'play', animation, theme: getDisplayTheme() })
+  requestId += 1
+  frame.dataset.state = 'preparing'
+  send({
+    type: 'play',
+    id: requestId,
+    animation,
+    theme: getDisplayTheme(),
+  })
 }
 
 function hide(preview: HTMLElement): void {
   if (activePreview !== preview) return
   activePreview = null
-  delete frame.dataset.visible
-  send({ type: 'stop', theme: getDisplayTheme() })
+  requestId += 1
+  cancelHide()
+
+  if (frame.dataset.state !== 'visible') {
+    frame.dataset.state = 'hidden'
+    send({ type: 'stop', theme: getDisplayTheme() })
+    return
+  }
+
+  frame.dataset.state = 'leaving'
+  const duration = getFadeDuration()
+  if (duration <= 0) {
+    frame.dataset.state = 'hidden'
+    send({ type: 'stop', theme: getDisplayTheme() })
+    return
+  }
+
+  hideTimer = window.setTimeout(() => {
+    hideTimer = undefined
+    if (activePreview) return
+    frame.dataset.state = 'hidden'
+    send({ type: 'stop', theme: getDisplayTheme() })
+  }, duration)
 }
 
 frame.addEventListener('load', () => {
   frameReady = true
   if (activePreview) {
     positionFrame(activePreview)
-    frame.dataset.visible = ''
+    requestId += 1
+    frame.dataset.state = 'preparing'
     send({
       type: 'play',
+      id: requestId,
       animation: activePreview.dataset.preview ?? '',
       theme: getDisplayTheme(),
     })
     return
   }
+  frame.dataset.state = 'hidden'
   send({ type: 'sync', theme: getDisplayTheme() })
+})
+
+window.addEventListener('message', (event) => {
+  if (event.source !== frame.contentWindow) return
+  const message = event.data as ReadyMessage | undefined
+  if (!message || message.type !== 'ready') return
+  if (message.id !== requestId || !activePreview) return
+  positionFrame(activePreview)
+  frame.dataset.state = 'visible'
+  send({ type: 'start', id: message.id })
 })
 
 for (const preview of document.querySelectorAll<HTMLElement>(
@@ -112,5 +182,7 @@ window.addEventListener('scroll', reposition, { passive: true })
 window.addEventListener('resize', reposition)
 
 subscribeThemeChange(() => {
-  if (!activePreview) send({ type: 'sync', theme: getDisplayTheme() })
+  if (!activePreview && frame.dataset.state === 'hidden') {
+    send({ type: 'sync', theme: getDisplayTheme() })
+  }
 })

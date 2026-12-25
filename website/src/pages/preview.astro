@@ -1,6 +1,7 @@
 ---
 import MiniPage from '../components/mini-page.astro'
 import '../styles/tokens.css'
+import '../styles/base.css'
 ---
 
 <html lang="en">
@@ -60,18 +61,8 @@ import '../styles/tokens.css'
     margin: 0;
   }
 
-  html {
-    background: var(--color-bg);
-  }
-
   body {
     overflow: hidden;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition {
-      display: none;
-    }
   }
 </style>
 
@@ -86,8 +77,14 @@ import '../styles/tokens.css'
 
   interface PlayMessage {
     type: 'play'
+    id: number
     animation: string
     theme: DisplayTheme
+  }
+
+  interface StartMessage {
+    type: 'start'
+    id: number
   }
 
   interface StopMessage {
@@ -100,11 +97,14 @@ import '../styles/tokens.css'
     theme: DisplayTheme
   }
 
-  type PreviewMessage = PlayMessage | StopMessage | SyncMessage
+  type PreviewMessage = PlayMessage | StartMessage | StopMessage | SyncMessage
+  type Action = PlayMessage | StopMessage
 
   let activeTransition: ViewTransition | undefined
-  let pending: PreviewMessage | undefined
-  let running = false
+  let pending: Action | undefined
+  let processing = false
+  let prepared: PlayMessage | undefined
+  let startResolver: ((start: boolean) => void) | undefined
 
   const nativeStartViewTransition = document.startViewTransition?.bind(document)
 
@@ -126,14 +126,11 @@ import '../styles/tokens.css'
     return { x: window.innerWidth / 2, y: window.innerHeight / 2 }
   }
 
-  async function runAnimation(
-    animationName: string,
-    startTheme: DisplayTheme,
-  ): Promise<void> {
+  async function runAnimation(message: PlayMessage): Promise<void> {
     activeTransition = undefined
-    const targetTheme: DisplayTheme = startTheme === 'dark' ? 'light' : 'dark'
+    const targetTheme: DisplayTheme = message.theme === 'dark' ? 'light' : 'dark'
     const { x, y } = getOrigin()
-    const animation = resolveAnimation(animationName)
+    const animation = resolveAnimation(message.animation)
 
     if (!nativeStartViewTransition) {
       await setThemeAt(targetTheme, x, y, animation)
@@ -166,41 +163,56 @@ import '../styles/tokens.css'
     activeTransition = undefined
   }
 
-  async function drain(): Promise<void> {
-    running = true
+  async function process(): Promise<void> {
+    processing = true
     try {
       while (pending) {
-        const message = pending
+        const action = pending
         pending = undefined
 
-        if (message.type === 'sync') {
-          if (!activeTransition) setTheme(message.theme)
-          continue
-        }
-
-        if (message.type === 'stop') {
+        if (action.type === 'stop') {
           activeTransition?.skipTransition()
-          setTheme(message.theme)
+          activeTransition = undefined
+          setTheme(action.theme)
           continue
         }
 
-        setTheme(message.theme)
+        activeTransition?.skipTransition()
+        activeTransition = undefined
+        setTheme(action.theme)
         await nextFrame()
         if (pending) continue
-        await runAnimation(message.animation, message.theme)
+
+        prepared = action
+        window.parent.postMessage(
+          { type: 'ready', id: action.id },
+          window.location.origin,
+        )
+        const start = await new Promise<boolean>((resolve) => {
+          startResolver = resolve
+        })
+        startResolver = undefined
+        prepared = undefined
+        if (!start) continue
+        if (pending) continue
+        await runAnimation(action)
       }
     } finally {
-      running = false
+      processing = false
+      prepared = undefined
+      startResolver = undefined
     }
   }
 
-  function enqueue(message: PreviewMessage): void {
-    pending = message
-    if (running) {
-      activeTransition?.skipTransition()
-      return
+  function enqueue(action: Action): void {
+    pending = action
+    activeTransition?.skipTransition()
+    if (startResolver) {
+      const resolve = startResolver
+      startResolver = undefined
+      resolve(false)
     }
-    void drain()
+    if (!processing) void process()
   }
 
   window.addEventListener('message', (event) => {
@@ -209,7 +221,17 @@ import '../styles/tokens.css'
     if (!message || typeof message !== 'object') return
     if (message.type === 'play' || message.type === 'stop') {
       enqueue(message)
-    } else if (message.type === 'sync' && !running) {
+      return
+    }
+    if (message.type === 'start') {
+      if (prepared?.id === message.id && startResolver) {
+        const resolve = startResolver
+        startResolver = undefined
+        resolve(true)
+      }
+      return
+    }
+    if (message.type === 'sync' && !processing) {
       if (!activeTransition) setTheme(message.theme)
     }
   })
