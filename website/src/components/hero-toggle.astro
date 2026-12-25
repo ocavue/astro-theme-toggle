@@ -1,34 +1,16 @@
 ---
 import Icon from './icon.astro'
-import Keycap from './keycap.astro'
-
-const HOTKEY = 't'
 ---
 
-<div class="stage">
-  <transition-theme-toggle
-    class="dial"
-    aria-label="Toggle theme"
-    aria-keyshortcuts={HOTKEY}
-    data-hotkey={HOTKEY}
-  >
+<transition-theme-toggle class="dial" aria-label="Toggle theme">
     <span class="ring" aria-hidden="true"></span>
     <span class="face">
       <Icon name="sun" class="icon-sun" />
       <Icon name="moon" class="icon-moon" />
     </span>
-  </transition-theme-toggle>
-  <Keycap>{HOTKEY.toUpperCase()}</Keycap>
-</div>
+</transition-theme-toggle>
 
 <style>
-  .stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-6);
-  }
-
   .dial {
     position: relative;
     display: grid;
@@ -71,7 +53,7 @@ const HOTKEY = 't'
     transition: transform var(--duration-slow) var(--ease-out);
   }
 
-  .dial:is(:active, [data-pressed]) > .face {
+  .dial:active > .face {
     transform: scale(var(--scale-press));
   }
 
