@@ -1,9 +1,11 @@
 import {
   createElement,
+  forwardRef,
   useEffect,
-  type ButtonHTMLAttributes,
+  type ComponentPropsWithoutRef,
+  type ForwardRefExoticComponent,
   type MouseEvent,
-  type ReactElement,
+  type RefAttributes,
 } from 'react'
 
 import {
@@ -13,7 +15,7 @@ import {
 } from '../animations/registry.ts'
 import { handleToggleClick } from '../toggle.ts'
 
-export interface ThemeToggleProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ThemeToggleProps extends ComponentPropsWithoutRef<'button'> {
   /**
    * The name of a built-in animation, or your own animation function.
    *
@@ -25,11 +27,12 @@ export interface ThemeToggleProps extends ButtonHTMLAttributes<HTMLButtonElement
 /**
  * Renders a `<button>` element that toggles the theme on click.
  */
-export function ThemeToggle({
-  animation,
-  onClick,
-  ...props
-}: ThemeToggleProps): ReactElement {
+export const ThemeToggle: ForwardRefExoticComponent<
+  ThemeToggleProps & RefAttributes<HTMLButtonElement>
+> = /* @__PURE__ */ forwardRef(function ThemeToggle(
+  { animation, onClick, ...props },
+  ref,
+) {
   const animationName = getAnimationName(animation)
 
   useEffect(() => {
@@ -41,6 +44,7 @@ export function ThemeToggle({
   return createElement('button', {
     type: 'button',
     ...props,
+    ref,
     onClick: (event: MouseEvent<HTMLButtonElement>) => {
       onClick?.(event)
       if (!event.defaultPrevented) {
@@ -48,4 +52,4 @@ export function ThemeToggle({
       }
     },
   })
-}
+})
