@@ -5,7 +5,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function wipe(
+export default async function wipe(
   { update, clientX: x }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

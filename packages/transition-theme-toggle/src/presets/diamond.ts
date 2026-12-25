@@ -5,7 +5,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function diamond(
+export default async function diamond(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

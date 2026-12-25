@@ -5,7 +5,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function sweep(
+export default async function sweep(
   { update, clientX: x }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

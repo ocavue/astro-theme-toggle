@@ -5,7 +5,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function diagonal(
+export default async function diagonal(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

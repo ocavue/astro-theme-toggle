@@ -7,7 +7,7 @@ import { startPlainViewTransition } from '../animations/view-transition.ts'
 
 const STEPS = 60
 
-export async function clock(
+export default async function clock(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

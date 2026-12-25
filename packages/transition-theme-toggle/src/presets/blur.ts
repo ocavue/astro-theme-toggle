@@ -4,7 +4,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function blur(
+export default async function blur(
   { update }: TransitionAnimationOptions,
   config?: AnimationTimingOptions,
 ): Promise<void> {

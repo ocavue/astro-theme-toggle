@@ -13,7 +13,7 @@ const maskImage = /* @__PURE__ */ createSvgMask(
 // The radius of the largest circle inside the star, relative to its half size.
 const INNER_RATIO = 0.35
 
-export async function sparkle(
+export default async function sparkle(
   { update, clientX, clientY }: TransitionAnimationOptions,
   config?: SparkleAnimationOptions,
 ): Promise<void> {

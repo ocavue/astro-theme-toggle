@@ -50,7 +50,7 @@ function getClipPath(cells: Cell[], size: number, progress: number): string {
   return `polygon(${[...corners, ...returnPath].join(', ')})`
 }
 
-export async function mosaic(
+export default async function mosaic(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

@@ -5,7 +5,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function ripple(
+export default async function ripple(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

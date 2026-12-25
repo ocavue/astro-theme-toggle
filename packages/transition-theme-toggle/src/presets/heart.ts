@@ -13,7 +13,7 @@ const maskImage = /* @__PURE__ */ createSvgMask(
 // The radius of the largest circle inside the heart, relative to its half size.
 const INNER_RATIO = 0.6
 
-export async function heart(
+export default async function heart(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

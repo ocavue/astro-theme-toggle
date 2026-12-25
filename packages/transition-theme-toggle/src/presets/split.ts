@@ -5,7 +5,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function split(
+export default async function split(
   { update, clientX: x }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {

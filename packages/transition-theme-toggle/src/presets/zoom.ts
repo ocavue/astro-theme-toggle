@@ -4,7 +4,7 @@ import type {
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export async function zoom(
+export default async function zoom(
   { update }: TransitionAnimationOptions,
   config?: AnimationTimingOptions,
 ): Promise<void> {

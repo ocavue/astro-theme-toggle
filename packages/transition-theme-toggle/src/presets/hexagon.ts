@@ -17,7 +17,7 @@ function getHexagon(x: number, y: number, radius: number): string {
   return `polygon(${points.join(', ')})`
 }
 
-export async function hexagon(
+export default async function hexagon(
   { update, clientX: x, clientY: y }: TransitionAnimationOptions,
   config?: RevealAnimationOptions,
 ): Promise<void> {
