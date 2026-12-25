@@ -12,7 +12,7 @@ function animateLayer(
 ): void {
   if (!layer) return
   const { keyframes, ...timing } = layer
-  document.documentElement.animate(keyframes, { ...timing, fill: 'both', pseudoElement })
+  document.documentElement.animate(keyframes, { ...timing, pseudoElement })
 }
 
 /**
