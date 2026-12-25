@@ -2,6 +2,8 @@
 'astro-theme-toggle': minor
 ---
 
+Add transition animations and a system theme preference.
+
 - `Toggle` has an `animation` prop: `"ripple"`, `"circle"`, `"fade"`, or `"none"`.
 - The theme follows the system theme until the user picks one, and stays in sync across tabs.
 
