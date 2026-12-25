@@ -1,4 +1,6 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { applyAnimationSpec } from '../animations/apply.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
+import type { AnimationGeometry, AnimationSpec } from '../animations/spec.ts'
 import type {
   RevealAnimationOptions,
   TransitionAnimationOptions,
@@ -17,24 +19,33 @@ function getHexagon(x: number, y: number, radius: number): string {
   return `polygon(${points.join(', ')})`
 }
 
-export default async function hexagon(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+export function getSpec(
+  { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
-
-  const reach = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
-  )
+): AnimationSpec {
+  const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
   const maxRadius = Math.ceil(reach / Math.cos(Math.PI / SIDES))
 
-  animateReveal(
+  return createRevealSpec(
     {
       clipPath: [getHexagon(x, y, 0), getHexagon(x, y, maxRadius)],
     },
     config?.duration ?? 500,
     config?.easing ?? 'ease-in',
     config?.reverse ?? false,
+  )
+}
+
+export default async function hexagon(
+  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+  config?: RevealAnimationOptions,
+): Promise<void> {
+  if (!(await startPlainViewTransition(update))) return
+
+  applyAnimationSpec(
+    getSpec(
+      { width: window.innerWidth, height: window.innerHeight, x, y },
+      config,
+    ),
   )
 }

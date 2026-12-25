@@ -1,4 +1,9 @@
-import type { TransitionAnimation } from 'transition-theme-toggle'
+import {
+  applyAnimationSpec,
+  type AnimationGeometry,
+  type AnimationSpec,
+  type TransitionAnimation,
+} from 'transition-theme-toggle'
 
 const MASK_URL = 'url("/shigure-ui-smol.gif")'
 const STORAGE_KEY = 'theme-switch'
@@ -13,29 +18,49 @@ const STYLE = `
   animation: none;
   mix-blend-mode: normal;
 }
-
-::view-transition-new(root) {
-  mask-image: ${MASK_URL};
-  mask-position: 50%;
-  mask-repeat: no-repeat;
-  mask-size: 0;
-}
 `
 
-interface Timing {
+export interface ShigureTiming {
   duration: number
   hold: number
 }
 
-function getTiming(): Timing {
+const SLOW_TIMING: ShigureTiming = { duration: SLOW_DURATION, hold: 0.9 }
+const FAST_TIMING: ShigureTiming = { duration: FAST_DURATION, hold: 0.875 }
+
+function getTiming(): ShigureTiming {
   const now = Date.now()
   const stored = localStorage.getItem(STORAGE_KEY)
   const previous = stored === null ? NaN : Number(stored)
   const fast = Number.isFinite(previous) && now - previous <= FAST_WINDOW
   localStorage.setItem(STORAGE_KEY, String(now))
-  return fast
-    ? { duration: FAST_DURATION, hold: 0.875 }
-    : { duration: SLOW_DURATION, hold: 0.9 }
+  return fast ? FAST_TIMING : SLOW_TIMING
+}
+
+export function getSpec(
+  { width, height }: AnimationGeometry,
+  timing: ShigureTiming = SLOW_TIMING,
+): AnimationSpec {
+  const reach = Math.max(width, height)
+  const smallSize = `${reach * 0.25}px`
+  const fullSize = `${reach * 7.5}px`
+  const mask = {
+    maskImage: MASK_URL,
+    maskPosition: '50%',
+    maskRepeat: 'no-repeat',
+  }
+
+  return {
+    new: {
+      keyframes: [
+        { ...mask, maskSize: '0px', easing: EASING },
+        { ...mask, offset: 0.1, maskSize: smallSize, easing: EASING },
+        { ...mask, offset: timing.hold, maskSize: smallSize, easing: EASING },
+        { ...mask, maskSize: fullSize },
+      ],
+      duration: timing.duration,
+    },
+  }
 }
 
 export const shigureUi: TransitionAnimation = async ({ update }) => {
@@ -47,7 +72,7 @@ export const shigureUi: TransitionAnimation = async ({ update }) => {
     return
   }
 
-  const { duration, hold } = getTiming()
+  const timing = getTiming()
 
   const style = document.createElement('style')
   style.textContent = STYLE
@@ -63,17 +88,10 @@ export const shigureUi: TransitionAnimation = async ({ update }) => {
     return
   }
 
-  document.documentElement.animate(
-    [
-      { maskSize: '0', easing: EASING },
-      { offset: 0.1, maskSize: '25vmax', easing: EASING },
-      { offset: hold, maskSize: '25vmax', easing: EASING },
-      { maskSize: '750vmax' },
-    ],
-    {
-      duration,
-      fill: 'both',
-      pseudoElement: '::view-transition-new(root)',
-    },
+  applyAnimationSpec(
+    getSpec(
+      { width: window.innerWidth, height: window.innerHeight, x: 0, y: 0 },
+      timing,
+    ),
   )
 }

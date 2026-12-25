@@ -1,9 +1,15 @@
+export { applyAnimationSpec } from './animations/apply.ts'
 export {
   preloadAnimation,
   type AnimationConfig,
   type AnimationInput,
   type AnimationName,
 } from './animations/registry.ts'
+export type {
+  AnimationGeometry,
+  AnimationLayerSpec,
+  AnimationSpec,
+} from './animations/spec.ts'
 export type {
   AnimationTimingOptions,
   RevealAnimationOptions,

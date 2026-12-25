@@ -1,4 +1,9 @@
-import type { TransitionAnimation } from 'transition-theme-toggle'
+import {
+  applyAnimationSpec,
+  type AnimationGeometry,
+  type AnimationSpec,
+  type TransitionAnimation,
+} from 'transition-theme-toggle'
 
 const still = { opacity: 1, mixBlendMode: 'normal' }
 
@@ -15,6 +20,25 @@ function getSlices(): string {
   return `polygon(${points.join(', ')})`
 }
 
+export function getSpec(_geometry?: AnimationGeometry): AnimationSpec {
+  const frames = Array.from({ length: FRAMES }, () => ({
+    ...still,
+    clipPath: getSlices(),
+    easing: 'steps(1, end)',
+  }))
+
+  return {
+    old: {
+      keyframes: [still, still],
+      duration: DURATION,
+    },
+    new: {
+      keyframes: [...frames, { ...still, clipPath: 'inset(0)' }],
+      duration: DURATION,
+    },
+  }
+}
+
 export const glitch: TransitionAnimation = async ({ update }) => {
   if (!document.startViewTransition) return update()
 
@@ -24,22 +48,5 @@ export const glitch: TransitionAnimation = async ({ update }) => {
     return
   }
 
-  const frames = Array.from({ length: FRAMES }, () => ({
-    ...still,
-    clipPath: getSlices(),
-    easing: 'steps(1, end)',
-  }))
-
-  const animate = (pseudoElement: string, keyframes: Keyframe[]) => {
-    return document.documentElement.animate(keyframes, {
-      duration: DURATION,
-      pseudoElement,
-    })
-  }
-
-  animate('::view-transition-old(root)', [still, still])
-  animate('::view-transition-new(root)', [
-    ...frames,
-    { ...still, clipPath: 'inset(0)' },
-  ])
+  applyAnimationSpec(getSpec())
 }

@@ -1,24 +1,21 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { applyAnimationSpec } from '../animations/apply.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
+import type { AnimationGeometry, AnimationSpec } from '../animations/spec.ts'
 import type {
   RevealAnimationOptions,
   TransitionAnimationOptions,
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export default async function circle(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+export function getSpec(
+  { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
-
+): AnimationSpec {
   const maxRadius = Math.ceil(
-    Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
-    ),
+    Math.hypot(Math.max(x, width - x), Math.max(y, height - y)),
   )
 
-  animateReveal(
+  return createRevealSpec(
     {
       clipPath: [
         `circle(0px at ${x}px ${y}px)`,
@@ -28,5 +25,19 @@ export default async function circle(
     config?.duration ?? 500,
     config?.easing ?? 'ease-in',
     config?.reverse ?? false,
+  )
+}
+
+export default async function circle(
+  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+  config?: RevealAnimationOptions,
+): Promise<void> {
+  if (!(await startPlainViewTransition(update))) return
+
+  applyAnimationSpec(
+    getSpec(
+      { width: window.innerWidth, height: window.innerHeight, x, y },
+      config,
+    ),
   )
 }

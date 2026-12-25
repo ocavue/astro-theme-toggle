@@ -1,8 +1,28 @@
+import { applyAnimationSpec } from '../animations/apply.ts'
+import type { AnimationSpec } from '../animations/spec.ts'
 import type {
   AnimationTimingOptions,
   TransitionAnimationOptions,
 } from '../animations/types.ts'
 import { startPlainViewTransition } from '../animations/view-transition.ts'
+
+export function getSpec(config?: AnimationTimingOptions): AnimationSpec {
+  const duration = config?.duration ?? 400
+  const easing = config?.easing ?? 'ease-in-out'
+
+  return {
+    old: {
+      keyframes: { filter: ['blur(0)', 'blur(12px)'] },
+      duration,
+      easing,
+    },
+    new: {
+      keyframes: { opacity: [0, 1], filter: ['blur(12px)', 'blur(0)'] },
+      duration,
+      easing,
+    },
+  }
+}
 
 export default async function blur(
   { update }: TransitionAnimationOptions,
@@ -10,17 +30,5 @@ export default async function blur(
 ): Promise<void> {
   if (!(await startPlainViewTransition(update))) return
 
-  const options = {
-    duration: config?.duration ?? 400,
-    easing: config?.easing ?? 'ease-in-out',
-  }
-
-  document.documentElement.animate(
-    { filter: ['blur(0)', 'blur(12px)'] },
-    { ...options, pseudoElement: '::view-transition-old(root)' },
-  )
-  document.documentElement.animate(
-    { opacity: [0, 1], filter: ['blur(12px)', 'blur(0)'] },
-    { ...options, pseudoElement: '::view-transition-new(root)' },
-  )
+  applyAnimationSpec(getSpec(config))
 }
