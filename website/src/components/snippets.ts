@@ -38,24 +38,34 @@ export function getCode(lines: SnippetLine[], animation: string): string {
 }
 
 const astro: Template = ({ name, preset }) => [
+  `---`,
+  preset
+    ? `import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/astro'`
+    : `import { ThemeIcon, ThemeScript } from 'transition-theme-toggle/astro'`,
   `---
-import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
----
 
 <html lang="en">
   <head>
     <ThemeScript />
   </head>
   <body>`,
-  preset ? `    <Toggle animation="${name}" />` : `    <Toggle />`,
-  !preset &&
-    `
+  preset
+    ? `    <ThemeToggle animation="${name}" aria-label="Toggle theme">
+      <ThemeIcon />
+    </ThemeToggle>`
+    : `    <button type="button" id="theme-toggle" aria-label="Toggle theme">
+      <ThemeIcon />
+    </button>
+
     <script>
+      import { handleToggleClick } from 'transition-theme-toggle'
+
       import { ${name} } from './${name}'
 
-      for (const toggle of document.querySelectorAll('transition-theme-toggle')) {
-        toggle.customAnimation = ${name}
-      }
+      const toggle = document.getElementById('theme-toggle')
+      toggle?.addEventListener('click', (event) => {
+        handleToggleClick(event, ${name})
+      })
     </script>`,
   `  </body>
 </html>`,
@@ -63,7 +73,7 @@ import { ThemeScript, Toggle } from 'transition-theme-toggle/astro'
 
 function jsx(entry: string, htmlAttributes: string): Template {
   return ({ name, preset }) => [
-    `import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/${entry}'`,
+    `import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/${entry}'`,
     !preset && `\nimport { ${name} } from './${name}'`,
     `
 export default function Layout() {
@@ -74,9 +84,11 @@ export default function Layout() {
       </head>
       <body>`,
     preset
-      ? `        <ThemeToggle animation="${name}">Toggle</ThemeToggle>`
-      : `        <ThemeToggle animation={${name}}>Toggle</ThemeToggle>`,
-    `      </body>
+      ? `        <ThemeToggle animation="${name}" aria-label="Toggle theme">`
+      : `        <ThemeToggle animation={${name}} aria-label="Toggle theme">`,
+    `          <ThemeIcon />
+        </ThemeToggle>
+      </body>
     </html>
   )
 }`,
@@ -85,7 +97,7 @@ export default function Layout() {
 
 const vue: Template = ({ name, preset }) => [
   `<script setup lang="ts">
-import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/vue'`,
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/vue'`,
   !preset && `\nimport { ${name} } from './${name}'`,
   `</script>
 
@@ -94,14 +106,16 @@ import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/vue'`,
     <ThemeScript />
   </Head>`,
   preset
-    ? `  <ThemeToggle animation="${name}">Toggle</ThemeToggle>`
-    : `  <ThemeToggle :animation="${name}">Toggle</ThemeToggle>`,
-  `</template>`,
+    ? `  <ThemeToggle animation="${name}" aria-label="Toggle theme">`
+    : `  <ThemeToggle :animation="${name}" aria-label="Toggle theme">`,
+  `    <ThemeIcon />
+  </ThemeToggle>
+</template>`,
 ]
 
 const svelte: Template = ({ name, preset }) => [
   `<script lang="ts">
-  import { ThemeScript, ThemeToggle } from 'transition-theme-toggle/svelte'`,
+  import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/svelte'`,
   !preset && `\n  import { ${name} } from './${name}'`,
   `</script>
 
@@ -110,8 +124,10 @@ const svelte: Template = ({ name, preset }) => [
 </svelte:head>
 `,
   preset
-    ? `<ThemeToggle animation="${name}">Toggle</ThemeToggle>`
-    : `<ThemeToggle animation={${name}}>Toggle</ThemeToggle>`,
+    ? `<ThemeToggle animation="${name}" aria-label="Toggle theme">`
+    : `<ThemeToggle animation={${name}} aria-label="Toggle theme">`,
+  `  <ThemeIcon />
+</ThemeToggle>`,
 ]
 
 const html: Template = ({ name, preset }) => [
@@ -122,16 +138,14 @@ const html: Template = ({ name, preset }) => [
 </transition-theme-toggle>
 
 <script type="module">
-  import { applyTheme } from 'transition-theme-toggle'
   import { registerCustomElement } from 'transition-theme-toggle/web'`,
   !preset && `\n  import { ${name} } from './${name}.js'`,
   `
-  applyTheme()
   registerCustomElement()`,
   !preset &&
     `
   for (const toggle of document.querySelectorAll('transition-theme-toggle')) {
-    toggle.customAnimation = ${name}
+    toggle.animation = ${name}
   }`,
   `</script>`,
 ]

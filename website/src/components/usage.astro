@@ -1,5 +1,5 @@
 ---
-import { Toggle } from 'transition-theme-toggle/astro'
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/astro'
 
 import { CUSTOM_ANIMATIONS, getSourceUrl } from './animations.ts'
 import CodeBlock from './code-block.astro'
@@ -59,11 +59,13 @@ import ToggleVue from './toggle-vue.vue'
         >
           <div class="live">
             {snippet.id === 'astro' && (
-              <Toggle
+              <ThemeToggle
                 class="live-toggle"
                 aria-label="Toggle theme"
                 data-live-toggle
-              />
+              >
+                <ThemeIcon stroke-width="1.75" />
+              </ThemeToggle>
             )}
             {snippet.id === 'react' && <ToggleReact client:visible />}
             {snippet.id === 'preact' && <TogglePreact client:visible />}

@@ -1,3 +1,4 @@
+import { handleToggleClick } from 'transition-theme-toggle'
 import type { ThemeToggleElement } from 'transition-theme-toggle/web'
 
 import {
@@ -25,18 +26,20 @@ function showSelectedCode(selected: string): void {
 }
 
 function updateLiveToggles(selected: string): void {
-  const animation = resolveAnimation(selected)
-
   for (const toggle of document.querySelectorAll<ThemeToggleElement>(
-    '[data-live-toggle]',
+    'transition-theme-toggle[data-live-toggle]',
   )) {
-    if (typeof animation === 'string') {
-      toggle.customAnimation = null
-      toggle.setAttribute('animation', animation)
-    } else {
-      toggle.customAnimation = animation
-    }
+    toggle.animation = resolveAnimation(selected) ?? null
   }
+}
+
+for (const toggle of document.querySelectorAll<HTMLButtonElement>(
+  'button[data-live-toggle]',
+)) {
+  toggle.addEventListener('click', (event) => {
+    event.preventDefault()
+    handleToggleClick(event, resolveAnimation(getSelectedAnimation()))
+  })
 }
 
 subscribeSelection(() => {

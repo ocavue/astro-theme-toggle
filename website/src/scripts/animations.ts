@@ -27,7 +27,10 @@ registerCustomElement()
 
 for (const tile of tiles) {
   const name = tile.dataset.animationTile ?? ''
-  tile.customAnimation = customAnimations[name]
+  const customAnimation = customAnimations[name]
+  if (customAnimation) {
+    tile.animation = customAnimation
+  }
   tile.addEventListener('click', () => selectAnimation(name))
 }
 
