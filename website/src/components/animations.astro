@@ -28,7 +28,7 @@ import Section from './section.astro'
     display: grid;
     grid-template-columns: repeat(
       auto-fit,
-      minmax(min(100%, var(--size-tile)), 1fr)
+      minmax(min(100%, max(var(--size-tile), 100% / 7 + 1px)), 1fr)
     );
     margin: 0 calc(var(--border-hairline) * -1) calc(var(--border-hairline) * -1)
       0;
