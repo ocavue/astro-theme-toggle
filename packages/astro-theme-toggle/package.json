@@ -9,10 +9,10 @@
   "homepage": "https://astro-theme-toggle.pages.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ocavue/astro-theme-toggle.git",
+    "url": "git+https://github.com/ocavue/transition-theme-toggle.git",
     "directory": "packages/astro-theme-toggle"
   },
-  "bugs": "https://github.com/ocavue/astro-theme-toggle/issues",
+  "bugs": "https://github.com/ocavue/transition-theme-toggle/issues",
   "keywords": [
     "astro",
     "withastro",
