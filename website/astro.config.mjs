@@ -26,11 +26,6 @@ export default defineConfig({
       fallbacks: ['monospace'],
     },
   ],
-  vite: {
-    resolve: {
-      dedupe: ['preact'],
-    },
-  },
   integrations: [
     react({ include: ['**/*-react.tsx'] }),
     preact({ include: ['**/*-preact.tsx'] }),
