@@ -73,18 +73,17 @@ import { snippets } from './snippets.ts'
   .targets {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) 0;
     margin: 0;
     padding: 0;
     color: var(--color-text-muted);
     font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     list-style: none;
   }
 
   .targets li:not(:last-child)::after {
     content: '/';
-    margin-inline: var(--space-2);
+    margin-inline: var(--space-1);
     color: var(--color-line-strong);
   }
 

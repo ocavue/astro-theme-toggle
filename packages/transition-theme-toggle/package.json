@@ -21,6 +21,7 @@
     "react",
     "vue",
     "solid",
+    "svelte",
     "theme",
     "dark-mode",
     "view-transitions"
@@ -34,6 +35,11 @@
     "./presets/*": "./src/presets/*.ts",
     "./react": "./src/react/index.ts",
     "./solid": "./src/solid/index.ts",
+    "./svelte": {
+      "svelte": "./src/svelte/index.ts",
+      "default": "./src/svelte/index.ts"
+    },
+    "./svelte/internal": "./src/svelte/internal.ts",
     "./vue": "./src/vue/index.ts",
     "./web": "./src/web/index.ts"
   },
@@ -50,6 +56,7 @@
     "preact": ">=10.0.0",
     "react": ">=18.0.0",
     "solid-js": "^2.0.0",
+    "svelte": "^5.7.0",
     "vue": ">=3.5.0"
   },
   "peerDependenciesMeta": {
@@ -68,6 +75,9 @@
     "solid-js": {
       "optional": true
     },
+    "svelte": {
+      "optional": true
+    },
     "vue": {
       "optional": true
     }
@@ -81,6 +91,7 @@
     "preact-render-to-string": "^6.8.4",
     "react": "^19.2.8",
     "solid-js": "^2.0.6",
+    "svelte": "^5.63.0",
     "tsdown": "^0.23.0",
     "vue": "^3.5.41"
   },
@@ -93,6 +104,11 @@
       "./presets/*": "./dist/presets/*.js",
       "./react": "./dist/react.js",
       "./solid": "./dist/solid.js",
+      "./svelte": {
+        "svelte": "./dist/svelte/index.js",
+        "default": "./dist/svelte/index.js"
+      },
+      "./svelte/internal": "./dist/svelte/internal.js",
       "./vue": "./dist/vue.js",
       "./web": "./dist/web.js"
     }
