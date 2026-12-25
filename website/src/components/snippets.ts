@@ -9,7 +9,6 @@ export interface Snippet {
   id: string
   name: string
   lang: 'astro' | 'tsx' | 'vue' | 'html'
-  tag: string
   lines: SnippetLine[]
 }
 
@@ -127,35 +126,30 @@ export const snippets: Snippet[] = [
     id: 'astro',
     name: 'Astro',
     lang: 'astro',
-    tag: '<Toggle />',
     lines: mergeAnimations(astro),
   },
   {
     id: 'react',
     name: 'React',
     lang: 'tsx',
-    tag: '<ThemeToggle />',
     lines: mergeAnimations(jsx('react', ' suppressHydrationWarning')),
   },
   {
     id: 'vue',
     name: 'Vue',
     lang: 'vue',
-    tag: '<ThemeToggle />',
     lines: mergeAnimations(vue),
   },
   {
     id: 'solid',
     name: 'Solid',
     lang: 'tsx',
-    tag: '<ThemeToggle />',
     lines: mergeAnimations(jsx('solid', '')),
   },
   {
     id: 'html',
     name: 'HTML',
     lang: 'html',
-    tag: '<transition-theme-toggle>',
     lines: mergeAnimations(html),
   },
 ]

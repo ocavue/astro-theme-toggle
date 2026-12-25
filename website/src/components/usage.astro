@@ -76,7 +76,6 @@ import ToggleVue from './toggle-vue.vue'
                 <Icon name="moon" class="icon-moon" />
               </transition-theme-toggle>
             )}
-            <code class="tag">{snippet.tag}</code>
           </div>
           <CodeBlock lines={snippet.lines} lang={snippet.lang} />
         </div>
@@ -177,10 +176,8 @@ import ToggleVue from './toggle-vue.vue'
 
   .live {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-4);
     padding: var(--space-8) var(--space-gutter);
     border-bottom: var(--border-hairline) solid var(--color-line);
     background-color: var(--color-sunken);
@@ -191,14 +188,6 @@ import ToggleVue from './toggle-vue.vue'
     );
     background-position: center;
     background-size: var(--size-grid) var(--size-grid);
-  }
-
-  .tag {
-    padding: var(--space-0-5) var(--space-2);
-    border-radius: var(--radius-xs);
-    background: var(--color-sunken);
-    color: var(--color-text-faint);
-    font-size: var(--text-xs);
   }
 
   @media (hover: hover) {
