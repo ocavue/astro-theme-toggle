@@ -1,0 +1,14 @@
+---
+import { AGENT_PROMPT } from '../site.ts'
+import CopyPill from './copy-pill.astro'
+---
+
+<CopyPill text={AGENT_PROMPT}>
+  <span class="label">Copy prompt for AI</span>
+</CopyPill>
+
+<style>
+  .label {
+    font-family: var(--font-mono);
+  }
+</style>

@@ -1,94 +1,26 @@
 ---
 import { INSTALL_COMMAND } from '../site.ts'
-import CopyIcon from './copy-icon.astro'
+import CopyPill from './copy-pill.astro'
 
 const words = INSTALL_COMMAND.split(' ')
 ---
 
-<button type="button" class="install" data-copy={INSTALL_COMMAND} title="Copy">
-  <span class="prompt" aria-hidden="true">$</span>
+<CopyPill text={INSTALL_COMMAND}>
+  <Fragment slot="prefix">$</Fragment>
   <code class="command">
     {words.map((word) => <span class="word">{word}</span>)}
   </code>
-  <span class="action"><CopyIcon /></span>
-  <span class="visually-hidden" role="status" data-copy-status></span>
-</button>
-
-<script>
-  import '../scripts/copy.ts'
-</script>
+</CopyPill>
 
 <style>
-  .install {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    max-width: 100%;
-    min-height: var(--size-control-lg);
-    padding-inline: var(--space-4) var(--space-1-5);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-raised);
-    font-size: var(--text-sm);
-    text-align: start;
-    transition: box-shadow var(--duration-fast) var(--ease-out);
-  }
-
-  .prompt {
-    color: var(--color-text-faint);
-    font-family: var(--font-mono);
-    user-select: none;
-  }
-
   .command {
-    flex: 1;
-    min-width: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0 1ch;
-    padding-block: var(--space-2);
   }
 
   .word {
     min-width: 0;
     overflow-wrap: anywhere;
-  }
-
-  .action {
-    display: grid;
-    place-items: center;
-    width: var(--space-8);
-    height: var(--space-8);
-    border-radius: var(--radius-sm);
-    color: var(--color-text-muted);
-    transition:
-      color var(--duration-fast) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
-  }
-
-  .install:active .action {
-    transform: scale(var(--scale-press));
-  }
-
-  @media (hover: hover) {
-    .install:hover {
-      box-shadow:
-        0 0 0 var(--border-hairline) var(--color-line-strong),
-        var(--shadow-raised);
-    }
-
-    .install:hover .action {
-      background: var(--color-hover);
-      color: var(--color-text);
-    }
-  }
-
-  @container page (max-width: 26rem) {
-    .install {
-      gap: var(--space-2);
-      padding-inline-start: var(--space-3);
-      font-size: var(--text-xs);
-    }
   }
 </style>
