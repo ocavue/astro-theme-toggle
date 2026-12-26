@@ -1,4 +1,5 @@
 ---
+import CopyPrompt from './copy-prompt.astro'
 import HeroToggle from './hero-toggle.astro'
 import InstallCommand from './install-command.astro'
 import { snippets } from './snippets.ts'
@@ -14,7 +15,10 @@ import { snippets } from './snippets.ts'
     <ul class="targets" aria-label="Frameworks">
       {snippets.map((snippet) => <li>{snippet.name}</li>)}
     </ul>
-    <InstallCommand />
+    <div class="actions">
+      <InstallCommand />
+      <CopyPrompt />
+    </div>
   </div>
   <div class="panel">
     <HeroToggle />
@@ -55,6 +59,14 @@ import { snippets } from './snippets.ts'
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-6);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    max-width: 100%;
   }
 
   .title {
