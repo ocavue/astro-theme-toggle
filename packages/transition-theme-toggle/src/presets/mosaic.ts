@@ -1,10 +1,9 @@
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
-  AnimationDefinition,
   AnimationGeometry,
   AnimationSpec,
-} from '../animations/spec.ts'
-import type { RevealAnimationOptions } from '../animations/types.ts'
+  RevealAnimationOptions,
+} from '../animations/types.ts'
 
 const COLUMNS = 12
 const FRAMES = 16
@@ -55,7 +54,7 @@ function getClipPath(cells: Cell[], size: number, progress: number): string {
   return `polygon(${[...corners, ...returnPath].join(', ')})`
 }
 
-function createSpec(
+export default function mosaic(
   { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
 ): AnimationSpec {
@@ -73,7 +72,3 @@ function createSpec(
     config?.reverse ?? false,
   )
 }
-
-const animation: AnimationDefinition<RevealAnimationOptions> = { createSpec }
-
-export default animation

@@ -1,9 +1,4 @@
-import type {
-  AnimationDefinition,
-  AnimationLayerSpec,
-  AnimationSpec,
-} from './spec.ts'
-import type { TransitionAnimation } from './types.ts'
+import type { AnimationLayerSpec, TransitionAnimation } from './types.ts'
 import { startPlainViewTransition } from './view-transition.ts'
 
 function animateLayer(
@@ -16,32 +11,29 @@ function animateLayer(
 }
 
 /**
- * Returns the function that plays an animation definition on the page.
+ * Changes the theme, and plays the animation on the page.
  *
  * @internal
  */
-export function createTransitionAnimation<Options>(
-  definition: AnimationDefinition<Options>,
-  config?: Options,
-): TransitionAnimation {
-  return async ({ update, clientX, clientY }) => {
-    const spec: AnimationSpec = definition.createSpec(
-      {
-        width: window.innerWidth,
-        height: window.innerHeight,
-        x: clientX,
-        y: clientY,
-      },
-      config,
-    )
-    if (!spec.old && !spec.new) {
-      update()
-      return
-    }
-
-    if (!(await startPlainViewTransition(update))) return
-
-    animateLayer(spec.old, '::view-transition-old(root)')
-    animateLayer(spec.new, '::view-transition-new(root)')
+export async function playAnimation(
+  animation: TransitionAnimation,
+  update: () => void,
+  clientX: number,
+  clientY: number,
+): Promise<void> {
+  const spec = animation({
+    width: window.innerWidth,
+    height: window.innerHeight,
+    x: clientX,
+    y: clientY,
+  })
+  if (!spec.old && !spec.new) {
+    update()
+    return
   }
+
+  if (!(await startPlainViewTransition(update))) return
+
+  animateLayer(spec.old, '::view-transition-old(root)')
+  animateLayer(spec.new, '::view-transition-new(root)')
 }

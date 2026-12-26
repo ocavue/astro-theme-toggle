@@ -1,6 +1,6 @@
-import { createTransitionAnimation } from './runner.ts'
-import { isAnimationDefinition, type AnimationDefinition } from './spec.ts'
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   AnimationTimingOptions,
   RevealAnimationOptions,
   SparkleAnimationOptions,
@@ -46,14 +46,17 @@ export type AnimationConfig =
     }[ConfigurableAnimationName]
   | { name: PlainAnimationName }
 
+type PresetAnimation<Options> = (
+  geometry: AnimationGeometry,
+  config?: Options,
+) => AnimationSpec
+
 const loaders: {
   [Name in ConfigurableAnimationName]: () => Promise<{
-    default: AnimationDefinition<AnimationOptionsMap[Name]>
+    default: PresetAnimation<AnimationOptionsMap[Name]>
   }>
 } & {
-  [Name in PlainAnimationName]: () => Promise<{
-    default: AnimationDefinition
-  }>
+  [Name in PlainAnimationName]: () => Promise<{ default: TransitionAnimation }>
 } = {
   ripple: () => import('../presets/ripple.ts'),
   circle: () => import('../presets/circle.ts'),
@@ -77,10 +80,10 @@ const loaders: {
 
 /**
  * A built-in animation name, a built-in animation with its options, or your
- * own animation definition or function.
+ * own animation function.
  */
 export type AnimationInput =
-  AnimationName | AnimationConfig | TransitionAnimation | AnimationDefinition
+  AnimationName | AnimationConfig | TransitionAnimation
 
 /**
  * @internal
@@ -127,8 +130,7 @@ export function stringifyAnimation(
 }
 
 /**
- * Returns the function that plays the animation. Loads the code of a built-in
- * animation.
+ * Returns the animation function. Loads the code of a built-in animation.
  *
  * @internal
  */
@@ -136,9 +138,6 @@ export async function loadAnimation(
   animation: AnimationInput,
 ): Promise<TransitionAnimation> {
   if (typeof animation === 'function') return animation
-  if (isAnimationDefinition(animation)) {
-    return createTransitionAnimation(animation)
-  }
   const config = typeof animation === 'string' ? { name: animation } : animation
   let { name } = config
   if (!isAnimationName(name)) {
@@ -148,25 +147,22 @@ export async function loadAnimation(
     name = DEFAULT_ANIMATION
   }
   const module = await loaders[name]()
-  const definition = module.default as AnimationDefinition<AnimationConfig>
-  return createTransitionAnimation(definition, config)
+  const preset = module.default as PresetAnimation<AnimationConfig>
+  return (geometry) => preset(geometry, config)
 }
 
 /**
  * Returns the name of the built-in animation that the input selects. Returns
- * `undefined` for your own animation.
+ * `undefined` for an animation function.
  *
  * @internal
  */
 export function getAnimationName(
   animation: AnimationInput | null | undefined,
 ): AnimationName | undefined {
-  if (animation == null) return DEFAULT_ANIMATION
-  if (typeof animation === 'string') return animation
-  if (typeof animation === 'object' && 'name' in animation) {
-    return animation.name
-  }
-  return
+  if (typeof animation === 'function') return
+  if (typeof animation === 'object' && animation) return animation.name
+  return animation ?? DEFAULT_ANIMATION
 }
 
 /**

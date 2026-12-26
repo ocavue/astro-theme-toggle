@@ -1,12 +1,11 @@
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
-  AnimationDefinition,
   AnimationGeometry,
   AnimationSpec,
-} from '../animations/spec.ts'
-import type { RevealAnimationOptions } from '../animations/types.ts'
+  RevealAnimationOptions,
+} from '../animations/types.ts'
 
-function createSpec(
+export default function split(
   { width, x }: AnimationGeometry,
   config?: RevealAnimationOptions,
 ): AnimationSpec {
@@ -21,7 +20,3 @@ function createSpec(
     config?.reverse ?? false,
   )
 }
-
-const animation: AnimationDefinition<RevealAnimationOptions> = { createSpec }
-
-export default animation

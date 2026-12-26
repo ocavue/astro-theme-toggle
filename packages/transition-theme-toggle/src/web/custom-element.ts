@@ -5,10 +5,6 @@ import {
   stringifyAnimation,
   type AnimationInput,
 } from '../animations/registry.ts'
-import {
-  isAnimationDefinition,
-  type AnimationDefinition,
-} from '../animations/spec.ts'
 import type { TransitionAnimation } from '../animations/types.ts'
 import { applyTheme, watchTheme } from '../theme.ts'
 import { handleToggleClick } from '../toggle.ts'
@@ -21,7 +17,7 @@ export const TAG_NAME = 'transition-theme-toggle'
 export interface ThemeToggleElement extends HTMLElement {
   /**
    * The name of a built-in animation, a built-in animation with its options,
-   * or your own animation definition or function. The `animation` attribute holds a name,
+   * or your own animation function. The `animation` attribute holds a name,
    * or the options as JSON.
    */
   animation: AnimationInput | null
@@ -29,7 +25,7 @@ export interface ThemeToggleElement extends HTMLElement {
 
 function defineElement(): CustomElementConstructor {
   return class extends HTMLElement implements ThemeToggleElement {
-    #customAnimation: TransitionAnimation | AnimationDefinition | null = null
+    #animationFunction: TransitionAnimation | null = null
     private controller: AbortController | undefined
 
     constructor() {
@@ -42,18 +38,18 @@ function defineElement(): CustomElementConstructor {
     }
 
     get animation(): AnimationInput | null {
-      if (this.#customAnimation) {
-        return this.#customAnimation
+      if (this.#animationFunction) {
+        return this.#animationFunction
       }
       return parseAnimation(this.getAttribute('animation')) ?? null
     }
 
     set animation(value: AnimationInput | null | undefined) {
-      if (typeof value === 'function' || isAnimationDefinition(value)) {
-        this.#customAnimation = value
+      if (typeof value === 'function') {
+        this.#animationFunction = value
         return
       }
-      this.#customAnimation = null
+      this.#animationFunction = null
       if (value == null) {
         this.removeAttribute('animation')
       } else {

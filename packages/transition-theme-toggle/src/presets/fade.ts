@@ -1,6 +1,6 @@
-import type { AnimationDefinition, AnimationSpec } from '../animations/spec.ts'
+import type { AnimationSpec } from '../animations/types.ts'
 
-function createSpec(): AnimationSpec {
+export default function fade(): AnimationSpec {
   return {
     old: {
       keyframes: { opacity: [1, 0] },
@@ -14,7 +14,3 @@ function createSpec(): AnimationSpec {
     },
   }
 }
-
-const animation: AnimationDefinition = { createSpec }
-
-export default animation

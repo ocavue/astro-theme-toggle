@@ -1,10 +1,9 @@
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
-  AnimationDefinition,
   AnimationGeometry,
   AnimationSpec,
-} from '../animations/spec.ts'
-import type { RevealAnimationOptions } from '../animations/types.ts'
+  RevealAnimationOptions,
+} from '../animations/types.ts'
 
 const SIDES = 6
 
@@ -18,7 +17,7 @@ function getHexagon(x: number, y: number, radius: number): string {
   return `polygon(${points.join(', ')})`
 }
 
-function createSpec(
+export default function hexagon(
   { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
 ): AnimationSpec {
@@ -34,7 +33,3 @@ function createSpec(
     config?.reverse ?? false,
   )
 }
-
-const animation: AnimationDefinition<RevealAnimationOptions> = { createSpec }
-
-export default animation

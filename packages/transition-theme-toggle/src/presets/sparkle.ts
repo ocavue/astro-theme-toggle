@@ -1,11 +1,10 @@
 import { createSvgMask, getMaskKeyframe } from '../animations/mask.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
-  AnimationDefinition,
   AnimationGeometry,
   AnimationSpec,
-} from '../animations/spec.ts'
-import type { SparkleAnimationOptions } from '../animations/types.ts'
+  SparkleAnimationOptions,
+} from '../animations/types.ts'
 
 const maskImage = /* @__PURE__ */ createSvgMask(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0Q50 50 100 50Q50 50 50 100Q50 50 0 50Q50 50 50 0Z"/></svg>',
@@ -13,7 +12,7 @@ const maskImage = /* @__PURE__ */ createSvgMask(
 
 const INNER_RATIO = 0.35
 
-function createSpec(
+export default function sparkle(
   { width, height, x: clientX, y: clientY }: AnimationGeometry,
   config?: SparkleAnimationOptions,
 ): AnimationSpec {
@@ -42,7 +41,3 @@ function createSpec(
     config?.reverse ?? false,
   )
 }
-
-const animation: AnimationDefinition<SparkleAnimationOptions> = { createSpec }
-
-export default animation

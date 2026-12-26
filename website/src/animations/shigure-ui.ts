@@ -1,8 +1,4 @@
-import type {
-  AnimationDefinition,
-  AnimationGeometry,
-  AnimationSpec,
-} from 'transition-theme-toggle'
+import type { AnimationGeometry, AnimationSpec } from 'transition-theme-toggle'
 
 const MASK_URL = 'url("/shigure-ui-smol.gif")'
 const STORAGE_KEY = 'theme-switch'
@@ -52,17 +48,13 @@ function createSpec(
   }
 }
 
-export const shigureUi: AnimationDefinition = {
-  createSpec(geometry) {
-    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      return {}
-    }
-    return createSpec(geometry, getTiming())
-  },
+export function shigureUi(geometry: AnimationGeometry): AnimationSpec {
+  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    return {}
+  }
+  return createSpec(geometry, getTiming())
 }
 
-export const shigureUiPreview: AnimationDefinition = {
-  createSpec(geometry) {
-    return createSpec(geometry, SLOW_TIMING)
-  },
+export function shigureUiPreview(geometry: AnimationGeometry): AnimationSpec {
+  return createSpec(geometry, SLOW_TIMING)
 }

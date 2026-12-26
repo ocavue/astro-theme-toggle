@@ -3,7 +3,7 @@ import {
   loadAnimation,
   type AnimationInput,
 } from './animations/registry.ts'
-import type { TransitionAnimation } from './animations/types.ts'
+import { playAnimation } from './animations/runner.ts'
 import {
   getDisplayTheme,
   getSystemTheme,
@@ -25,15 +25,9 @@ async function changeThemeAt(
     change()
   }
 
-  let run: TransitionAnimation
   try {
-    run = await loadAnimation(animation ?? DEFAULT_ANIMATION)
-  } catch {
-    update()
-    return
-  }
-  try {
-    await run({ update, clientX, clientY })
+    const loaded = await loadAnimation(animation ?? DEFAULT_ANIMATION)
+    await playAnimation(loaded, update, clientX, clientY)
   } finally {
     update()
   }
@@ -42,7 +36,7 @@ async function changeThemeAt(
 /**
  * Toggles the theme with an animation that starts at the given point. The
  * animation is a built-in name, a built-in animation with its options, or
- * your own definition or function. A built-in animation loads on demand.
+ * your own function. A built-in animation loads on demand.
  */
 export function toggleThemeAt(
   clientX: number,

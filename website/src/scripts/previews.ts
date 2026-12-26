@@ -36,10 +36,10 @@ function animateLayer(
 for (const preview of document.querySelectorAll<HTMLElement>(
   '[data-preview]',
 )) {
-  const definition = previewAnimations[preview.dataset.preview ?? '']
+  const animation = previewAnimations[preview.dataset.preview ?? '']
   const oldLayer = preview.querySelector<HTMLElement>('.old')
   const nextLayer = preview.querySelector<HTMLElement>('.next')
-  if (!definition || !oldLayer || !nextLayer) continue
+  if (!animation || !oldLayer || !nextLayer) continue
 
   const tile = preview.closest<HTMLElement>('[data-animation-tile]') ?? preview
   let animations: Animation[] | undefined
@@ -47,7 +47,7 @@ for (const preview of document.querySelectorAll<HTMLElement>(
   const play = () => {
     if (animations) return
     preview.dataset.playing = ''
-    const spec = definition.createSpec(getGeometry(preview))
+    const spec = animation(getGeometry(preview))
     animations = [
       ...animateLayer(oldLayer, spec.old),
       ...animateLayer(nextLayer, spec.new),

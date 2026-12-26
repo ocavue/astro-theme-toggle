@@ -1,4 +1,4 @@
-import type { AnimationDefinition } from 'transition-theme-toggle'
+import type { TransitionAnimation } from 'transition-theme-toggle'
 import blur from 'transition-theme-toggle/presets/blur'
 import circle from 'transition-theme-toggle/presets/circle'
 import clock from 'transition-theme-toggle/presets/clock'
@@ -21,7 +21,7 @@ import zoom from 'transition-theme-toggle/presets/zoom'
 import { glitch } from './glitch.ts'
 import { shigureUiPreview } from './shigure-ui.ts'
 
-export const previewAnimations: Partial<Record<string, AnimationDefinition>> = {
+export const previewAnimations: Partial<Record<string, TransitionAnimation>> = {
   ripple,
   circle,
   mosaic,

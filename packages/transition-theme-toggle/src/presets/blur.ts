@@ -1,11 +1,10 @@
 import type {
-  AnimationDefinition,
   AnimationGeometry,
   AnimationSpec,
-} from '../animations/spec.ts'
-import type { AnimationTimingOptions } from '../animations/types.ts'
+  AnimationTimingOptions,
+} from '../animations/types.ts'
 
-function createSpec(
+export default function blur(
   _geometry: AnimationGeometry,
   config?: AnimationTimingOptions,
 ): AnimationSpec {
@@ -25,7 +24,3 @@ function createSpec(
     },
   }
 }
-
-const animation: AnimationDefinition<AnimationTimingOptions> = { createSpec }
-
-export default animation
