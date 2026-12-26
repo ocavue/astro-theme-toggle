@@ -1,10 +1,14 @@
 ---
 import { AGENT_PROMPT } from '../site.ts'
 import CopyPill from './copy-pill.astro'
-import Icon from './icon.astro'
 ---
 
 <CopyPill text={AGENT_PROMPT}>
-  <Icon slot="prefix" name="sparkle" />
-  Copy prompt for AI
+  <span class="label">Copy prompt for AI</span>
 </CopyPill>
+
+<style>
+  .label {
+    font-family: var(--font-mono);
+  }
+</style>

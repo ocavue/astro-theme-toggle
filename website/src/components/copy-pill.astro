@@ -9,7 +9,13 @@ const { text } = Astro.props
 ---
 
 <button type="button" class="pill" data-copy={text} title="Copy">
-  <span class="prefix" aria-hidden="true"><slot name="prefix" /></span>
+  {
+    Astro.slots.has('prefix') && (
+      <span class="prefix" aria-hidden="true">
+        <slot name="prefix" />
+      </span>
+    )
+  }
   <span class="content"><slot /></span>
   <span class="action"><CopyIcon /></span>
   <span class="visually-hidden" role="status" data-copy-status></span>
@@ -36,8 +42,6 @@ const { text } = Astro.props
   }
 
   .prefix {
-    display: grid;
-    place-items: center;
     color: var(--color-text-faint);
     font-family: var(--font-mono);
     user-select: none;
