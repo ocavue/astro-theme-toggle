@@ -1,27 +1,40 @@
 /**
- * A function that changes the theme with a visual transition.
+ * The size of the area that an animation covers, and the point where the
+ * animation starts. All values are in pixels.
  */
-export type TransitionAnimation = (
-  options: TransitionAnimationOptions,
-) => void | Promise<void>
-
-export interface TransitionAnimationOptions {
-  /**
-   * Changes the theme. Call it exactly once, for example inside
-   * [`document.startViewTransition()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition).
-   */
-  update: () => void
-
-  /**
-   * The x-coordinate of the point where the user triggered the toggle.
-   */
-  clientX: number
-
-  /**
-   * The y-coordinate of the point where the user triggered the toggle.
-   */
-  clientY: number
+export interface AnimationGeometry {
+  width: number
+  height: number
+  x: number
+  y: number
 }
+
+/**
+ * The keyframes and the timing of one layer, as
+ * [`Element.animate()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate)
+ * takes them.
+ */
+export interface AnimationLayerSpec {
+  keyframes: Keyframe[] | PropertyIndexedKeyframes
+  duration: number
+  easing?: string
+  direction?: PlaybackDirection
+}
+
+/**
+ * The animations of the old theme layer and the new theme layer. Without a
+ * layer, the theme changes at once.
+ */
+export interface AnimationSpec {
+  old?: AnimationLayerSpec
+  new?: AnimationLayerSpec
+}
+
+/**
+ * A function that returns the animations of the theme change. Write your own
+ * to use an animation that is not built in.
+ */
+export type TransitionAnimation = (geometry: AnimationGeometry) => AnimationSpec
 
 /**
  * The options of a built-in animation that has a duration.

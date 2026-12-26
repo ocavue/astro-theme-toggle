@@ -1,30 +1,26 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   RevealAnimationOptions,
-  TransitionAnimationOptions,
 } from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export default async function diagonal(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+export default function diagonal(
+  { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
+): AnimationSpec {
+  const left = x < width / 2
+  const top = y < height / 2
+  const corner = `${left ? 0 : width}px ${top ? 0 : height}px`
+  const reach = width + height
+  const farX = left ? reach : width - reach
+  const farY = top ? reach : height - reach
 
-  const w = window.innerWidth
-  const h = window.innerHeight
-  const left = x < w / 2
-  const top = y < h / 2
-  const corner = `${left ? 0 : w}px ${top ? 0 : h}px`
-  const reach = w + h
-  const farX = left ? reach : w - reach
-  const farY = top ? reach : h - reach
-
-  animateReveal(
+  return createRevealSpec(
     {
       clipPath: [
         `polygon(${corner}, ${corner}, ${corner})`,
-        `polygon(${corner}, ${farX}px ${top ? 0 : h}px, ${left ? 0 : w}px ${farY}px)`,
+        `polygon(${corner}, ${farX}px ${top ? 0 : height}px, ${left ? 0 : width}px ${farY}px)`,
       ],
     },
     config?.duration ?? 500,

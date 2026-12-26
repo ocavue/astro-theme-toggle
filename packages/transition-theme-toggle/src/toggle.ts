@@ -3,7 +3,7 @@ import {
   loadAnimation,
   type AnimationInput,
 } from './animations/registry.ts'
-import type { TransitionAnimation } from './animations/types.ts'
+import { playAnimation } from './animations/runner.ts'
 import {
   getDisplayTheme,
   getSystemTheme,
@@ -25,19 +25,9 @@ async function changeThemeAt(
     change()
   }
 
-  let run: TransitionAnimation
-  if (typeof animation === 'function') {
-    run = animation
-  } else {
-    try {
-      run = await loadAnimation(animation ?? DEFAULT_ANIMATION)
-    } catch {
-      update()
-      return
-    }
-  }
   try {
-    await run({ update, clientX, clientY })
+    const loaded = await loadAnimation(animation ?? DEFAULT_ANIMATION)
+    await playAnimation(loaded, update, clientX, clientY)
   } finally {
     update()
   }

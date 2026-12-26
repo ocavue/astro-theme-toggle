@@ -1,23 +1,21 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   RevealAnimationOptions,
-  TransitionAnimationOptions,
 } from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
 
 const STEPS = 60
 
-export default async function clock(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+export default function clock(
+  { x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
-
+): AnimationSpec {
   const frames = Array.from({ length: STEPS + 1 }, (_, i) => ({
     maskImage: `conic-gradient(at ${x}px ${y}px, #000 ${(i / STEPS) * 360}deg, #0000 0)`,
   }))
 
-  animateReveal(
+  return createRevealSpec(
     frames,
     config?.duration ?? 600,
     config?.easing ?? 'linear',

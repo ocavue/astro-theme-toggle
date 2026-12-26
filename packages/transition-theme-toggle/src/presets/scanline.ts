@@ -1,20 +1,18 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   RevealAnimationOptions,
-  TransitionAnimationOptions,
 } from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export default async function scanline(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+export default function scanline(
+  { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
+): AnimationSpec {
+  const right = width - x
+  const bottom = height - y
 
-  const right = window.innerWidth - x
-  const bottom = window.innerHeight - y
-
-  animateReveal(
+  return createRevealSpec(
     {
       clipPath: [
         `inset(${y}px ${right}px ${bottom}px ${x}px)`,

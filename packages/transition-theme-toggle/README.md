@@ -71,14 +71,18 @@ To change how a built-in animation plays, pass an object with its `name` and opt
 
 On the web component, the `animation` attribute also takes the object as JSON: `animation='{"name":"circle","reverse":true}'`.
 
-For your own animation, write a function:
+For your own animation, write a function. It receives the size of the page and the point where the user triggered the toggle. It returns the keyframes of the old and the new theme layers:
 
 ```ts
 import type { TransitionAnimation } from 'transition-theme-toggle'
 
-const instant: TransitionAnimation = ({ update }) => {
-  update()
-}
+const drop: TransitionAnimation = ({ height }) => ({
+  new: {
+    keyframes: { transform: [`translateY(-${height}px)`, 'translateY(0)'] },
+    duration: 400,
+    easing: 'ease-out',
+  },
+})
 ```
 
 On the web component, set your function as the `animation` property.
@@ -91,11 +95,11 @@ An Astro component takes an animation name or an object. For your own function, 
 <script>
   import { handleToggleClick } from 'transition-theme-toggle'
 
-  import { instant } from './instant'
+  import { drop } from './drop'
 
   const toggle = document.getElementById('theme-toggle')
   toggle?.addEventListener('click', (event) => {
-    handleToggleClick(event, instant)
+    handleToggleClick(event, drop)
   })
 </script>
 ```

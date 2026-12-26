@@ -1,19 +1,17 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   RevealAnimationOptions,
-  TransitionAnimationOptions,
 } from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export default async function split(
-  { update, clientX: x }: TransitionAnimationOptions,
+export default function split(
+  { width, x }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
+): AnimationSpec {
+  const right = width - x
 
-  const right = window.innerWidth - x
-
-  animateReveal(
+  return createRevealSpec(
     {
       clipPath: [`inset(0 ${right}px 0 ${x}px)`, 'inset(0 0 0 0)'],
     },

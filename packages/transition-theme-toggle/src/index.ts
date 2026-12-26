@@ -5,11 +5,13 @@ export {
   type AnimationName,
 } from './animations/registry.ts'
 export type {
+  AnimationGeometry,
+  AnimationLayerSpec,
+  AnimationSpec,
   AnimationTimingOptions,
   RevealAnimationOptions,
   SparkleAnimationOptions,
   TransitionAnimation,
-  TransitionAnimationOptions,
 } from './animations/types.ts'
 export {
   applyTheme,

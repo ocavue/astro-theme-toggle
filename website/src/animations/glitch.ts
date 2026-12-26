@@ -1,4 +1,4 @@
-import type { TransitionAnimation } from 'transition-theme-toggle'
+import type { AnimationSpec } from 'transition-theme-toggle'
 
 const still = { opacity: 1, mixBlendMode: 'normal' }
 
@@ -15,31 +15,21 @@ function getSlices(): string {
   return `polygon(${points.join(', ')})`
 }
 
-export const glitch: TransitionAnimation = async ({ update }) => {
-  if (!document.startViewTransition) return update()
-
-  try {
-    await document.startViewTransition(update).ready
-  } catch {
-    return
-  }
-
+export function glitch(): AnimationSpec {
   const frames = Array.from({ length: FRAMES }, () => ({
     ...still,
     clipPath: getSlices(),
     easing: 'steps(1, end)',
   }))
 
-  const animate = (pseudoElement: string, keyframes: Keyframe[]) => {
-    return document.documentElement.animate(keyframes, {
+  return {
+    old: {
+      keyframes: [still, still],
       duration: DURATION,
-      pseudoElement,
-    })
+    },
+    new: {
+      keyframes: [...frames, { ...still, clipPath: 'inset(0)' }],
+      duration: DURATION,
+    },
   }
-
-  animate('::view-transition-old(root)', [still, still])
-  animate('::view-transition-new(root)', [
-    ...frames,
-    { ...still, clipPath: 'inset(0)' },
-  ])
 }

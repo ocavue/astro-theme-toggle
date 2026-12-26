@@ -1,20 +1,18 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   RevealAnimationOptions,
-  TransitionAnimationOptions,
 } from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export default async function square(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+export default function square(
+  { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
-
-  const reach = Math.max(x, window.innerWidth - x, y, window.innerHeight - y)
+): AnimationSpec {
+  const reach = Math.max(x, width - x, y, height - y)
   const center = `${x}px ${y}px`
 
-  animateReveal(
+  return createRevealSpec(
     {
       clipPath: [
         `polygon(${center}, ${center}, ${center}, ${center})`,

@@ -1,9 +1,10 @@
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   AnimationTimingOptions,
   RevealAnimationOptions,
   SparkleAnimationOptions,
   TransitionAnimation,
-  TransitionAnimationOptions,
 } from './types.ts'
 
 interface AnimationOptionsMap {
@@ -46,9 +47,9 @@ export type AnimationConfig =
   | { name: PlainAnimationName }
 
 type PresetAnimation<Options> = (
-  options: TransitionAnimationOptions,
+  geometry: AnimationGeometry,
   config?: Options,
-) => void | Promise<void>
+) => AnimationSpec
 
 const loaders: {
   [Name in ConfigurableAnimationName]: () => Promise<{
@@ -129,13 +130,14 @@ export function stringifyAnimation(
 }
 
 /**
- * Loads the code of a built-in animation.
+ * Returns the animation function. Loads the code of a built-in animation.
  *
  * @internal
  */
 export async function loadAnimation(
-  animation: AnimationName | AnimationConfig,
+  animation: AnimationInput,
 ): Promise<TransitionAnimation> {
+  if (typeof animation === 'function') return animation
   const config = typeof animation === 'string' ? { name: animation } : animation
   let { name } = config
   if (!isAnimationName(name)) {
@@ -146,7 +148,7 @@ export async function loadAnimation(
   }
   const module = await loaders[name]()
   const preset = module.default as PresetAnimation<AnimationConfig>
-  return (options) => preset(options, config)
+  return (geometry) => preset(geometry, config)
 }
 
 /**

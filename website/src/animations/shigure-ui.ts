@@ -1,31 +1,17 @@
-import type { TransitionAnimation } from 'transition-theme-toggle'
+import type { AnimationGeometry, AnimationSpec } from 'transition-theme-toggle'
 
 const MASK_URL = 'url("/shigure-ui-smol.gif")'
 const STORAGE_KEY = 'theme-switch'
 const FAST_WINDOW = 180 * 1000
-const SLOW_DURATION = 1750
-const FAST_DURATION = 1000
 const EASING = 'cubic-bezier(0.7, 0, 0.84, 0)'
-
-const STYLE = `
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-  mask-image: ${MASK_URL};
-  mask-position: 50%;
-  mask-repeat: no-repeat;
-  mask-size: 0;
-}
-`
 
 interface Timing {
   duration: number
   hold: number
 }
+
+const SLOW_TIMING: Timing = { duration: 1750, hold: 0.9 }
+const FAST_TIMING: Timing = { duration: 1000, hold: 0.875 }
 
 function getTiming(): Timing {
   const now = Date.now()
@@ -33,47 +19,42 @@ function getTiming(): Timing {
   const previous = stored === null ? NaN : Number(stored)
   const fast = Number.isFinite(previous) && now - previous <= FAST_WINDOW
   localStorage.setItem(STORAGE_KEY, String(now))
-  return fast
-    ? { duration: FAST_DURATION, hold: 0.875 }
-    : { duration: SLOW_DURATION, hold: 0.9 }
+  return fast ? FAST_TIMING : SLOW_TIMING
 }
 
-export const shigureUi: TransitionAnimation = async ({ update }) => {
-  if (
-    typeof document.startViewTransition !== 'function' ||
-    !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-  ) {
-    update()
-    return
+function createSpec(
+  { width, height }: AnimationGeometry,
+  { duration, hold }: Timing,
+): AnimationSpec {
+  const reach = Math.max(width, height)
+  const smallSize = `${reach * 0.25}px`
+  const fullSize = `${reach * 7.5}px`
+  const mask = {
+    maskImage: MASK_URL,
+    maskPosition: '50%',
+    maskRepeat: 'no-repeat',
   }
 
-  const { duration, hold } = getTiming()
-
-  const style = document.createElement('style')
-  style.textContent = STYLE
-  document.head.appendChild(style)
-
-  const transition = document.startViewTransition(update)
-  const removeStyle = () => style.remove()
-  void transition.finished.then(removeStyle, removeStyle)
-
-  try {
-    await transition.ready
-  } catch {
-    return
-  }
-
-  document.documentElement.animate(
-    [
-      { maskSize: '0', easing: EASING },
-      { offset: 0.1, maskSize: '25vmax', easing: EASING },
-      { offset: hold, maskSize: '25vmax', easing: EASING },
-      { maskSize: '750vmax' },
-    ],
-    {
+  return {
+    new: {
+      keyframes: [
+        { ...mask, maskSize: '0px', easing: EASING },
+        { ...mask, offset: 0.1, maskSize: smallSize, easing: EASING },
+        { ...mask, offset: hold, maskSize: smallSize, easing: EASING },
+        { ...mask, maskSize: fullSize },
+      ],
       duration,
-      fill: 'both',
-      pseudoElement: '::view-transition-new(root)',
     },
-  )
+  }
+}
+
+export function shigureUi(geometry: AnimationGeometry): AnimationSpec {
+  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    return {}
+  }
+  return createSpec(geometry, getTiming())
+}
+
+export function shigureUiPreview(geometry: AnimationGeometry): AnimationSpec {
+  return createSpec(geometry, SLOW_TIMING)
 }

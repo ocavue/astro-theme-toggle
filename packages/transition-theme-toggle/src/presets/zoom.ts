@@ -1,26 +1,29 @@
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   AnimationTimingOptions,
-  TransitionAnimationOptions,
 } from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
 
-export default async function zoom(
-  { update }: TransitionAnimationOptions,
+export default function zoom(
+  _geometry: AnimationGeometry,
   config?: AnimationTimingOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
+): AnimationSpec {
+  const duration = config?.duration ?? 400
+  const easing = config?.easing ?? 'ease-in-out'
 
-  const options = {
-    duration: config?.duration ?? 400,
-    easing: config?.easing ?? 'ease-in-out',
+  return {
+    old: {
+      keyframes: { transform: ['scale(1)', 'scale(1.08)'] },
+      duration,
+      easing,
+    },
+    new: {
+      keyframes: {
+        opacity: [0, 1],
+        transform: ['scale(0.92)', 'scale(1)'],
+      },
+      duration,
+      easing,
+    },
   }
-
-  document.documentElement.animate(
-    { transform: ['scale(1)', 'scale(1.08)'] },
-    { ...options, pseudoElement: '::view-transition-old(root)' },
-  )
-  document.documentElement.animate(
-    { opacity: [0, 1], transform: ['scale(0.92)', 'scale(1)'] },
-    { ...options, pseudoElement: '::view-transition-new(root)' },
-  )
 }

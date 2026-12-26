@@ -1,32 +1,28 @@
+import type { AnimationSpec } from './types.ts'
+
 /**
- * Animates the shape that reveals the new theme. In reverse, the shape closes
- * over the old theme.
+ * Creates the spec that reveals the new theme with a shape. In reverse, the
+ * shape closes over the old theme.
  *
  * @internal
  */
-export function animateReveal(
+export function createRevealSpec(
   keyframes: Keyframe[] | PropertyIndexedKeyframes,
   duration: number,
   easing: string,
   reverse: boolean,
-): void {
+): AnimationSpec {
   if (!reverse) {
-    document.documentElement.animate(keyframes, {
-      duration,
-      easing,
-      pseudoElement: '::view-transition-new(root)',
-    })
-    return
+    return {
+      new: { keyframes, duration, easing },
+    }
   }
 
   const raised = Array.isArray(keyframes)
     ? keyframes.map((keyframe) => ({ ...keyframe, zIndex: 1 }))
     : { ...keyframes, zIndex: [1, 1] }
 
-  document.documentElement.animate(raised, {
-    duration,
-    easing,
-    direction: 'reverse',
-    pseudoElement: '::view-transition-old(root)',
-  })
+  return {
+    old: { keyframes: raised, duration, easing, direction: 'reverse' },
+  }
 }

@@ -1,14 +1,12 @@
-import { animateReveal } from '../animations/reveal.ts'
+import { createRevealSpec } from '../animations/reveal.ts'
 import type {
+  AnimationGeometry,
+  AnimationSpec,
   RevealAnimationOptions,
-  TransitionAnimationOptions,
 } from '../animations/types.ts'
-import { startPlainViewTransition } from '../animations/view-transition.ts'
 
 const COLUMNS = 12
 const FRAMES = 16
-
-// The part of the duration that one cell takes to grow.
 const GROW_RATIO = 0.4
 
 interface Cell {
@@ -17,8 +15,14 @@ interface Cell {
   delay: number
 }
 
-function getCells(x: number, y: number, size: number): Cell[] {
-  const rows = Math.ceil(window.innerHeight / size)
+function getCells(
+  width: number,
+  height: number,
+  x: number,
+  y: number,
+  size: number,
+): Cell[] {
+  const rows = Math.ceil(height / size)
   const cells = Array.from({ length: COLUMNS * rows }, (_, i) => {
     const cellX = ((i % COLUMNS) + 0.5) * size
     const cellY = (Math.floor(i / COLUMNS) + 0.5) * size
@@ -50,16 +54,14 @@ function getClipPath(cells: Cell[], size: number, progress: number): string {
   return `polygon(${[...corners, ...returnPath].join(', ')})`
 }
 
-export default async function mosaic(
-  { update, clientX: x, clientY: y }: TransitionAnimationOptions,
+export default function mosaic(
+  { width, height, x, y }: AnimationGeometry,
   config?: RevealAnimationOptions,
-): Promise<void> {
-  if (!(await startPlainViewTransition(update))) return
+): AnimationSpec {
+  const size = width / COLUMNS
+  const cells = getCells(width, height, x, y, size)
 
-  const size = window.innerWidth / COLUMNS
-  const cells = getCells(x, y, size)
-
-  animateReveal(
+  return createRevealSpec(
     {
       clipPath: Array.from({ length: FRAMES + 1 }, (_, i) => {
         return getClipPath(cells, size, i / FRAMES)
