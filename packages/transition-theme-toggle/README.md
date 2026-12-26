@@ -4,7 +4,7 @@
 
 A light and dark theme toggle with animated transitions, for Astro, React, Preact, Vue, Solid, Svelte, and plain HTML.
 
-**[See the demos and examples →](https://astro-theme-toggle.pages.dev)**
+**[See the demos and examples →](https://transition-theme-toggle.ocavue.com)**
 
 ## Installation
 
