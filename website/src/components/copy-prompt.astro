@@ -1,41 +1,10 @@
 ---
 import { AGENT_PROMPT } from '../site.ts'
-import CopyIcon from './copy-icon.astro'
+import CopyPill from './copy-pill.astro'
 import Icon from './icon.astro'
 ---
 
-<button type="button" class="prompt" data-copy={AGENT_PROMPT} title={AGENT_PROMPT}>
-  <Icon name="sparkle" />
-  <span>Copy prompt for your AI agent</span>
-  <CopyIcon />
-  <span class="visually-hidden" role="status" data-copy-status></span>
-</button>
-
-<script>
-  import '../scripts/copy.ts'
-</script>
-
-<style>
-  .prompt {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--size-control);
-    padding-inline: var(--space-2);
-    margin-inline: calc(var(--space-2) * -1);
-    border-radius: var(--radius-sm);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    text-align: start;
-    transition:
-      color var(--duration-fast) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    .prompt:hover {
-      background: var(--color-hover);
-      color: var(--color-text);
-    }
-  }
-</style>
+<CopyPill text={AGENT_PROMPT}>
+  <Icon slot="prefix" name="sparkle" />
+  Copy prompt for AI
+</CopyPill>
