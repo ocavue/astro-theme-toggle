@@ -130,15 +130,13 @@ Pass it as the `animation` prop, or set it as the `animation` property of the cu
 
 ## Using with AI agents
 
-The package ships an [agent skill](https://github.com/ocavue/transition-theme-toggle/blob/master/packages/transition-theme-toggle/skills/transition-theme-toggle/SKILL.md) that tells an AI coding agent how to add the toggle to your project.
+Give your agent this prompt:
 
-- **pnpm 12.11 or later**: run `pnpm approve` after the install.
-- **Other package managers**: run `npx skills add ocavue/transition-theme-toggle`.
-- **Without an install**: give your agent this prompt:
+```text
+Read https://transition-theme-toggle.ocavue.com/llms.txt and add a light and dark theme toggle to this project with transition-theme-toggle.
+```
 
-  ```text
-  Read https://transition-theme-toggle.ocavue.com/llms.txt and add a light and dark theme toggle to this project with transition-theme-toggle.
-  ```
+The package also ships the same guide as an [agent skill](https://github.com/ocavue/transition-theme-toggle/blob/master/packages/transition-theme-toggle/skills/transition-theme-toggle/SKILL.md).
 
 ## License
 
