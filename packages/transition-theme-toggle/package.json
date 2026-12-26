@@ -45,7 +45,8 @@
     "./web": "./src/web/index.ts"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "scripts": {
     "gen": "node ./scripts/gen-inline-script.ts",
